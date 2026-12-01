@@ -47,6 +47,14 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
   const stylesId = "\0docskit:styles";
   const versionsId = "\0docskit:versions";
   const optimizeDeps = { exclude: ["@pinanek/docskit", "takumi-js", "lucide-react"] };
+  const clientOptimizeDeps = {
+    ...optimizeDeps,
+    // Docskit stays unbundled, but Base UI's nested CommonJS shims need ESM interop.
+    include: [
+      "@pinanek/docskit > @base-ui/react > use-sync-external-store/shim",
+      "@pinanek/docskit > @base-ui/react > use-sync-external-store/shim/with-selector",
+    ],
+  };
   const assetDirectories = [
     "@fontsource-variable/hanken-grotesk",
     "@fontsource-variable/jetbrains-mono",
@@ -117,7 +125,7 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
         },
         ssr: { noExternal: ["@pinanek/docskit"] },
         environments: {
-          client: { optimizeDeps },
+          client: { optimizeDeps: clientOptimizeDeps },
           ssr: { optimizeDeps },
           rsc: {
             resolve: { external: ["takumi-js"] },
