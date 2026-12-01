@@ -1,7 +1,7 @@
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "waku/config";
-import type { Plugin, PluginOption } from "vite";
+import { searchForWorkspaceRoot, type Plugin, type PluginOption } from "vite";
 import rehypeComfit from "@comfit/rehype";
 import mdx from "@mdx-js/rollup";
 import rehypeSlug from "rehype-slug";
@@ -46,7 +46,12 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
   const configFile = resolve(projectRoot, options.configFile ?? "docskit.config.ts");
   const stylesId = "\0docskit:styles";
   const versionsId = "\0docskit:versions";
-  const optimizeDeps = { exclude: ["takumi-js", "lucide-react"] };
+  const optimizeDeps = { exclude: ["@pinanek/docskit", "takumi-js", "lucide-react"] };
+  const assetDirectories = [
+    "@fontsource-variable/hanken-grotesk",
+    "@fontsource-variable/jetbrains-mono",
+    "katex",
+  ].map((name) => dirname(fileURLToPath(import.meta.resolve(name))));
   const bindings: Plugin = {
     name: "docskit-bindings",
     generateBundle() {
@@ -101,7 +106,15 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
               : fileURLToPath(new URL("./overrides.js", import.meta.url)),
           },
         },
-        server: { fs: { allow: [projectRoot, fileURLToPath(new URL("../", import.meta.url))] } },
+        server: {
+          fs: {
+            allow: [
+              searchForWorkspaceRoot(projectRoot),
+              fileURLToPath(new URL("../", import.meta.url)),
+              ...assetDirectories,
+            ],
+          },
+        },
         ssr: { noExternal: ["@pinanek/docskit"] },
         environments: {
           client: { optimizeDeps },
