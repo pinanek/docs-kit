@@ -24,7 +24,7 @@ jobs:
       tag: ${{ steps.release.outputs['packages/docskit--tag_name'] }}
       version: ${{ steps.release.outputs['packages/docskit--version'] }}
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@v5
         id: release
         with:
           token: ${{ github.token }}
