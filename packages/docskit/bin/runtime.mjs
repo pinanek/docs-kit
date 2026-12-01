@@ -11,7 +11,7 @@ import {
   rm,
 } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { createVersionState } from "../dist/versions.js";
@@ -148,6 +148,30 @@ import config from ${JSON.stringify(configFile)};
 export default defineDocs({ ...config, ...${JSON.stringify(options.configOverrides ?? {})} });
 `,
   );
+
+  for (const [path, module] of Object.entries(options.pages ?? {})) {
+    const target = join(runtime, "src", "pages", path.slice(1), "index.tsx");
+    await mkdir(dirname(target), { recursive: true });
+
+    if (options.sharedHomepage) {
+      const destination = options.versionState.homeBasePath.replace(/\/$/, "") + path;
+      await writeFile(
+        target,
+        `export default function SharedPage() {
+  return <><meta httpEquiv="refresh" content=${JSON.stringify(`0;url=${destination}`)} /><link rel="canonical" href=${JSON.stringify(new URL(destination, options.siteUrl).href)} /><p><a href=${JSON.stringify(destination)}>Go to the shared page</a></p></>;
+}
+export const getConfig = async () => ({ render: "static" }) as const;
+`,
+      );
+    } else {
+      await writeFile(
+        target,
+        `export { default } from ${JSON.stringify(resolve(projectRoot, module))};
+export const getConfig = async () => ({ render: "static" }) as const;
+`,
+      );
+    }
+  }
 
   if (options.sharedHomepage) {
     const latest = options.versionState.homeBasePath;

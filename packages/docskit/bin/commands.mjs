@@ -19,6 +19,7 @@ async function prepareSites(projectRoot, mode) {
     ),
   }));
   const runtime = await prepareRuntime(projectRoot, {
+    pages: project.config.pages,
     contentRoot: project.primary.contentRoot,
     configOverrides: project.primary.navigation,
     versionState: project.state,
@@ -32,6 +33,7 @@ async function prepareSites(projectRoot, mode) {
     : undefined;
   for (const site of additionalSites) {
     await prepareRuntime(projectRoot, {
+      pages: project.config.pages,
       runtimeRoot: site.runtime,
       contentRoot: site.contentRoot,
       configOverrides: {
