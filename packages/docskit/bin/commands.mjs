@@ -44,7 +44,7 @@ async function prepareSites(projectRoot, mode) {
       },
       versionState: { ...project.state, activeId: site.entry.id },
       siteUrl: project.config.url,
-      sharedHomepage: true,
+      sharedPages: true,
     });
   }
   return { ...project, runtime, additionalSites };

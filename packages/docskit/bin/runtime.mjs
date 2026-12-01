@@ -19,6 +19,22 @@ import { createVersionState } from "../dist/versions.js";
 const require = createRequire(import.meta.url);
 const packageRoot = fileURLToPath(new URL("../", import.meta.url));
 
+function redirectPage(destination, origin, label) {
+  const canonical = new URL(destination, origin).href;
+
+  return `export default function SharedPage() {
+  return (
+    <>
+      <meta httpEquiv="refresh" content=${JSON.stringify(`0;url=${destination}`)} />
+      <link rel="canonical" href=${JSON.stringify(canonical)} />
+      <p><a href=${JSON.stringify(destination)}>${label}</a></p>
+    </>
+  );
+}
+export const getConfig = async () => ({ render: "static" }) as const;
+`;
+}
+
 export function locatePackage(name) {
   try {
     return dirname(require.resolve(`${name}/package.json`));
@@ -153,16 +169,9 @@ export default defineDocs({ ...config, ...${JSON.stringify(options.configOverrid
     const target = join(runtime, "src", "pages", path.slice(1), "index.tsx");
     await mkdir(dirname(target), { recursive: true });
 
-    if (options.sharedHomepage) {
+    if (options.sharedPages) {
       const destination = options.versionState.homeBasePath.replace(/\/$/, "") + path;
-      await writeFile(
-        target,
-        `export default function SharedPage() {
-  return <><meta httpEquiv="refresh" content=${JSON.stringify(`0;url=${destination}`)} /><link rel="canonical" href=${JSON.stringify(new URL(destination, options.siteUrl).href)} /><p><a href=${JSON.stringify(destination)}>Go to the shared page</a></p></>;
-}
-export const getConfig = async () => ({ render: "static" }) as const;
-`,
-      );
+      await writeFile(target, redirectPage(destination, options.siteUrl, "Go to the shared page"));
     } else {
       await writeFile(
         target,
@@ -173,15 +182,10 @@ export const getConfig = async () => ({ render: "static" }) as const;
     }
   }
 
-  if (options.sharedHomepage) {
-    const latest = options.versionState.homeBasePath;
+  if (options.sharedPages) {
     await writeFile(
       join(runtime, "src", "pages", "index.tsx"),
-      `export default function SharedHomepage() {
-  return <><meta httpEquiv="refresh" content=${JSON.stringify(`0;url=${latest}`)} /><link rel="canonical" href=${JSON.stringify(new URL(latest, options.siteUrl).href)} /><p><a href=${JSON.stringify(latest)}>Go to the homepage</a></p></>;
-}
-export const getConfig = async () => ({ render: "static" }) as const;
-`,
+      redirectPage(options.versionState.homeBasePath, options.siteUrl, "Go to the homepage"),
     );
   }
 

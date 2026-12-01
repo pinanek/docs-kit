@@ -72,6 +72,7 @@ export interface ResolvedDocsConfig extends DocsConfig {
 
 export function defineDocs(config: DocsConfig): ResolvedDocsConfig {
   if (!config.name.trim()) throw new Error("A site name is required");
+
   for (const [path, module] of Object.entries(config.pages ?? {})) {
     if (
       !/^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)+$/.test(path) ||
@@ -79,10 +80,12 @@ export function defineDocs(config: DocsConfig): ResolvedDocsConfig {
     ) {
       throw new Error(`Invalid custom page route: ${path}. Use a static path such as /logos/.`);
     }
+
     if (typeof module !== "string" || !module.trim()) {
       throw new Error(`Missing component module for custom page: ${path}`);
     }
   }
+
   const origin = new URL(config.url);
   if (!["http:", "https:"].includes(origin.protocol)) throw new Error("url must use http or https");
   if (
