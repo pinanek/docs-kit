@@ -1,0 +1,108 @@
+{
+  "navigation": [
+    {
+      "label": "Start here",
+      "items": [
+        {
+          "label": "Overview",
+          "href": "/docs/"
+        },
+        {
+          "label": "Installation",
+          "href": "/docs/installation/"
+        }
+      ]
+    },
+    {
+      "label": "Build your docs",
+      "items": [
+        {
+          "label": "Configuration",
+          "href": "/docs/configuration/"
+        },
+        {
+          "label": "Write content",
+          "href": "/docs/content/"
+        },
+        {
+          "label": "Documentation versions",
+          "href": "/docs/versioning/"
+        },
+        {
+          "label": "Customization",
+          "href": "/docs/customization/"
+        },
+        {
+          "label": "Deployment",
+          "href": "/docs/deployment/"
+        }
+      ]
+    },
+    {
+      "label": "Reference",
+      "items": [
+        {
+          "label": "Public API",
+          "href": "/docs/package-api/"
+        },
+        {
+          "label": "CLI commands",
+          "href": "/docs/cli/"
+        },
+        {
+          "label": "Releases",
+          "href": "/docs/releases/"
+        }
+      ]
+    }
+  ],
+  "apiNavigation": [
+    {
+      "label": "API 0.0.0",
+      "items": [
+        {
+          "label": "Overview",
+          "href": "/api-references/"
+        },
+        {
+          "label": "@pinanek/docs-kit",
+          "href": "/api-references/configuration/"
+        },
+        {
+          "label": "@pinanek/docs-kit/content",
+          "href": "/api-references/content/"
+        },
+        {
+          "label": "@pinanek/docs-kit/documents",
+          "href": "/api-references/documents/"
+        },
+        {
+          "label": "@pinanek/docs-kit/layout",
+          "href": "/api-references/layout/"
+        },
+        {
+          "label": "@pinanek/docs-kit/link",
+          "href": "/api-references/link/"
+        },
+        {
+          "label": "@pinanek/docs-kit/mdx",
+          "href": "/api-references/mdx/"
+        },
+        {
+          "label": "@pinanek/docs-kit/metadata",
+          "href": "/api-references/metadata/"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Documentation",
+      "href": "/docs/"
+    },
+    {
+      "label": "API references",
+      "href": "/api-references/"
+    }
+  ]
+}

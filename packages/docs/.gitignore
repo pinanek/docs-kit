@@ -1,0 +1,6 @@
+node_modules/
+.docs-kit/
+dist/
+public/logos/
+.generated/
+content/api-references/

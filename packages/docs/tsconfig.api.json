@@ -1,0 +1,9 @@
+{
+  "extends": "../docs-kit/tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "typeRoots": ["../docs-kit/node_modules/@types"]
+  },
+  "files": ["../docs-kit/node_modules/vite/client.d.ts"],
+  "include": ["../docs-kit/src"]
+}

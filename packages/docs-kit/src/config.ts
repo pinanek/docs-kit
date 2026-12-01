@@ -1,0 +1,137 @@
+export type NavLink = { label: string; href: string };
+export type FooterLink = NavLink & { icon?: string };
+export type { MDXComponents } from "mdx/types";
+export type Group = { label: string; items: Item[] };
+export type Item = NavLink | Group;
+export type ThemeAsset = string | { light: string; dark: string };
+
+export interface VersioningConfig {
+  currentLabel?: string;
+  defaultVersion?: "latest" | "next";
+}
+
+export interface OgImageConfig {
+  title?: string;
+  highlight?: string;
+  description?: string;
+  footer?: string;
+  /** Local public asset URL. Defaults to the site's light logo. */
+  logo?: string | false;
+}
+
+export interface DocsConfig {
+  name: string;
+  description: string;
+  /** Public origin, e.g. https://example.com. */
+  url: string;
+  title?: string;
+  basePath?: string;
+  repository?: string;
+  image?: string;
+  imageAlt?: string;
+  logo?: ThemeAsset;
+  favicon?: ThemeAsset;
+  /** Automatic 1200 × 630 social image. Set false to disable generation. */
+  og?: OgImageConfig | false;
+  /** Enable documentation snapshots and a version selector. */
+  versioning?: VersioningConfig | false;
+  lang?: string;
+  copyright?: string;
+  navigation: Group[];
+  apiNavigation?: Group[];
+  links?: NavLink[];
+  footerLinks?: FooterLink[];
+  /** Project-relative module exporting a default React homepage. */
+  homepage?: string;
+  /** Project-relative module exporting a default MDX component map. */
+  components?: string;
+  /** Project-relative CSS files, loaded after the built-in styles. */
+  styles?: string[];
+}
+
+export function normalizeBasePath(path = "/"): string {
+  if (!path.startsWith("/") || path.startsWith("//") || /[?#\\]/.test(path)) {
+    throw new Error("basePath must be a pathname starting with one slash");
+  }
+  return path === "/" ? "/" : `/${path.split("/").filter(Boolean).join("/")}/`;
+}
+
+export interface ResolvedDocsConfig extends DocsConfig {
+  title: string;
+  basePath: string;
+  lang: string;
+  copyright: string;
+  links: NavLink[];
+  footerLinks: FooterLink[];
+  apiNavigation: Group[];
+  og: OgImageConfig | false;
+  versioning: Required<VersioningConfig> | false;
+}
+
+export function defineDocs(config: DocsConfig): ResolvedDocsConfig {
+  if (!config.name.trim()) throw new Error("A site name is required");
+  const origin = new URL(config.url);
+  if (!["http:", "https:"].includes(origin.protocol)) throw new Error("url must use http or https");
+  if (
+    config.versioning &&
+    !config.versioning.currentLabel?.trim() &&
+    config.versioning.currentLabel !== undefined
+  ) {
+    throw new Error("versioning.currentLabel must not be empty");
+  }
+  if (
+    config.versioning &&
+    config.versioning.defaultVersion !== undefined &&
+    !["latest", "next"].includes(config.versioning.defaultVersion)
+  ) {
+    throw new Error("versioning.defaultVersion must be latest or next");
+  }
+
+  const generateOg =
+    config.og !== false &&
+    (config.image === undefined || (config.image === "/og.png" && config.og !== undefined));
+
+  return {
+    ...config,
+    ...(generateOg && config.image === undefined ? { image: "/og.png" } : {}),
+    imageAlt: config.imageAlt ?? `${config.name} — ${config.description}`,
+    og: generateOg ? (config.og ?? {}) : false,
+    versioning: config.versioning
+      ? {
+          currentLabel: config.versioning.currentLabel ?? "Next (unreleased)",
+          defaultVersion: config.versioning.defaultVersion ?? "latest",
+        }
+      : false,
+    title: config.title ?? config.name,
+    basePath: normalizeBasePath(config.basePath),
+    lang: config.lang ?? "en",
+    copyright: config.copyright ?? `${config.name} contributors`,
+    links: config.links ?? [
+      { label: "Documentation", href: "/docs/" },
+      ...(config.apiNavigation?.length
+        ? [{ label: "API references", href: "/api-references/" }]
+        : []),
+    ],
+    footerLinks: config.footerLinks ?? [],
+    apiNavigation: config.apiNavigation ?? [],
+  };
+}
+
+/** Preserve assets, external URLs, queries and fragments. */
+export function pagePath(path: string): string {
+  if (!path.startsWith("/") || path.startsWith("//")) return path;
+  const end = path.search(/[?#]/);
+  const pathname = end === -1 ? path : path.slice(0, end);
+  if (pathname.endsWith("/") || /\.[^/]+$/.test(pathname)) return path;
+  return `${pathname}/${end === -1 ? "" : path.slice(end)}`;
+}
+
+export function withBasePath(path: string, basePath: string): string {
+  return path.startsWith("/") && !path.startsWith("//")
+    ? normalizeBasePath(basePath).replace(/\/$/, "") + path
+    : path;
+}
+
+export function flattenNavigation(items: Item[]): NavLink[] {
+  return items.flatMap((item) => ("items" in item ? flattenNavigation(item.items) : [item]));
+}

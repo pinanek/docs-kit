@@ -1,0 +1,15 @@
+{
+  "name": "docs-kit-example-custom-homepage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../scripts/prepare-examples.mjs custom-homepage && docs-kit dev",
+    "build": "node ../../scripts/prepare-examples.mjs custom-homepage && docs-kit build",
+    "preview": "node ../../scripts/prepare-examples.mjs custom-homepage && docs-kit preview",
+    "check": "node ../../scripts/prepare-examples.mjs custom-homepage && docs-kit check"
+  },
+  "dependencies": {
+    "@pinanek/docs-kit": "workspace:*"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

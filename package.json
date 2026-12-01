@@ -1,0 +1,40 @@
+{
+  "name": "docs-kit-workspace",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pinanek/docs-kit.git"
+  },
+  "homepage": "https://docs-kit.pinanek.me/",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "pnpm --filter @pinanek/docs-kit build",
+    "check": "pnpm --filter @pinanek/docs-kit check",
+    "lint": "oxlint --deny-warnings",
+    "fmt": "oxfmt --write .",
+    "fmt-check": "oxfmt --check .",
+    "test": "pnpm --filter @pinanek/docs-kit test",
+    "pack:lib": "pnpm --dir packages/docs-kit pack --pack-destination ../..",
+    "example:dev": "pnpm build && pnpm --dir examples/basic dev",
+    "example:build": "pnpm build && pnpm --dir examples/basic build",
+    "docs:dev": "pnpm build && pnpm --dir packages/docs dev",
+    "docs:check": "pnpm build && pnpm --dir packages/docs check",
+    "docs:build": "pnpm build && pnpm --dir packages/docs build",
+    "docs:preview": "pnpm --dir packages/docs preview",
+    "examples:prepare": "node scripts/prepare-examples.mjs",
+    "examples:check": "pnpm build && pnpm --filter \"./examples/*\" check",
+    "examples:build": "pnpm build && pnpm --filter \"./examples/*\" build",
+    "docs:api": "pnpm build && pnpm --dir packages/docs api",
+    "docs:snapshot": "pnpm build && pnpm --dir packages/docs snapshot"
+  },
+  "devDependencies": {
+    "@pinanek/docs-kit": "workspace:*",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0"
+  }
+}

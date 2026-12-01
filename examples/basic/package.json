@@ -1,0 +1,15 @@
+{
+  "name": "docs-kit-example-basic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "docs-kit dev",
+    "build": "docs-kit build",
+    "preview": "docs-kit preview",
+    "check": "docs-kit check"
+  },
+  "dependencies": {
+    "@pinanek/docs-kit": "workspace:*"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

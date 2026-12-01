@@ -1,0 +1,23 @@
+{
+  "name": "@pinanek/docs-kit-site",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "prepare-assets": "node prepare.mjs",
+    "dev": "pnpm api && node prepare.mjs && docs-kit dev",
+    "build": "pnpm api && node prepare.mjs && docs-kit build",
+    "preview": "docs-kit preview",
+    "check": "pnpm api && docs-kit check",
+    "api": "node generate-api.mjs",
+    "snapshot": "pnpm api --release && node ../../scripts/snapshot-docs.mjs"
+  },
+  "dependencies": {
+    "@pinanek/docs-kit": "workspace:*"
+  },
+  "devDependencies": {
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
+    "typescript": "~6.0.3"
+  }
+}

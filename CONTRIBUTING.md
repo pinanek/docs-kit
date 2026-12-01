@@ -1,0 +1,201 @@
+# Contributing
+
+Run workspace commands from the repository root. Use Node 26 and pnpm 12.23.0.
+The published package is `packages/docs-kit/`; `packages/docs/` and `examples/`
+consume that package through the pnpm workspace.
+
+## Setup
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm docs:dev
+```
+
+Open `http://localhost:3000`. Use `pnpm docs:dev`, with a colon; `pnpm docs dev`
+invokes pnpm's built-in package documentation command.
+
+## Checks
+
+| Command               | Purpose                                                          |
+| --------------------- | ---------------------------------------------------------------- |
+| `pnpm test`           | Build the library and run its existing tests                     |
+| `pnpm check`          | Check library TypeScript                                         |
+| `pnpm lint`           | Run Oxlint                                                       |
+| `pnpm fmt-check`      | Check formatting                                                 |
+| `pnpm fmt`            | Format source files                                              |
+| `pnpm docs:check`     | Build the library, generate API pages, and check docs components |
+| `pnpm docs:build`     | Build the library and the static documentation site              |
+| `pnpm docs:preview`   | Serve the last docs build                                        |
+| `pnpm examples:check` | Build the library and check the examples                         |
+| `pnpm examples:build` | Build every example                                              |
+| `pnpm pack:lib`       | Build and pack the installable library tarball                   |
+
+Only add tests when explicitly requested, as specified in `AGENTS.md`. Run the
+existing checks relevant to your change. Markdown examples and MDX components
+need a docs build as well as the TypeScript check.
+
+## Documentation
+
+Edit current guides under `packages/docs/content/` and their sidebar order in
+`packages/docs/docs-kit.config.ts`. Group task guides separately from lookup
+reference pages. Give each page a title and description, name the files readers
+should edit, and show the result of a command or example when it helps them check
+that they completed the task.
+
+The old root guide URLs contain short links to the reorganized guides. Keep new
+links pointed at the detailed pages. Published snapshots under
+`packages/docs/versions/` retain their own content and navigation.
+
+`pnpm docs:api` generates the current API reference and its navigation module.
+Those files are ignored by Git. Edit the package's public TypeScript source and
+`packages/docs/generate-api.mjs` instead of editing generated output. The docs
+workspace regenerates the API before dev, check, and build.
+
+Edit logo originals under `logos/`. The docs preparation script copies them into
+`packages/docs/public/logos/`. Generated `.docs-kit/` and `dist/` directories are
+working files and build output.
+
+## Examples
+
+`examples/basic/` supplies the CLI starter and the shared example content.
+Branded and custom-homepage examples add their own configuration, components,
+and assets. Their preparation script copies content from the basic example.
+
+```sh
+pnpm build
+pnpm --dir examples/branded dev
+```
+
+Use `pnpm --dir examples/custom-homepage dev` to inspect the homepage and component
+overrides. When the basic starter changes, run the example checks and builds.
+
+## Releases
+
+Docs Kit starts at `0.0.0`. Release Please manages version bumps, the package
+changelog, release pull requests, and GitHub releases for `packages/docs-kit/`.
+Use Conventional Commits such as `fix:`, `feat:`, and `feat!:`.
+
+### Release pull requests
+
+The Release workflow runs on `main`. When Release Please opens or updates a
+release PR, a second job checks out its branch, generates the API reference, and
+snapshots the documentation using the proposed package version. It validates the
+docs build before committing the snapshot back to that PR.
+
+Review the package version, changelog, and documentation snapshot together, then
+merge the PR to release. The workflow publishes the package to npm and attaches
+both the package tarball and static documentation archive to the GitHub release.
+After npm publication succeeds, the workflow promotes the snapshot to latest
+stable and commits the publication manifest to `main`. It then rebuilds and
+attaches the documentation artifact. The final job calls the Cloudflare Pages
+workflow to deploy the documentation with the promoted stable version.
+
+Pending snapshots can be regenerated only on Release Please branches and only
+when their release tag does not exist. Published or tagged snapshots remain
+frozen. Pending snapshots stay out of public builds and the version selector.
+
+### Repository setup
+
+- Enable GitHub Actions to create pull requests in repository settings.
+- For normal PR checks to run automatically on bot-created PRs, configure
+  `RELEASE_PLEASE_TOKEN` with a GitHub App or personal access token that can create
+  PRs and update repository contents. The workflow otherwise uses `GITHUB_TOKEN`;
+  its generated PR events do not start other workflows automatically.
+- Allow the release workflow to push the publication manifest to `main`. If branch
+  protection restricts pushes, grant the release bot the required access.
+- Create the GitHub environment `npm` and add its `NPM_TOKEN` secret with
+  permission to publish `@pinanek/docs-kit`. The release publishing job uses
+  this environment and passes the token only to the publish step.
+  Token publication must be allowed by the package's npm settings.
+  The job uses Node 26 with package-manager caching disabled.
+
+The workflow verifies that the tag, package version, and documentation snapshot
+agree before publishing. Nothing is published by local build or snapshot commands.
+
+### Generated API reference
+
+```sh
+pnpm docs:api
+```
+
+This uses [TypeDoc](https://typedoc.org/) and
+[typedoc-plugin-markdown](https://github.com/typedoc2md/typedoc-plugin-markdown)
+to document the public configuration, content, layout, document, link, metadata,
+and Markdown entry points. Internal framework modules are excluded.
+
+Current reference pages are generated under `packages/docs/content/api-references/`.
+Live pages and navigation are labeled **Next (unreleased)**. Snapshot generation
+uses the docs workspace generator's `--release` flag to capture the numeric
+package version. Dev, check, build, and snapshot commands regenerate these files
+automatically. The current generated files are ignored by Git; release snapshots include full copies
+of the API reference and its navigation.
+
+The library and CLI use TypeScript 7.0. TypeDoc uses a separate TypeScript 6
+development dependency because it requires that compiler’s JavaScript API.
+
+### Create a local snapshot
+
+After updating the package version, run:
+
+```sh
+pnpm docs:snapshot
+node scripts/verify-release.mjs
+pnpm docs:build
+```
+
+For version `0.0.0`, this creates `packages/docs/versions/v0.0.0/`. Commit the
+snapshot and `versions.json`. It starts pending; creating a snapshot does not
+claim that the package is published. After publication, the workflow runs
+`docs-kit promote v0.0.0`. Latest stable uses `/docs/` and `/api-references/`,
+Next uses `/next/`, and older published releases use `/v/0.0.0/`.
+See [Documentation versions](https://docs-kit.pinanek.me/docs/publishing/versioning/) for the shared routing behavior.
+
+## Cloudflare Pages
+
+`.github/workflows/deploy-docs.yml` builds and deploys this site's static output.
+It runs after successful `Check` workflows for pushes to `main`, after successful
+package publication through the Release workflow, or manually from `main`.
+It checks out the latest `main`, including publication-state commits made with
+`GITHUB_TOKEN`, so bot commits do not need to trigger another push workflow.
+A completed check for an older main commit is skipped if `main` has advanced.
+Deployments share a concurrency group and finish one at a time.
+
+Create a Cloudflare Pages project named `docs-kit` with production branch `main`.
+Use a Direct Upload project for this workflow. Configure the custom domain
+`docs-kit.pinanek.me` on that project. If a Git-integrated project already exists,
+disable its automatic builds when using Actions to avoid duplicate deployments.
+
+Set these GitHub repository secrets:
+
+| Secret                  | Value                                                         |
+| ----------------------- | ------------------------------------------------------------- |
+| `CLOUDFLARE_ACCOUNT_ID` | Account containing the Pages project                          |
+| `CLOUDFLARE_API_TOKEN`  | Token with Account → Cloudflare Pages → Edit for that account |
+
+If the project has a different name, set the repository variable
+`CLOUDFLARE_PAGES_PROJECT`. It defaults to `docs-kit`. The workflow records its
+result in the `pages` GitHub environment. Repository secrets are used
+by both automatic deployments and the reusable workflow called after a release.
+
+Actions runs `pnpm docs:check`, builds `packages/docs/dist/` with the public origin
+`https://docs-kit.pinanek.me` and base path `/`, then uploads the complete directory
+with Wrangler v4. Wrangler runs inside the docs workspace so its temporary tool
+installation does not try to add a dependency to the monorepo root. The uploaded
+site includes Next, published snapshots, search indexes, and social images.
+
+See [Cloudflare's GitHub Actions guide](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)
+and the [Wrangler action](https://github.com/cloudflare/wrangler-action).
+
+## Dependency updates
+
+`.github/dependabot.yml` checks the pnpm workspace and GitHub Actions each Monday
+at 09:00 Asia/Tokyo. pnpm uses Dependabot's `npm` ecosystem. Minor and patch
+updates are grouped for React, other production dependencies, development tools,
+and Actions. Major updates remain separate pull requests.
+
+TypeScript updates are limited to patches to retain the library's 7.0 line and
+TypeDoc's separate 6.0 compiler. Dependency updates run the normal pull-request
+checks; the configuration does not enable automatic merging.
+
+See [Dependabot's configuration reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference).

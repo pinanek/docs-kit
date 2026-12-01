@@ -1,0 +1,21 @@
+.light,
+.dark {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.light {
+  display: block;
+}
+
+.dark {
+  display: none;
+}
+
+:global(.dark) .light {
+  display: none;
+}
+
+:global(.dark) .dark {
+  display: block;
+}
