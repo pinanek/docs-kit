@@ -111,6 +111,23 @@ the default URLs. Development opens Next at the default URLs in either case.
 Publication state is stored in `versions/versions.json`, separately from this
 configuration. See [Versioning](../publishing/versioning.md).
 
+## Discovery and source links
+
+| Field      | Type                       | Default                                                                           |
+| ---------- | -------------------------- | --------------------------------------------------------------------------------- |
+| `sitemap`  | `boolean \| SitemapConfig` | Enabled; `includeNext` and `includeArchives` are `false`                          |
+| `robots`   | `boolean`                  | `true`; references the generated sitemap when enabled                             |
+| `markdown` | `boolean`                  | `true`; generates per-page Markdown and LLM files and shows copy/download actions |
+| `editLink` | `false \| EditLinkConfig`  | `false`; opt in with a `pattern` URL containing `:path`                           |
+
+`editLink.text` defaults to `"Edit this page"`. Edit links appear on live authored
+content; frozen snapshots and generated API pages are excluded. A page's
+`noIndex: true` frontmatter removes it from the sitemap and LLM indexes and sets
+`noindex, follow` metadata.
+
+See [Discovery and sharing](../publishing/discovery-and-sharing.md) for output
+paths, version handling, and configuration examples.
+
 ## Project modules
 
 | Field        | Type                     | Default                                                    |

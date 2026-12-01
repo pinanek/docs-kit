@@ -4,6 +4,9 @@ import apiNavigation from "./.generated/api-navigation";
 export default defineDocs({
   name: "Docskit",
   repository: "https://github.com/pinanek/docskit",
+  editLink: {
+    pattern: "https://github.com/pinanek/docskit/edit/main/packages/docs/content/:path",
+  },
   copyright: "© 2026 Docskit contributors",
   footerLinks: [
     { label: "Logos", href: "/logos/", icon: "Images" },
@@ -112,6 +115,10 @@ export default defineDocs({
         {
           label: "Versioning",
           href: "/docs/publishing/versioning/",
+        },
+        {
+          label: "Discovery and sharing",
+          href: "/docs/publishing/discovery-and-sharing/",
         },
       ],
     },

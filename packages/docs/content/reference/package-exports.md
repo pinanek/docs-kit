@@ -48,7 +48,7 @@ import "@pinanek/docskit/client";
 This entry point contains types only; do not import it from runtime JavaScript.
 
 The root exports `DocsConfig`, `ResolvedDocsConfig`, `NavLink`, `FooterLink`,
-`Group`, `Item`, `ThemeAsset`, `OgImageConfig`, `VersioningConfig`, `MDXComponents`, `MetadataValues`,
+`Group`, `Item`, `ThemeAsset`, `OgImageConfig`, `VersioningConfig`, `SitemapConfig`, `EditLinkConfig`, `MDXComponents`, `MetadataValues`,
 `DocumentModule`, `DocumentRecord`, `DocumentCollection`, and `TocItem` as types.
 Use `import type` for these exports.
 

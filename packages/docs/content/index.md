@@ -30,16 +30,17 @@ and a search index. Publish that directory to your static host.
 
 ## Find a guide
 
-| Task                                             | Read                                                      |
-| ------------------------------------------------ | --------------------------------------------------------- |
-| Format a page or add an alert                    | [Markdown](./writing/markdown.md)                         |
-| Show commands in tabs                            | [Code blocks](./writing/code-blocks.md)                   |
-| Organize the sidebar or add GitHub to the navbar | [Navigation and links](./writing/navigation-and-links.md) |
-| Add logos, a favicon, or footer links            | [Branding](./customization/branding.md)                   |
-| Add React pages or a custom homepage             | [Pages](./customization/pages.md)                         |
-| Add generated API documentation                  | [API documentation](./writing/api-reference.md)           |
-| Publish stable and unreleased docs               | [Versioning](./publishing/versioning.md)                  |
-| Build and upload your site                       | [Deployment](./publishing/deployment.md)                  |
+| Task                                                | Read                                                           |
+| --------------------------------------------------- | -------------------------------------------------------------- |
+| Format a page or add an alert                       | [Markdown](./writing/markdown.md)                              |
+| Show commands in tabs                               | [Code blocks](./writing/code-blocks.md)                        |
+| Organize the sidebar or add GitHub to the navbar    | [Navigation and links](./writing/navigation-and-links.md)      |
+| Add logos, a favicon, or footer links               | [Branding](./customization/branding.md)                        |
+| Add React pages or a custom homepage                | [Pages](./customization/pages.md)                              |
+| Add generated API documentation                     | [API documentation](./writing/api-reference.md)                |
+| Publish stable and unreleased docs                  | [Versioning](./publishing/versioning.md)                       |
+| Build and upload your site                          | [Deployment](./publishing/deployment.md)                       |
+| Generate a sitemap, Markdown exports, or edit links | [Discovery and sharing](./publishing/discovery-and-sharing.md) |
 
 Use the [configuration reference](./reference/configuration.md) to look up a
 setting, or the [API reference](/api-references/) for TypeScript signatures.
