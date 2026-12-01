@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/pinanek/docskit/compare/v0.2.0...v0.2.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* correct dependency optimization and asset access for pnpm consumers ([3294e58](https://github.com/pinanek/docskit/commit/3294e58798affbdc064a979c0a4765343e47fb1e602c31dc443ca936cbfd7f4a))
+
 ## [0.2.0](https://github.com/pinanek/docskit/compare/v0.1.0...v0.2.0) (2026-12-01)
 
 
