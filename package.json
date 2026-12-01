@@ -1,25 +1,25 @@
 {
-  "name": "docs-kit-workspace",
+  "name": "docskit-workspace",
   "private": true,
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pinanek/docs-kit.git"
+    "url": "git+https://github.com/pinanek/docskit.git"
   },
-  "homepage": "https://docs-kit.pinanek.me/",
+  "homepage": "https://docskit.pinanek.me/",
   "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=22.13"
   },
   "scripts": {
-    "build": "pnpm --filter @pinanek/docs-kit build",
-    "check": "pnpm --filter @pinanek/docs-kit check",
+    "build": "pnpm --filter @pinanek/docskit build",
+    "check": "pnpm --filter @pinanek/docskit check",
     "lint": "oxlint --deny-warnings",
     "fmt": "oxfmt --write .",
     "fmt-check": "oxfmt --check .",
-    "test": "pnpm --filter @pinanek/docs-kit test",
-    "pack:lib": "pnpm --dir packages/docs-kit pack --pack-destination ../..",
+    "test": "pnpm --filter @pinanek/docskit test",
+    "pack:lib": "pnpm --dir packages/docskit pack --pack-destination ../..",
     "example:dev": "pnpm build && pnpm --dir examples/basic dev",
     "example:build": "pnpm build && pnpm --dir examples/basic build",
     "docs:dev": "pnpm build && pnpm --dir packages/docs dev",
@@ -33,7 +33,7 @@
     "docs:snapshot": "pnpm build && pnpm --dir packages/docs snapshot"
   },
   "devDependencies": {
-    "@pinanek/docs-kit": "workspace:*",
+    "@pinanek/docskit": "workspace:*",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0"
   }

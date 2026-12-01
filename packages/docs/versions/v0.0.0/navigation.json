@@ -65,31 +65,31 @@
           "href": "/api-references/"
         },
         {
-          "label": "@pinanek/docs-kit",
+          "label": "@pinanek/docskit",
           "href": "/api-references/configuration/"
         },
         {
-          "label": "@pinanek/docs-kit/content",
+          "label": "@pinanek/docskit/content",
           "href": "/api-references/content/"
         },
         {
-          "label": "@pinanek/docs-kit/documents",
+          "label": "@pinanek/docskit/documents",
           "href": "/api-references/documents/"
         },
         {
-          "label": "@pinanek/docs-kit/layout",
+          "label": "@pinanek/docskit/layout",
           "href": "/api-references/layout/"
         },
         {
-          "label": "@pinanek/docs-kit/link",
+          "label": "@pinanek/docskit/link",
           "href": "/api-references/link/"
         },
         {
-          "label": "@pinanek/docs-kit/mdx",
+          "label": "@pinanek/docskit/mdx",
           "href": "/api-references/mdx/"
         },
         {
-          "label": "@pinanek/docs-kit/metadata",
+          "label": "@pinanek/docskit/metadata",
           "href": "/api-references/metadata/"
         }
       ]

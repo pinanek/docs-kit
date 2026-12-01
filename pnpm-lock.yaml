@@ -185,9 +185,9 @@ importers:
 
   .:
     devDependencies:
-      '@pinanek/docs-kit':
+      '@pinanek/docskit':
         specifier: workspace:*
-        version: link:packages/docs-kit
+        version: link:packages/docskit
       oxfmt:
         specifier: ^0.80.0
         version: 0.80.0
@@ -197,27 +197,27 @@ importers:
 
   examples/basic:
     dependencies:
-      '@pinanek/docs-kit':
+      '@pinanek/docskit':
         specifier: workspace:*
-        version: link:../../packages/docs-kit
+        version: link:../../packages/docskit
 
   examples/branded:
     dependencies:
-      '@pinanek/docs-kit':
+      '@pinanek/docskit':
         specifier: workspace:*
-        version: link:../../packages/docs-kit
+        version: link:../../packages/docskit
 
   examples/custom-homepage:
     dependencies:
-      '@pinanek/docs-kit':
+      '@pinanek/docskit':
         specifier: workspace:*
-        version: link:../../packages/docs-kit
+        version: link:../../packages/docskit
 
   packages/docs:
     dependencies:
-      '@pinanek/docs-kit':
+      '@pinanek/docskit':
         specifier: workspace:*
-        version: link:../docs-kit
+        version: link:../docskit
     devDependencies:
       typedoc:
         specifier: ^0.28.20
@@ -229,7 +229,7 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
 
-  packages/docs-kit:
+  packages/docskit:
     dependencies:
       '@base-ui/react':
         specifier: ^1.9.0

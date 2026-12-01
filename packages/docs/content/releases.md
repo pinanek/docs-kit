@@ -6,7 +6,7 @@ description: "Find the contributor release workflow and the public documentation
 # Releases
 
 The repository's Release Please and npm publication workflow is documented in the
-[contributor guide](https://github.com/pinanek/docs-kit/blob/main/CONTRIBUTING.md#releases).
+[contributor guide](https://github.com/pinanek/docskit/blob/main/CONTRIBUTING.md#releases).
 
 To publish versions of your project's documentation, read
 [Versioning](./publishing/versioning.md). To add generated API pages, read

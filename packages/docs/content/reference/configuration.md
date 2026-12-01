@@ -1,11 +1,11 @@
 ---
 title: "Configuration reference"
-description: "Look up every docs-kit.config.ts setting, its type, default, and related guide."
+description: "Look up every docskit.config.ts setting, its type, default, and related guide."
 ---
 
 # Configuration reference
 
-Export a configuration with `defineDocs` from `docs-kit.config.ts`. The config is
+Export a configuration with `defineDocs` from `docskit.config.ts`. The config is
 shared by the renderer and browser components. Keep secrets and server-only
 imports out of it.
 
@@ -13,8 +13,8 @@ imports out of it.
 
 The required fields are `name`, `description`, `url`, and `navigation`:
 
-```ts title="docs-kit.config.ts"
-import { defineDocs } from "@pinanek/docs-kit";
+```ts title="docskit.config.ts"
+import { defineDocs } from "@pinanek/docskit";
 
 export default defineDocs({
   name: "My Project",
@@ -31,7 +31,7 @@ export default defineDocs({
 ```
 
 Use a public HTTP or HTTPS origin for `url`. `basePath` is the deployment
-pathname, such as `/project/`. Docs Kit normalizes it with a trailing slash.
+pathname, such as `/project/`. Docskit normalizes it with a trailing slash.
 
 ## Site identity
 

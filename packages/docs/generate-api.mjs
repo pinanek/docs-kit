@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL("./", import.meta.url));
 const output = join(root, "content", "api-references");
 const generated = join(root, ".generated");
 const { version } = JSON.parse(
-  await readFile(new URL("../docs-kit/package.json", import.meta.url), "utf8"),
+  await readFile(new URL("../docskit/package.json", import.meta.url), "utf8"),
 );
 
 const args = process.argv.slice(2).filter((arg) => arg !== "--");
@@ -49,7 +49,7 @@ async function finish(directory) {
       throw new Error(`Unexpected generated API page: ${path}`);
     const title = labels.get(path) ?? `API reference ${apiVersion}`;
     const body = await readFile(file, "utf8");
-    const description = `${title} for @pinanek/docs-kit ${apiVersion}. Generated from the public TypeScript exports.`;
+    const description = `${title} for @pinanek/docskit ${apiVersion}. Generated from the public TypeScript exports.`;
     await writeFile(
       file,
       `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\n---\n\n${body.replace(/^(# .+)$/m, `$1\n\nAPI version: \`${apiVersion}\`.`)}`,
@@ -74,6 +74,6 @@ links.sort((a, b) =>
 await mkdir(generated, { recursive: true });
 await writeFile(
   join(generated, "api-navigation.ts"),
-  `import type { Group } from "@pinanek/docs-kit";\n\nconst navigation: Group[] = ${JSON.stringify([{ label: `API ${apiVersion}`, items: links }], null, 2)};\n\nexport default navigation;\n`,
+  `import type { Group } from "@pinanek/docskit";\n\nconst navigation: Group[] = ${JSON.stringify([{ label: `API ${apiVersion}`, items: links }], null, 2)};\n\nexport default navigation;\n`,
 );
-console.log(`Generated ${links.length} API pages for @pinanek/docs-kit ${apiVersion}.`);
+console.log(`Generated ${links.length} API pages for @pinanek/docskit ${apiVersion}.`);

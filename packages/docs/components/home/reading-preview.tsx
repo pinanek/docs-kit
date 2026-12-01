@@ -1,4 +1,4 @@
-import { components } from "@pinanek/docs-kit/mdx";
+import { components } from "@pinanek/docskit/mdx";
 import styles from "./story.module.css";
 
 const command = "pnpm add your-package";

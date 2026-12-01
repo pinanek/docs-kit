@@ -5,8 +5,8 @@ description: Release Please automation, generated API documentation, version sna
 
 # Releases
 
-Docs Kit starts at `0.0.0`. Release Please manages version bumps, the package
-changelog, release pull requests, and GitHub releases for `packages/docs-kit/`.
+Docskit starts at `0.0.0`. Release Please manages version bumps, the package
+changelog, release pull requests, and GitHub releases for `packages/docskit/`.
 Use Conventional Commits such as `fix:`, `feat:`, and `feat!:`.
 
 ## Release pull requests
@@ -31,7 +31,7 @@ when their release tag does not exist. Tagged snapshots remain frozen.
   `RELEASE_PLEASE_TOKEN` with a GitHub App or personal access token that can create
   PRs and update repository contents. The workflow otherwise uses `GITHUB_TOKEN`;
   its generated PR events do not start other workflows automatically.
-- Configure an npm trusted publisher for repository `pinanek/docs-kit`, workflow
+- Configure an npm trusted publisher for repository `pinanek/docskit`, workflow
   `release.yml`. The publish job requests an OIDC token and provenance.
   A repository `NPM_TOKEN` secret can authenticate publication when trusted
   publishing is not configured, including the first publication.

@@ -36,10 +36,10 @@ it routable; add a sidebar entry so readers can find it.
 
 ## Add a sidebar entry
 
-In `docs-kit.config.ts`, add the page to an existing group's `items` array. A
+In `docskit.config.ts`, add the page to an existing group's `items` array. A
 minimal navigation containing the overview and this page is:
 
-```ts title="docs-kit.config.ts — navigation field"
+```ts title="docskit.config.ts — navigation field"
 navigation: [
   {
     label: "Start here",
@@ -52,7 +52,7 @@ navigation: [
 ```
 
 The `href` uses the public route, not the Markdown filename. Keep deployment and
-version prefixes out of these links. Docs Kit supplies those prefixes.
+version prefixes out of these links. Docskit supplies those prefixes.
 
 ## Link from another page
 
@@ -62,7 +62,7 @@ Add a relative Markdown link in `content/index.md`:
 Read [your first command](./guides/first-command.md).
 ```
 
-Docs Kit converts that filename into its public route. Relative Markdown links
+Docskit converts that filename into its public route. Relative Markdown links
 also preserve query strings and heading fragments.
 
 ## Check the result

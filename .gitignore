@@ -1,8 +1,9 @@
 node_modules/
 dist/
 .waku/
+.docskit/
 .docs-kit/
 *.tgz
 /examples/branded/content/
 /examples/custom-homepage/content/
-/packages/docs-kit/LICENSE
+/packages/docskit/LICENSE

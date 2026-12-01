@@ -5,7 +5,7 @@ description: "Resolve setup, content, asset, versioning, and search problems wit
 
 # Troubleshooting
 
-Run the failing command from the directory containing `docs-kit.config.ts`.
+Run the failing command from the directory containing `docskit.config.ts`.
 Start with the matching symptom below, then rerun `pnpm check` and `pnpm build`
 after fixing the source.
 
@@ -15,7 +15,7 @@ In this repository, use `pnpm docs:dev`, with a colon. `pnpm docs dev` invokes
 pnpm's built-in `docs` command. Inside your own docs project, use the starter's
 `pnpm dev` script.
 
-## The CLI cannot find docs-kit.config.ts
+## The CLI cannot find docskit.config.ts
 
 Check your current directory. From this repository's root, use the `docs:*`
 scripts, such as `pnpm docs:check`. In a generated project, run commands from the
@@ -76,7 +76,7 @@ Each documentation version searches its own content.
 ## A snapshot is missing from the version selector
 
 New snapshots are pending. They stay hidden from the selector and public builds
-until you run `pnpm exec docs-kit promote <id>` after publishing that release.
+until you run `pnpm exec docskit promote <id>` after publishing that release.
 Promoting a patch updates the existing docs line instead of adding another
 selector entry. Lines use the minor version before 1.0 and the major version
 from 1.0 onward. Check `versions/versions.json`: `latest` must name a published
@@ -103,7 +103,7 @@ Upload the whole build to that path and check a nested page directly. See
 
 ## An error mentions react-server or internal framework files
 
-Use the public package entry points and start the site through the Docs Kit CLI.
-Let it generate `.docs-kit/`; keep custom React components in your project and
-select them through `docs-kit.config.ts`. Include the full command, terminal
+Use the public package entry points and start the site through the Docskit CLI.
+Let it generate `.docskit/`; keep custom React components in your project and
+select them through `docskit.config.ts`. Include the full command, terminal
 error, Node version, and pnpm version when reporting a reproducible problem.

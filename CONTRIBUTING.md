@@ -1,7 +1,7 @@
 # Contributing
 
 Run workspace commands from the repository root. Use Node 26 and pnpm 12.23.0.
-The published package is `packages/docs-kit/`; `packages/docs/` and `examples/`
+The published package is `packages/docskit/`; `packages/docs/` and `examples/`
 consume that package through the pnpm workspace.
 
 ## Setup
@@ -38,7 +38,7 @@ need a docs build as well as the TypeScript check.
 ## Documentation
 
 Edit current guides under `packages/docs/content/` and their sidebar order in
-`packages/docs/docs-kit.config.ts`. Group task guides separately from lookup
+`packages/docs/docskit.config.ts`. Group task guides separately from lookup
 reference pages. Give each page a title and description, name the files readers
 should edit, and show the result of a command or example when it helps them check
 that they completed the task.
@@ -53,7 +53,7 @@ Those files are ignored by Git. Edit the package's public TypeScript source and
 workspace regenerates the API before dev, check, and build.
 
 Edit logo originals under `logos/`. The docs preparation script copies them into
-`packages/docs/public/logos/`. Generated `.docs-kit/` and `dist/` directories are
+`packages/docs/public/logos/`. Generated `.docskit/` and `dist/` directories are
 working files and build output.
 
 ## Examples
@@ -72,8 +72,8 @@ overrides. When the basic starter changes, run the example checks and builds.
 
 ## Releases
 
-Docs Kit starts at `0.0.0`. Release Please manages version bumps, the package
-changelog, release pull requests, and GitHub releases for `packages/docs-kit/`.
+Docskit starts at `0.0.0`. Release Please manages version bumps, the package
+changelog, release pull requests, and GitHub releases for `packages/docskit/`.
 The first release is `0.1.0`. Before 1.0, `fix:` bumps the patch version and
 `feat:` or a breaking change bumps the minor version. The `initial-version`
 setting applies only before the first release; it does not pin later releases.
@@ -111,7 +111,7 @@ frozen. Pending snapshots stay out of public builds and the version selector.
 - Allow the release workflow to push the publication manifest to `main`. If branch
   protection restricts pushes, grant the release bot the required access.
 - Create the GitHub environment `npm` and add its `NPM_TOKEN` secret with
-  permission to publish `@pinanek/docs-kit`. The release publishing job uses
+  permission to publish `@pinanek/docskit`. The release publishing job uses
   this environment and passes the token only to the publish step.
   Token publication must be allowed by the package's npm settings.
   The job uses Node 26 with package-manager caching disabled.
@@ -153,12 +153,12 @@ pnpm docs:build
 For version `0.0.0`, this creates `packages/docs/versions/v0.0.0/`. Commit the
 snapshot and `versions.json`. It starts pending; creating a snapshot does not
 claim that the package is published. After publication, the workflow runs
-`docs-kit promote v0.0.0`. Latest stable uses `/docs/` and `/api-references/`,
+`docskit promote v0.0.0`. Latest stable uses `/docs/` and `/api-references/`,
 Next uses `/next/`, and archive URLs use docs lines such as `/v/0.0/` or `/v/1/`.
 The selector adds a line for each 0.x minor release, then each major release from
 1.0 onward. Patch releases update the existing line through a new immutable
 release snapshot.
-See [Documentation versions](https://docs-kit.pinanek.me/docs/publishing/versioning/) for the shared routing behavior.
+See [Documentation versions](https://docskit.pinanek.me/docs/publishing/versioning/) for the shared routing behavior.
 
 ## Cloudflare Pages
 
@@ -172,7 +172,7 @@ Deployments share a concurrency group and finish one at a time.
 
 Create a Cloudflare Pages project named `docskit` with production branch `main`.
 Use a Direct Upload project for this workflow. Configure the custom domain
-`docs-kit.pinanek.me` on that project. If a Git-integrated project already exists,
+`docskit.pinanek.me` on that project. If a Git-integrated project already exists,
 disable its automatic builds when using Actions to avoid duplicate deployments.
 
 Set these GitHub repository secrets:
@@ -188,13 +188,15 @@ result in the `pages` GitHub environment. Repository secrets are used
 by both automatic deployments and the reusable workflow called after a release.
 
 Actions runs `pnpm docs:check`, builds `packages/docs/dist/` with the public origin
-`https://docs-kit.pinanek.me` and base path `/`, then uploads the complete directory
-with Wrangler v4. Wrangler runs inside the docs workspace so its temporary tool
-installation does not try to add a dependency to the monorepo root. The uploaded
-site includes Next, published snapshots, search indexes, and social images.
+`https://docskit.pinanek.me` and base path `/`, then uploads the complete directory
+with `npx --yes wrangler@4 pages deploy`, following Comfit's deployment workflow.
+Builds and project dependencies use pnpm. The deploy command downloads Wrangler
+into npm's temporary execution cache, so it does not add dependencies to this
+workspace or use pnpm's build-script approval flow. The uploaded site includes
+Next, published snapshots, search indexes, and social images.
 
 See [Cloudflare's GitHub Actions guide](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)
-and the [Wrangler action](https://github.com/cloudflare/wrangler-action).
+and [Comfit's Pages workflow](https://github.com/pinanek/comfit/blob/main/.github/workflows/deploy-pages.yml).
 
 ## Dependency updates
 

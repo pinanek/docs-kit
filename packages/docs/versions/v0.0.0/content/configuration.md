@@ -1,14 +1,14 @@
 ---
 title: Configuration
-description: Configure branding, navigation, metadata, and deployment paths in docs-kit.config.ts.
+description: Configure branding, navigation, metadata, and deployment paths in docskit.config.ts.
 ---
 
 # Configuration
 
-Export your site configuration from `docs-kit.config.ts`:
+Export your site configuration from `docskit.config.ts`:
 
-```ts title="docs-kit.config.ts"
-import { defineDocs } from "@pinanek/docs-kit";
+```ts title="docskit.config.ts"
+import { defineDocs } from "@pinanek/docskit";
 
 export default defineDocs({
   name: "My Project",
@@ -48,7 +48,7 @@ export default defineDocs({
 | `apiNavigation`        | API sidebar groups; enables the default API tab                |
 
 Use paths such as `/docs/installation/` for pages. Keep the deployment base path
-out of navigation entries; Docs Kit adds it. Asset paths retain their extensions.
+out of navigation entries; Docskit adds it. Asset paths retain their extensions.
 
 ## Logos and favicons
 
@@ -78,7 +78,7 @@ favicon: {
 ```
 
 The navbar logo follows the site’s selected theme. Favicon variants follow the
-browser’s color scheme. Docs Kit adds the deployment base path to both.
+browser’s color scheme. Docskit adds the deployment base path to both.
 
 If one image works in both themes, use a string:
 
@@ -90,16 +90,16 @@ favicon: "/favicon.svg",
 This site keeps its original SVGs in the repository’s `logos/` directory.
 `packages/docs/prepare.mjs` copies them into `packages/docs/public/logos/` before dev and build.
 The copied files are ignored by version control; edit the originals in `logos/`.
-The actual configuration is in `packages/docs/docs-kit.config.ts`.
+The actual configuration is in `packages/docs/docskit.config.ts`.
 
 ## Social images
 
-Docs Kit generates a static 1200 × 630 PNG at `/og.png` by default and uses it in
+Docskit generates a static 1200 × 630 PNG at `/og.png` by default and uses it in
 Open Graph and Twitter metadata. It uses the site title, description, public host,
 and the local light logo when available. The light palette and bundled Hanken
 Grotesk font keep the image consistent and avoid font downloads during builds.
 
-Customize the text in `docs-kit.config.ts`:
+Customize the text in `docskit.config.ts`:
 
 ```ts
 og: {
@@ -108,7 +108,7 @@ og: {
   description: "Markdown, search, and a complete reading experience.",
   footer: "Markdown · Search · Static output",
 },
-imageAlt: "Docs Kit — Your docs. One package.",
+imageAlt: "Docskit — Your docs. One package.",
 ```
 
 `highlight` is an optional second headline line in the accent color. Keep headline
@@ -131,7 +131,7 @@ providing an image, set `og: false`. Metadata then uses Twitter’s summary card
 
 ## Footer
 
-Set the copyright text and footer links in `docs-kit.config.ts`:
+Set the copyright text and footer links in `docskit.config.ts`:
 
 ```ts
 copyright: "© 2026 Your name",
@@ -144,7 +144,7 @@ footerLinks: [
 
 Copyright appears on the left and links on the right. The optional `icon` field
 is a Lucide export name string, such as `"Images"`, `"Scale"`, or `"ExternalLink"`.
-Names are case-sensitive. The string `"github"` selects Docs Kit’s custom GitHub
+Names are case-sensitive. The string `"github"` selects Docskit’s custom GitHub
 SVG, since Lucide does not include brand icons. The `label` supplies the accessible
 name and tooltip. Omit `icon` to display the label as a text link. Local URLs receive
 the configured deployment base path.

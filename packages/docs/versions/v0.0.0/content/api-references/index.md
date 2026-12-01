@@ -1,9 +1,9 @@
 ---
 title: "API reference 0.0.0"
-description: "API reference 0.0.0 for @pinanek/docs-kit 0.0.0. Generated from the public TypeScript exports."
+description: "API reference 0.0.0 for @pinanek/docskit 0.0.0. Generated from the public TypeScript exports."
 ---
 
-# Docs Kit API
+# Docskit API
 
 API version: `0.0.0`.
 

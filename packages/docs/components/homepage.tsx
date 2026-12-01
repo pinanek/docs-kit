@@ -1,6 +1,6 @@
-import { Metadata } from "@pinanek/docs-kit/metadata";
-import { Link } from "@pinanek/docs-kit/link";
-import { components } from "@pinanek/docs-kit/mdx";
+import { Metadata } from "@pinanek/docskit/metadata";
+import { Link } from "@pinanek/docskit/link";
+import { components } from "@pinanek/docskit/mdx";
 import SourceExample from "./home/examples/source.md";
 import ConfigExample from "./home/examples/config.md";
 import BuildExample from "./home/examples/build.md";
@@ -37,7 +37,7 @@ export default function Homepage() {
           <header>
             <h2 id="home-quick-start">Try the docs you’re reading.</h2>
             <p>
-              This site runs on the local Docs Kit package. Clone the repository and start the
+              This site runs on the local Docskit package. Clone the repository and start the
               documentation workspace.
             </p>
             <p className={styles.note}>
@@ -81,7 +81,7 @@ export default function Homepage() {
               </dt>
               <dd>
                 Keep your content and assets. Add a custom homepage, Markdown components, or CSS
-                through explicit options. Docs Kit owns the framework setup.
+                through explicit options. Docskit owns the framework setup.
               </dd>
             </div>
           </dl>
@@ -92,7 +92,7 @@ export default function Homepage() {
         <h2 id="home-start">Give your docs a home.</h2>
         <p>Bring the words. The reading experience comes with them.</p>
         <Link to="/docs/getting-started/installation/">Create your documentation site</Link>
-        <nav className={styles.references} aria-label="Explore Docs Kit">
+        <nav className={styles.references} aria-label="Explore Docskit">
           <Link to="/docs/">Read the overview</Link>
           <Link to="/docs/customization/branding/">Make it your own</Link>
           <Link to="/docs/publishing/deployment/">Deploy your docs</Link>

@@ -1,5 +1,5 @@
 node_modules/
-.docs-kit/
+.docskit/
 dist/
 public/logos/
 .generated/

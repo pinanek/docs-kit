@@ -1,15 +1,15 @@
 {
-  "name": "docs-kit-example-branded",
+  "name": "docskit-example-branded",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node ../../scripts/prepare-examples.mjs branded && docs-kit dev",
-    "build": "node ../../scripts/prepare-examples.mjs branded && docs-kit build",
-    "preview": "node ../../scripts/prepare-examples.mjs branded && docs-kit preview",
-    "check": "node ../../scripts/prepare-examples.mjs branded && docs-kit check"
+    "dev": "node ../../scripts/prepare-examples.mjs branded && docskit dev",
+    "build": "node ../../scripts/prepare-examples.mjs branded && docskit build",
+    "preview": "node ../../scripts/prepare-examples.mjs branded && docskit preview",
+    "check": "node ../../scripts/prepare-examples.mjs branded && docskit check"
   },
   "dependencies": {
-    "@pinanek/docs-kit": "workspace:*"
+    "@pinanek/docskit": "workspace:*"
   },
   "packageManager": "pnpm@12.23.0"
 }

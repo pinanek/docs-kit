@@ -1,24 +1,24 @@
 ---
-title: Docs Kit
+title: Docskit
 description: An opinionated documentation package with Markdown, search, themes, and a complete reading interface.
 ---
 
-# Docs Kit
+# Docskit
 
-Docs Kit turns Markdown and a config file into a documentation site. Install one
+Docskit turns Markdown and a config file into a documentation site. Install one
 package; it supplies navigation, a table of contents, search, themes, fonts, and
 the Markdown pipeline.
 
-This site uses Docs Kit itself. Its source lives in this repository’s `packages/docs/`
+This site uses Docskit itself. Its source lives in this repository’s `packages/docs/`
 directory and depends on the local package through the pnpm workspace.
-Its custom homepage is selected in `docs-kit.config.ts`; the implementation lives
+Its custom homepage is selected in `docskit.config.ts`; the implementation lives
 in `packages/docs/components/homepage.tsx` and `packages/docs/components/home/`.
 
 ## Your project
 
 ```text
 docs/
-  docs-kit.config.ts
+  docskit.config.ts
   package.json
   content/
     index.md
@@ -26,8 +26,8 @@ docs/
 ```
 
 Write guides under `content/` and put assets in `public/`. Configure branding and
-navigation in `docs-kit.config.ts`. Framework setup and route files are managed
-internally in an ignored `.docs-kit/` directory.
+navigation in `docskit.config.ts`. Framework setup and route files are managed
+internally in an ignored `.docskit/` directory.
 
 ## Included
 

@@ -7,7 +7,7 @@ description: "Organize sidebars and navbar links, and understand how content fil
 
 Content files determine which routes exist. Navigation determines where readers
 find those routes. Add a page under `content/`, then link to its public route in
-`docs-kit.config.ts`.
+`docskit.config.ts`.
 
 ## Content routes
 
@@ -59,7 +59,7 @@ follow the flattened sidebar order within guides or API references.
 Use `repository` for the GitHub link at the top of the site:
 
 ```ts
-repository: "https://github.com/pinanek/docs-kit",
+repository: "https://github.com/pinanek/docskit",
 ```
 
 Use `links` to replace the default navbar links:
@@ -85,7 +85,7 @@ Read [installation](../getting-started/installation.md).
 Read [deployment settings](../publishing/deployment.md#deploy-under-a-subpath).
 ```
 
-Docs Kit resolves `.md` and `.mdx` links into public page URLs and keeps their query
+Docskit resolves `.md` and `.mdx` links into public page URLs and keeps their query
 strings and fragments. A bare fragment such as `#examples` stays on the page.
 External links keep their original URL.
 

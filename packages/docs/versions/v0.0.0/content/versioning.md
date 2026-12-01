@@ -5,7 +5,7 @@ description: Snapshot documentation and navigation, switch versions, and publish
 
 # Documentation versions
 
-Versioning is optional. Enable it in `docs-kit.config.ts`:
+Versioning is optional. Enable it in `docskit.config.ts`:
 
 ```ts
 versioning: {
@@ -20,10 +20,10 @@ snapshots, the selector shows only the current label.
 ## Create a snapshot
 
 Before updating documentation for the next release, run this command from the
-directory containing `docs-kit.config.ts`:
+directory containing `docskit.config.ts`:
 
 ```sh
-pnpm exec docs-kit version v1
+pnpm exec docskit version v1
 ```
 
 The command copies the current content and saves its navigation:
@@ -70,9 +70,9 @@ outside `public/v/`.
 ## Develop and publish
 
 ```sh
-pnpm exec docs-kit check
-pnpm exec docs-kit build
-pnpm exec docs-kit preview
+pnpm exec docskit check
+pnpm exec docskit build
+pnpm exec docskit preview
 ```
 
 Build generates the current site and every snapshot into one static `dist/`
@@ -81,7 +81,7 @@ so keep snapshots for releases that need distinct documentation.
 
 Development builds archive previews at startup and serves them alongside the
 current development site. Current content keeps normal live updates. Restart
-`docs-kit dev` after creating or editing snapshots, changing versioning settings, or to refresh an archive’s
+`docskit dev` after creating or editing snapshots, changing versioning settings, or to refresh an archive’s
 shared styles and branding. Production preview uses the completed static output.
 
 To remove an archive, remove its ID from `versions/versions.json`, remove its

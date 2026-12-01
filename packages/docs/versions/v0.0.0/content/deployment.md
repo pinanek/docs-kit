@@ -13,7 +13,7 @@ pnpm preview
 ```
 
 The `dist/` directory contains the static site directly: HTML, assets, route payloads,
-and search files. Server bundles stay in the ignored `.docs-kit/` working directory.
+and search files. Server bundles stay in the ignored `.docskit/` working directory.
 
 Publish `dist/` to a static host. Include the `pagefind/` directory so local
 search can load its index.
@@ -32,7 +32,7 @@ path to individual links.
 
 ## Build this site
 
-This site uses `https://docs-kit.pinanek.me/` at the domain root. Build it from
+This site uses `https://docskit.pinanek.me/` at the domain root. Build it from
 the repository root:
 
 ```sh
@@ -40,15 +40,15 @@ pnpm docs:build
 ```
 
 Publish `packages/docs/dist/`. The repository checks build this documentation site
-under `/docs-kit/` to verify subpath output. No hosting deployment is configured.
+under `/docskit/` to verify subpath output. No hosting deployment is configured.
 
 ## Working files and output
 
-Docs Kit builds and indexes search in `.docs-kit/` before replacing `dist/` with
+Docskit builds and indexes search in `.docskit/` before replacing `dist/` with
 the completed output. Ignore both directories in version control. The previous
 output is retained if compilation or indexing fails.
 
-`docs-kit preview` serves `dist/` directly. It does not require the generated
-working directory or source content. Build metadata in `.docs-kit.json` preserves
+`docskit preview` serves `dist/` directly. It does not require the generated
+working directory or source content. Build metadata in `.docskit.json` preserves
 the deployment base path for preview. Search indexes guides and API references;
 a custom homepage is excluded from the index.

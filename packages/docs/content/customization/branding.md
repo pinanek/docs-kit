@@ -5,7 +5,7 @@ description: "Add light and dark logos, favicons, GitHub navigation, and footer 
 
 # Branding
 
-Put branding assets in `public/` and select them in `docs-kit.config.ts`. You can
+Put branding assets in `public/` and select them in `docskit.config.ts`. You can
 use the same image in both themes or provide separate light and dark variants.
 
 ## Add logos and favicons
@@ -22,7 +22,7 @@ docs/
       icon-dark.svg
 ```
 
-Add these fields to `docs-kit.config.ts`:
+Add these fields to `docskit.config.ts`:
 
 ```ts
 logo: {
@@ -36,7 +36,7 @@ favicon: {
 ```
 
 Use public URLs: `/logos/logo-light.svg` refers to
-`public/logos/logo-light.svg`. Docs Kit adds your deployment base path.
+`public/logos/logo-light.svg`. Docskit adds your deployment base path.
 
 The navbar logo follows the theme selected on the site. Favicons use the
 browser's color scheme, so switching the site's theme does not necessarily
@@ -57,7 +57,7 @@ shared homepage, including while the reader is browsing a documentation version.
 Set the repository URL to show GitHub in the navbar:
 
 ```ts
-repository: "https://github.com/pinanek/docs-kit",
+repository: "https://github.com/pinanek/docskit",
 ```
 
 For other top-level links, use the `links` field described in
@@ -91,7 +91,7 @@ This site's source assets are in the repository's `logos/` directory.
 development and builds. Edit the originals in `logos/`; the copies are ignored by
 version control.
 
-The [branded example](https://github.com/pinanek/docs-kit/tree/main/examples/branded)
+The [branded example](https://github.com/pinanek/docskit/tree/main/examples/branded)
 shows theme variants, a favicon, GitHub navigation, footer icons, and social-image
 configuration together. To adjust colors or typography, see
 [Components and styles](./components-and-styles.mdx).

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title id="title">docskit icon</title>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="41" y="22" width="90" height="108" rx="16" transform="rotate(9 86 76)"
+          fill="#5769A1" stroke="#F2EDF4" stroke-width="5.5"/>
+    <path d="M40 34h50l22 22v69a13 13 0 0 1-13 13H40a13 13 0 0 1-13-13V47a13 13 0 0 1 13-13Z"
+          fill="#292936" stroke="#F2EDF4" stroke-width="5.5"/>
+    <path d="M90 36v13a7 7 0 0 0 7 7h13" fill="none" stroke="#F2EDF4" stroke-width="5.5"/>
+    <rect x="42" y="57" width="32" height="10" rx="5" fill="#F296C3"/>
+    <rect x="42" y="78" width="19" height="19" rx="5" fill="#9FB3F7"/>
+    <path d="M72 83h24m-24 10h17" fill="none" stroke="#78C6A5" stroke-width="5.5"/>
+    <path d="M45 111h43m-43 11h32" fill="none" stroke="#EFB078" stroke-width="5.5"/>
+  </g>
+</svg>

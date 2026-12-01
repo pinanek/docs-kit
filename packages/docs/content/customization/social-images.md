@@ -5,12 +5,12 @@ description: "Generate an Open Graph image from site settings or supply your own
 
 # Social images
 
-Docs Kit generates a static 1200 × 630 PNG at `/og.png` by default and uses it in
+Docskit generates a static 1200 × 630 PNG at `/og.png` by default and uses it in
 Open Graph and Twitter metadata. It uses the site title, description, public host,
 and the local light logo when available. The light palette and bundled Hanken
 Grotesk font keep the image consistent and avoid font downloads during builds.
 
-Customize the text in `docs-kit.config.ts`:
+Customize the text in `docskit.config.ts`:
 
 ```ts
 og: {
@@ -19,7 +19,7 @@ og: {
   description: "Build opinionated static documentation sites with Markdown, search, and versioning.",
   footer: "Markdown · Search · Static output",
 },
-imageAlt: "Docs Kit — Your docs. One package.",
+imageAlt: "Docskit — Your docs. One package.",
 ```
 
 `highlight` is an optional second headline line in the accent color. Keep headline

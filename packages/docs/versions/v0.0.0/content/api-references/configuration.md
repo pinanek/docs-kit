@@ -1,6 +1,6 @@
 ---
-title: "@pinanek/docs-kit"
-description: "@pinanek/docs-kit for @pinanek/docs-kit 0.0.0. Generated from the public TypeScript exports."
+title: "@pinanek/docskit"
+description: "@pinanek/docskit for @pinanek/docskit 0.0.0. Generated from the public TypeScript exports."
 ---
 
 # configuration

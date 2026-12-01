@@ -26,31 +26,31 @@ jobs:
       - run: pnpm examples:check
       - run: pnpm examples:build
         env:
-          DOCS_BASE_PATH: /docs-kit/
+          DOCS_BASE_PATH: /docskit/
           DOCS_SITE_URL: https://example.com
       - run: |
           for example in basic branded custom-homepage; do
             node scripts/verify-example.mjs "examples/$example/dist"
           done
         env:
-          DOCS_BASE_PATH: /docs-kit/
+          DOCS_BASE_PATH: /docskit/
           DOCS_SITE_URL: https://example.com
       - run: pnpm --dir packages/docs check
       - run: pnpm --dir packages/docs build
         env:
-          DOCS_BASE_PATH: /docs-kit/
+          DOCS_BASE_PATH: /docskit/
           DOCS_SITE_URL: https://example.com
       - run: pnpm pack:lib
-      - run: node packages/docs-kit/bin/docs-kit.mjs init "$RUNNER_TEMP/docs-kit-example"
+      - run: node packages/docskit/bin/docskit.mjs init "$RUNNER_TEMP/docskit-example"
       - run: |
-          DOCS_KIT_VERSION=$(node -p "require('./packages/docs-kit/package.json').version")
-          pnpm --dir "$RUNNER_TEMP/docs-kit-example" add "$GITHUB_WORKSPACE/pinanek-docs-kit-${DOCS_KIT_VERSION}.tgz"
-      - run: pnpm --dir "$RUNNER_TEMP/docs-kit-example" check
-      - run: pnpm --dir "$RUNNER_TEMP/docs-kit-example" build
+          DOCSKIT_VERSION=$(node -p "require('./packages/docskit/package.json').version")
+          pnpm --dir "$RUNNER_TEMP/docskit-example" add "$GITHUB_WORKSPACE/pinanek-docskit-${DOCSKIT_VERSION}.tgz"
+      - run: pnpm --dir "$RUNNER_TEMP/docskit-example" check
+      - run: pnpm --dir "$RUNNER_TEMP/docskit-example" build
         env:
-          DOCS_BASE_PATH: /docs-kit/
+          DOCS_BASE_PATH: /docskit/
           DOCS_SITE_URL: https://example.com
-      - run: node scripts/verify-example.mjs "$RUNNER_TEMP/docs-kit-example/dist"
+      - run: node scripts/verify-example.mjs "$RUNNER_TEMP/docskit-example/dist"
         env:
-          DOCS_BASE_PATH: /docs-kit/
+          DOCS_BASE_PATH: /docskit/
           DOCS_SITE_URL: https://example.com

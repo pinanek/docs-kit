@@ -1,5 +1,5 @@
-import { Link } from "@pinanek/docs-kit/link";
-import { Metadata } from "@pinanek/docs-kit/metadata";
+import { Link } from "@pinanek/docskit/link";
+import { Metadata } from "@pinanek/docskit/metadata";
 
 export default function Homepage() {
   return (
@@ -8,7 +8,7 @@ export default function Homepage() {
       <header>
         <h1>A place for your project’s knowledge.</h1>
         <p>
-          This example replaces the homepage with a React component while keeping Docs Kit’s
+          This example replaces the homepage with a React component while keeping Docskit’s
           navigation, search, theme controls, and footer.
         </p>
         <Link to="/docs/installation/">Read the installation guide</Link>

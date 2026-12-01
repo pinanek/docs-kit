@@ -5,7 +5,7 @@ Run these projects from this checkout with pnpm. Build the library once with
 
 | Example           | Demonstrates                                                              | Start                                     |
 | ----------------- | ------------------------------------------------------------------------- | ----------------------------------------- |
-| `basic`           | The unchanged `docs-kit init` scaffold                                    | `pnpm --dir examples/basic dev`           |
+| `basic`           | The unchanged `docskit init` scaffold                                     | `pnpm --dir examples/basic dev`           |
 | `branded`         | Light/dark logos, favicon, GitHub navbar link, footer icons, and OG image | `pnpm --dir examples/branded dev`         |
 | `custom-homepage` | React homepage, MDX component overrides, and custom CSS                   | `pnpm --dir examples/custom-homepage dev` |
 
@@ -19,10 +19,10 @@ Set `DOCS_BASE_PATH=/demo/` to try deployment under a subpath.
 
 ## Shared sample content
 
-`examples/basic/` is the source for `docs-kit init`. The CLI copies its config,
+`examples/basic/` is the source for `docskit init`. The CLI copies its config,
 content, and public assets, then replaces the workspace dependency with the
 package version. Local dependencies and generated output are excluded.
-The library build stages these files in `packages/docs-kit/dist/scaffold/` for
+The library build stages these files in `packages/docskit/dist/scaffold/` for
 the published package; edit this example to change the scaffold.
 
 The branded and custom-homepage commands run `scripts/prepare-examples.mjs` to copy

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
-const pkg = JSON.parse(await readFile(new URL("packages/docs-kit/package.json", root), "utf8"));
+const pkg = JSON.parse(await readFile(new URL("packages/docskit/package.json", root), "utf8"));
 const tag = process.env.RELEASE_TAG ?? `v${pkg.version}`;
 assert.equal(tag, `v${pkg.version}`, "Release tag must match the package version");
 if (process.env.RELEASE_VERSION) assert.equal(process.env.RELEASE_VERSION, pkg.version);

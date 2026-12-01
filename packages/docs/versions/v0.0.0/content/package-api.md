@@ -8,40 +8,40 @@ description: Supported imports for configuration, custom components, content, st
 The [generated API reference](/api-references/) contains signatures and type
 definitions for the public entry points, with a separate copy for each snapshot.
 
-Use `@pinanek/docs-kit` for configuration and types. Import React components from
+Use `@pinanek/docskit` for configuration and types. Import React components from
 their dedicated entry points so configuration can load without a React server
 environment.
 
 ```ts
-import { defineDocs } from "@pinanek/docs-kit";
-import type { DocsConfig, MDXComponents, MetadataValues } from "@pinanek/docs-kit";
+import { defineDocs } from "@pinanek/docskit";
+import type { DocsConfig, MDXComponents, MetadataValues } from "@pinanek/docskit";
 ```
 
 ## Entry points
 
 | Import                         | Exports                                                                                      | Use                                                           |
 | ------------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `@pinanek/docs-kit`            | `defineDocs`, configuration types, content types, metadata types, navigation and URL helpers | Config files and type imports                                 |
-| `@pinanek/docs-kit/config`     | Same as the root import                                                                      | Explicit configuration entry point                            |
-| `@pinanek/docs-kit/link`       | `Link`                                                                                       | Client navigation in custom components                        |
-| `@pinanek/docs-kit/metadata`   | `Metadata`, `MetadataValues`                                                                 | Page title, canonical URL, and social metadata                |
-| `@pinanek/docs-kit/mdx`        | `components`                                                                                 | Built-in Markdown component map                               |
-| `@pinanek/docs-kit/layout`     | `RootElement`, `SiteLayout`, `DocsLayout`                                                    | Shared layouts for advanced integrations                      |
-| `@pinanek/docs-kit/content`    | `createDocuments`, `DocumentModule`, `DocumentRecord`, `DocumentCollection`                  | Content collection and Markdown link resolution               |
-| `@pinanek/docs-kit/documents`  | `Document`, `getStaticPaths`                                                                 | Configured documentation rendering                            |
-| `@pinanek/docs-kit/styles.css` | Shared stylesheet                                                                            | Advanced integrations that supply their own application shell |
-| `@pinanek/docs-kit/client`     | Ambient `*.md` and `*.mdx` declarations                                                      | Markdown imports in TypeScript                                |
+| `@pinanek/docskit`            | `defineDocs`, configuration types, content types, metadata types, navigation and URL helpers | Config files and type imports                                 |
+| `@pinanek/docskit/config`     | Same as the root import                                                                      | Explicit configuration entry point                            |
+| `@pinanek/docskit/link`       | `Link`                                                                                       | Client navigation in custom components                        |
+| `@pinanek/docskit/metadata`   | `Metadata`, `MetadataValues`                                                                 | Page title, canonical URL, and social metadata                |
+| `@pinanek/docskit/mdx`        | `components`                                                                                 | Built-in Markdown component map                               |
+| `@pinanek/docskit/layout`     | `RootElement`, `SiteLayout`, `DocsLayout`                                                    | Shared layouts for advanced integrations                      |
+| `@pinanek/docskit/content`    | `createDocuments`, `DocumentModule`, `DocumentRecord`, `DocumentCollection`                  | Content collection and Markdown link resolution               |
+| `@pinanek/docskit/documents`  | `Document`, `getStaticPaths`                                                                 | Configured documentation rendering                            |
+| `@pinanek/docskit/styles.css` | Shared stylesheet                                                                            | Advanced integrations that supply their own application shell |
+| `@pinanek/docskit/client`     | Ambient `*.md` and `*.mdx` declarations                                                      | Markdown imports in TypeScript                                |
 
 The CLI loads the shared stylesheet and Markdown declarations automatically.
 Custom homepages normally need only `link` and `metadata`. The configured
-`metadata`, `mdx`, `layout`, and `documents` modules run inside a Docs Kit site;
+`metadata`, `mdx`, `layout`, and `documents` modules run inside a Docskit site;
 they use its configuration, styles, or generated content.
 
 Without the CLI, load Markdown declarations from a declaration file such as
 `env.d.ts`:
 
 ```ts title="env.d.ts"
-import "@pinanek/docs-kit/client";
+import "@pinanek/docskit/client";
 ```
 
 This entry point contains types only; do not import it from runtime JavaScript.
@@ -64,10 +64,10 @@ helpers when constructing URLs outside those components.
 
 ## Internal modules
 
-Paths under `@pinanek/docs-kit/internal/*` support the generated application.
+Paths under `@pinanek/docskit/internal/*` support the generated application.
 They include framework configuration, runtime layouts and routes, OG generation,
 and virtual-module declarations. They may change with the implementation; use
 the public entry points in project code.
 
 Keep custom components in your project and reference them through
-`docs-kit.config.ts`. See [Customization](./customization.md) for examples.
+`docskit.config.ts`. See [Customization](./customization.md) for examples.

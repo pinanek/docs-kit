@@ -9,7 +9,7 @@ Start with [installation](./installation.md).
 
 ## A familiar reading experience
 
-Write Markdown with frontmatter. Docs Kit supplies navigation, a table of contents,
+Write Markdown with frontmatter. Docskit supplies navigation, a table of contents,
 light and dark themes, and local search.
 
 > [!NOTE]

@@ -4,15 +4,15 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { snapshotVersion } from "../packages/docs-kit/bin/versions.mjs";
+import { snapshotVersion } from "../packages/docskit/bin/versions.mjs";
 import {
   readVersionManifest,
   validateVersionId,
-} from "../packages/docs-kit/bin/version-manifest.mjs";
+} from "../packages/docskit/bin/version-manifest.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const docs = join(root, "packages", "docs");
-const pkg = JSON.parse(await readFile(join(root, "packages", "docs-kit", "package.json"), "utf8"));
+const pkg = JSON.parse(await readFile(join(root, "packages", "docskit", "package.json"), "utf8"));
 const id = `v${pkg.version}`;
 validateVersionId(id);
 const args = process.argv.slice(2).filter((arg) => arg !== "--");
@@ -45,15 +45,15 @@ for (const file of ["README.md", "packages/docs/content/getting-started/installa
   await writeFile(
     path,
     text
-      .replace(/@pinanek\/docs-kit@\d+\.\d+\.\d+(?:-[\w.-]+)?/g, `@pinanek/docs-kit@${pkg.version}`)
+      .replace(/@pinanek\/docskit@\d+\.\d+\.\d+(?:-[\w.-]+)?/g, `@pinanek/docskit@${pkg.version}`)
       .replace(
-        /pinanek-docs-kit-\d+\.\d+\.\d+(?:-[\w.-]+)?\.tgz/g,
-        `pinanek-docs-kit-${pkg.version}.tgz`,
+        /pinanek-docskit-\d+\.\d+\.\d+(?:-[\w.-]+)?\.tgz/g,
+        `pinanek-docskit-${pkg.version}.tgz`,
       ),
   );
 }
 
-const backup = await mkdtemp(join(tmpdir(), "docs-kit-release-docs-"));
+const backup = await mkdtemp(join(tmpdir(), "docskit-release-docs-"));
 const previous = existsSync(manifest) ? await readFile(manifest, "utf8") : undefined;
 const replacing = existsSync(target);
 let modified = false;

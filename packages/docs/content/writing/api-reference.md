@@ -5,7 +5,7 @@ description: "Render generated API Markdown alongside your guides, with separate
 
 # API documentation
 
-Write generated API pages under `content/api-references/`. Docs Kit renders these
+Write generated API pages under `content/api-references/`. Docskit renders these
 files with the same Markdown pipeline as your guides and gives them a separate
 sidebar and route prefix.
 
@@ -28,13 +28,13 @@ Choose a module from the sidebar.
 That file supplies `/api-references/`. A file such as
 `content/api-references/client.md` supplies `/api-references/client/`.
 
-Docs Kit consumes the generated Markdown. Run any Python, Rust, Zig, or other
-language tooling in your generation step before invoking Docs Kit. The renderer
+Docskit consumes the generated Markdown. Run any Python, Rust, Zig, or other
+language tooling in your generation step before invoking Docskit. The renderer
 does not run those toolchains for you.
 
 ## Add API navigation
 
-Set `apiNavigation` in `docs-kit.config.ts`. The links must match generated pages:
+Set `apiNavigation` in `docskit.config.ts`. The links must match generated pages:
 
 ```ts
 apiNavigation: [
@@ -54,8 +54,8 @@ Without an API content directory, the CLI omits the API routes.
 
 ## Generate before each docs command
 
-Add your generator to your project's scripts before `docs-kit dev`,
-`docs-kit check`, and `docs-kit build`. This keeps page content and navigation in
+Add your generator to your project's scripts before `docskit dev`,
+`docskit check`, and `docskit build`. This keeps page content and navigation in
 step. Generate a navigation module alongside the pages when your API has enough
 modules that maintaining links by hand would duplicate the generator's output.
 
@@ -78,6 +78,6 @@ own signatures and module list. The version selector shows the most recently
 promoted release in each docs line, rather than every patch release. Keep current generated pages in `content/` and
 follow [Versioning](../publishing/versioning.md) to publish snapshots.
 
-The [package exports guide](../reference/package-exports.md) explains Docs Kit's
+The [package exports guide](../reference/package-exports.md) explains Docskit's
 supported imports. The [generated API reference](/api-references/) contains their
 signatures.

@@ -1,6 +1,6 @@
 ---
-title: "@pinanek/docs-kit/mdx"
-description: "@pinanek/docs-kit/mdx for @pinanek/docs-kit 0.0.0. Generated from the public TypeScript exports."
+title: "@pinanek/docskit/mdx"
+description: "@pinanek/docskit/mdx for @pinanek/docskit 0.0.0. Generated from the public TypeScript exports."
 ---
 
 # mdx

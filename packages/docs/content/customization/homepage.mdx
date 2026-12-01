@@ -14,8 +14,8 @@ renders the documentation overview.
 Create `components/homepage.tsx` in your docs project:
 
 ```tsx title="components/homepage.tsx"
-import { Link } from "@pinanek/docs-kit/link";
-import { Metadata } from "@pinanek/docs-kit/metadata";
+import { Link } from "@pinanek/docskit/link";
+import { Metadata } from "@pinanek/docskit/metadata";
 
 export default function Homepage() {
   return (
@@ -39,7 +39,7 @@ shared header and footer.
 
 ## Select it in the config
 
-Add the homepage path to `docs-kit.config.ts`:
+Add the homepage path to `docskit.config.ts`:
 
 ```ts
 homepage: "./components/homepage.tsx",
@@ -70,4 +70,4 @@ to that page, while their documentation routes keep the selected version.
 
 For a larger example, see this site's `packages/docs/components/homepage.tsx` and
 its `components/home/` directory. The repository also includes a smaller
-[custom homepage example](https://github.com/pinanek/docs-kit/tree/main/examples/custom-homepage).
+[custom homepage example](https://github.com/pinanek/docskit/tree/main/examples/custom-homepage).

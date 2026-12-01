@@ -1,6 +1,6 @@
 ---
-title: "@pinanek/docs-kit/layout"
-description: "@pinanek/docs-kit/layout for @pinanek/docs-kit 0.0.0. Generated from the public TypeScript exports."
+title: "@pinanek/docskit/layout"
+description: "@pinanek/docskit/layout for @pinanek/docskit 0.0.0. Generated from the public TypeScript exports."
 ---
 
 # layout

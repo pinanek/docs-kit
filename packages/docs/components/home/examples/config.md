@@ -1,5 +1,5 @@
-```ts title="docs-kit.config.ts"
-import { defineDocs } from "@pinanek/docs-kit";
+```ts title="docskit.config.ts"
+import { defineDocs } from "@pinanek/docskit";
 
 export default defineDocs({
   name: "Your Project",

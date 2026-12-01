@@ -10,7 +10,7 @@ with a custom homepage and documentation versions might look like this:
 
 ```text
 docs/
-  docs-kit.config.ts
+  docskit.config.ts
   package.json
   content/
     index.md
@@ -31,7 +31,7 @@ docs/
     v1.0.0/
       content/
       navigation.json
-  .docs-kit/                 # Generated working directory
+  .docskit/                 # Generated working directory
   dist/                      # Generated static site
 ```
 
@@ -40,7 +40,7 @@ and snapshots when your site needs them.
 
 ## Files you edit
 
-`docs-kit.config.ts` sets site identity, navigation, branding, and optional module
+`docskit.config.ts` sets site identity, navigation, branding, and optional module
 paths. Keep it declarative because the same configuration is used on the server
 and in the browser.
 
@@ -50,7 +50,7 @@ Folders become route segments; `content/guides/installation.md` supplies
 separate `/api-references/` route.
 
 `components/` and `styles/` are suggested locations for your React components and
-CSS. Docs Kit loads only the modules you select in the config. A file named
+CSS. Docskit loads only the modules you select in the config. A file named
 `components/homepage.tsx` becomes the homepage after you set
 `homepage: "./components/homepage.tsx"`.
 
@@ -64,9 +64,9 @@ with the [versioning commands](../publishing/versioning.md); keep editing
 
 ## Generated directories
 
-The CLI creates `.docs-kit/` for its runtime, route files, dependency links, and
+The CLI creates `.docskit/` for its runtime, route files, dependency links, and
 intermediate builds. Configure the site through your source files. Changes made
-inside `.docs-kit/` are replaced when the CLI prepares the site again.
+inside `.docskit/` are replaced when the CLI prepares the site again.
 
 `dist/` contains the static files you upload to hosting. It includes the search
 index and route payloads as well as HTML and styles.
@@ -76,7 +76,7 @@ Commit source files and snapshots. Add these entries to the docs project's
 
 ```gitignore
 node_modules/
-.docs-kit/
+.docskit/
 dist/
 ```
 

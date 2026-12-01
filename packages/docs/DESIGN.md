@@ -4,7 +4,7 @@ The homepage extends the shared Comfit and ContextCraft documentation design.
 Preserve the package’s navigation, theme palette, Hanken Grotesk typography,
 JetBrains Mono code, accent links, code blocks, and copy controls.
 
-The page introduces Docs Kit to developers choosing a documentation setup. Its
+The page introduces Docskit to developers choosing a documentation setup. Its
 primary action opens installation; configuration is the second entry. Installation
 copy must reflect that the package is currently distributed from this checkout
 or a tarball.
@@ -18,7 +18,7 @@ output. Sample code lives in `components/home/examples/` and uses the package’
 Markdown renderer. The miniature reading view is explicitly labeled as an example.
 
 Homepage-only code and CSS live in `components/homepage.tsx` and `components/home/`. The
-`homepage` option in `docs-kit.config.ts` selects this page. Guide pages remain
+`homepage` option in `docskit.config.ts` selects this page. Guide pages remain
 under `/docs/` with their shared reading layout.
 
 ## Responsive behavior

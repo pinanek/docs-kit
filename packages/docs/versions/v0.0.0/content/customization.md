@@ -5,7 +5,7 @@ description: Add a custom homepage, Markdown components, and styles without mana
 
 # Customization
 
-Add project-relative paths to `docs-kit.config.ts`:
+Add project-relative paths to `docskit.config.ts`:
 
 ```ts
 homepage: "./homepage.tsx",
@@ -19,8 +19,8 @@ The homepage module exports a default React component. It replaces `/` inside th
 shared site navigation and footer:
 
 ```tsx title="homepage.tsx"
-import { Link } from "@pinanek/docs-kit/link";
-import { Metadata } from "@pinanek/docs-kit/metadata";
+import { Link } from "@pinanek/docskit/link";
+import { Metadata } from "@pinanek/docskit/metadata";
 
 export default function Homepage() {
   return (
@@ -34,7 +34,7 @@ export default function Homepage() {
 }
 ```
 
-Without a custom homepage, Docs Kit displays the documentation overview at `/`.
+Without a custom homepage, Docskit displays the documentation overview at `/`.
 The `/docs/` route remains available in either case.
 
 ## Markdown components
@@ -42,7 +42,7 @@ The `/docs/` route remains available in either case.
 Export a default component map to override selected Markdown elements:
 
 ```tsx title="mdx-components.tsx"
-import type { MDXComponents } from "@pinanek/docs-kit";
+import type { MDXComponents } from "@pinanek/docskit";
 
 export default {
   h2: (props) => <h2 {...props} className="guide-heading" />,
@@ -76,17 +76,17 @@ Keep both light and dark themes readable when overriding colors.
 
 Custom components can import the package’s link, metadata, layout, and Markdown
 entry points. Framework configuration and generated route files remain internal.
-Run `docs-kit check` to check configuration and TypeScript component files.
+Run `docskit check` to check configuration and TypeScript component files.
 
 ## Runnable examples
 
 The repository includes three examples:
 
-- [Basic](https://github.com/pinanek/docs-kit/tree/main/examples/basic) runs the
-  same source used by `docs-kit init`.
-- [Branded](https://github.com/pinanek/docs-kit/tree/main/examples/branded) adds
+- [Basic](https://github.com/pinanek/docskit/tree/main/examples/basic) runs the
+  same source used by `docskit init`.
+- [Branded](https://github.com/pinanek/docskit/tree/main/examples/branded) adds
   light and dark logos, a favicon, GitHub navigation, footer icons, and a social image.
-- [Custom homepage](https://github.com/pinanek/docs-kit/tree/main/examples/custom-homepage)
+- [Custom homepage](https://github.com/pinanek/docskit/tree/main/examples/custom-homepage)
   adds a React homepage, a Markdown heading override, and custom CSS.
 
 From the repository root, run `pnpm build`, then

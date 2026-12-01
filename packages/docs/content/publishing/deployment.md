@@ -13,7 +13,7 @@ pnpm preview
 ```
 
 The `dist/` directory contains the static site directly: HTML, assets, route payloads,
-and search files. Server bundles stay in the ignored `.docs-kit/` working directory.
+and search files. Server bundles stay in the ignored `.docskit/` working directory.
 
 Publish `dist/` to a static host. Include the `pagefind/` directory so local
 search can load its index.
@@ -39,12 +39,12 @@ stable and Next route layout.
 
 ## Working files and output
 
-Docs Kit builds and indexes search in `.docs-kit/` before replacing `dist/` with
+Docskit builds and indexes search in `.docskit/` before replacing `dist/` with
 the completed output. Ignore both directories in version control. The previous
 output is retained if compilation or indexing fails.
 
-`docs-kit preview` serves `dist/` directly. It does not require the generated
-working directory or source content. Build metadata in `.docs-kit.json` preserves
+`docskit preview` serves `dist/` directly. It does not require the generated
+working directory or source content. Build metadata in `.docskit.json` preserves
 the deployment base path for preview. Search indexes guides and API references;
 a custom homepage is excluded from the index.
 
@@ -56,7 +56,7 @@ files and the accompanying assets from the same deployment path.
 
 For this repository's own site, run `pnpm docs:build` from the repository root and
 publish `packages/docs/dist/`. Its configured public URL is
-`https://docs-kit.pinanek.me/`. GitHub Actions deploys the output to Cloudflare
+`https://docskit.pinanek.me/`. GitHub Actions deploys the output to Cloudflare
 Pages after successful main-branch checks and package releases. See the
-[contributor deployment guide](https://github.com/pinanek/docs-kit/blob/main/CONTRIBUTING.md#cloudflare-pages)
+[contributor deployment guide](https://github.com/pinanek/docskit/blob/main/CONTRIBUTING.md#cloudflare-pages)
 for project settings and required secrets.

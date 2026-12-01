@@ -14,7 +14,7 @@ export default defineConfig({
     "**/node_modules/**",
     "**/dist/**",
     "**/.waku/**",
-    "**/.docs-kit/**",
+    "**/.docskit/**",
     "**/pages.gen.ts",
   ],
 });

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { normalizeBasePath } from "@pinanek/docs-kit";
+import { normalizeBasePath } from "@pinanek/docskit";
 
 const root = process.argv[2] ?? "examples/basic/dist";
 const base = normalizeBasePath(process.env.DOCS_BASE_PATH).replace(/\/$/, "");

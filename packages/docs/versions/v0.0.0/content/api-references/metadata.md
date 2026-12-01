@@ -1,6 +1,6 @@
 ---
-title: "@pinanek/docs-kit/metadata"
-description: "@pinanek/docs-kit/metadata for @pinanek/docs-kit 0.0.0. Generated from the public TypeScript exports."
+title: "@pinanek/docskit/metadata"
+description: "@pinanek/docskit/metadata for @pinanek/docskit 0.0.0. Generated from the public TypeScript exports."
 ---
 
 # metadata

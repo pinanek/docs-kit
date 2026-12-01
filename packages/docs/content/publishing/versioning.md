@@ -5,7 +5,7 @@ description: Separate unreleased documentation from stable releases with explici
 
 # Documentation versions
 
-Enable versioning in `docs-kit.config.ts`:
+Enable versioning in `docskit.config.ts`:
 
 ```ts
 versioning: {
@@ -50,10 +50,10 @@ custom IDs keep their full labels instead of joining a stable line.
 
 ## Snapshot and publish
 
-Run commands from the directory containing `docs-kit.config.ts`:
+Run commands from the directory containing `docskit.config.ts`:
 
 ```sh
-pnpm exec docs-kit version v1.0.0
+pnpm exec docskit version v1.0.0
 ```
 
 This copies content and navigation into an immutable, pending snapshot:
@@ -70,7 +70,7 @@ versions/
 Commit the snapshot with your release. Once that release is published, promote it:
 
 ```sh
-pnpm exec docs-kit promote v1.0.0
+pnpm exec docskit promote v1.0.0
 ```
 
 Promotion records the snapshot as published and sets the stable pointer. It does
@@ -120,10 +120,10 @@ shared, and the logo always links back to it. Social images use the shared image
 ## Develop and build
 
 ```sh
-pnpm exec docs-kit dev
-pnpm exec docs-kit check
-pnpm exec docs-kit build
-pnpm exec docs-kit preview
+pnpm exec docskit dev
+pnpm exec docskit check
+pnpm exec docskit build
+pnpm exec docskit preview
 ```
 
 Development opens Next at the default URLs with live updates. Published releases
@@ -145,11 +145,11 @@ committed snapshots.
 
 ## Include generated API pages
 
-Run your API generator for the release before `docs-kit version <id>`. The
+Run your API generator for the release before `docskit version <id>`. The
 snapshot copies `content/api-references/` and the API navigation with the guides.
 Later generator runs update Next without changing the snapshot. See
 [API documentation](../writing/api-reference.md) for output requirements.
 
 This repository's `pnpm docs:snapshot` command generates the numeric release API
 and creates a pending snapshot for the package version. Repository automation is
-covered in the [contributor guide](https://github.com/pinanek/docs-kit/blob/main/CONTRIBUTING.md#releases).
+covered in the [contributor guide](https://github.com/pinanek/docskit/blob/main/CONTRIBUTING.md#releases).

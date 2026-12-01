@@ -20,9 +20,9 @@ jobs:
       pull-requests: write
     outputs:
       pr: ${{ steps.release.outputs.pr }}
-      created: ${{ steps.release.outputs['packages/docs-kit--release_created'] }}
-      tag: ${{ steps.release.outputs['packages/docs-kit--tag_name'] }}
-      version: ${{ steps.release.outputs['packages/docs-kit--version'] }}
+      created: ${{ steps.release.outputs['packages/docskit--release_created'] }}
+      tag: ${{ steps.release.outputs['packages/docskit--tag_name'] }}
+      version: ${{ steps.release.outputs['packages/docskit--version'] }}
     steps:
       - uses: googleapis/release-please-action@v4
         id: release
@@ -51,7 +51,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm docs:snapshot --refresh-unreleased
-      - run: pnpm exec oxfmt --write README.md packages/docs/content/getting-started/installation.md packages/docs-kit/CHANGELOG.md
+      - run: pnpm exec oxfmt --write README.md packages/docs/content/getting-started/installation.md packages/docskit/CHANGELOG.md
       - run: pnpm test
       - run: pnpm check
       - run: pnpm lint
@@ -63,7 +63,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md packages/docs/content/getting-started/installation.md packages/docs/versions packages/docs-kit/CHANGELOG.md
+          git add README.md packages/docs/content/getting-started/installation.md packages/docs/versions packages/docskit/CHANGELOG.md
           if ! git diff --cached --quiet; then
             git commit -m "docs: snapshot API reference for release"
             git push origin HEAD
@@ -105,12 +105,12 @@ jobs:
       - run: pnpm --dir packages/docs build
       - run: pnpm pack:lib
       - name: Publish the verified package
-        run: npm publish "pinanek-docs-kit-${RELEASE_VERSION}.tgz" --access public --ignore-scripts
+        run: npm publish "pinanek-docskit-${RELEASE_VERSION}.tgz" --access public --ignore-scripts
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Promote the published documentation
         working-directory: packages/docs
-        run: node ../docs-kit/bin/docs-kit.mjs promote "$RELEASE_TAG"
+        run: node ../docskit/bin/docskit.mjs promote "$RELEASE_TAG"
       - name: Check out main to persist publication state
         uses: actions/checkout@v7
         with:
@@ -120,7 +120,7 @@ jobs:
       - name: Record the published documentation on main
         working-directory: publication/packages/docs
         run: |
-          node "$GITHUB_WORKSPACE/packages/docs-kit/bin/docs-kit.mjs" promote "$RELEASE_TAG"
+          node "$GITHUB_WORKSPACE/packages/docskit/bin/docskit.mjs" promote "$RELEASE_TAG"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add versions/versions.json
@@ -132,8 +132,8 @@ jobs:
       - run: pnpm --dir packages/docs build
       - name: Attach package and documentation artifacts
         run: |
-          tar -czf "docs-kit-docs-${RELEASE_VERSION}.tgz" -C packages/docs/dist .
-          gh release upload "$RELEASE_TAG" "pinanek-docs-kit-${RELEASE_VERSION}.tgz" "docs-kit-docs-${RELEASE_VERSION}.tgz" --clobber
+          tar -czf "docskit-docs-${RELEASE_VERSION}.tgz" -C packages/docs/dist .
+          gh release upload "$RELEASE_TAG" "pinanek-docskit-${RELEASE_VERSION}.tgz" "docskit-docs-${RELEASE_VERSION}.tgz" --clobber
         env:
           GH_TOKEN: ${{ github.token }}
 
@@ -141,7 +141,6 @@ jobs:
     needs: publish
     permissions:
       contents: read
-      deployments: write
     uses: ./.github/workflows/deploy-docs.yml
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

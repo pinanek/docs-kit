@@ -6,7 +6,7 @@ description: "Override Markdown elements and add project CSS through explicit co
 # Components and styles
 
 Use a component map to change selected Markdown elements, and a stylesheet to
-adjust the site's appearance. Select both through `docs-kit.config.ts`:
+adjust the site's appearance. Select both through `docskit.config.ts`:
 
 ```ts
 components: "./components/mdx-components.tsx",
@@ -20,7 +20,7 @@ Create the files at those paths in your docs project.
 Export a default map from `components/mdx-components.tsx`:
 
 ```tsx title="components/mdx-components.tsx"
-import type { MDXComponents } from "@pinanek/docs-kit";
+import type { MDXComponents } from "@pinanek/docskit";
 
 export default {
   h2: (props) => <h2 {...props} className="guide-heading" />,
@@ -32,7 +32,7 @@ keeps the other defaults. A replacement takes responsibility for that element's
 markup and behavior; replacing a heading also replaces its built-in heading
 component.
 
-Custom anchor components receive document URLs after Docs Kit resolves Markdown
+Custom anchor components receive document URLs after Docskit resolves Markdown
 filename links. Preserve the supplied `href` when rendering an anchor.
 
 ## Add a component for MDX pages
@@ -40,7 +40,7 @@ filename links. Preserve the supplied `href` when rendering an anchor.
 You can also expose a named React component in the map:
 
 ```tsx title="components/mdx-components.tsx"
-import type { MDXComponents } from "@pinanek/docs-kit";
+import type { MDXComponents } from "@pinanek/docskit";
 import type { ReactNode } from "react";
 
 function CommandNote({ children }: { children?: ReactNode }) {
@@ -91,6 +91,6 @@ MDX pages while those versions are published.
 
 Run `pnpm check` for TypeScript component checks and `pnpm build` to render MDX
 uses. To inspect a working project, open the repository's
-[custom homepage example](https://github.com/pinanek/docs-kit/tree/main/examples/custom-homepage).
+[custom homepage example](https://github.com/pinanek/docskit/tree/main/examples/custom-homepage).
 The [package exports reference](../reference/package-exports.md) lists the public
 components available for advanced customization.

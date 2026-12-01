@@ -36,7 +36,7 @@ page URLs while preserving query strings and anchors:
 Read [installation](./installation.md).
 ```
 
-Put assets in `public/` and use paths such as `/images/example.svg`. Docs Kit adds
+Put assets in `public/` and use paths such as `/images/example.svg`. Docskit adds
 the configured base path to Markdown images and asset links.
 
 ## Code blocks and tabs
@@ -93,9 +93,9 @@ definition lists, and KaTeX math such as $a^2 + b^2 = c^2$.
 
 ## Generated API pages
 
-Run your project’s API generator before `docs-kit dev` or `docs-kit build`. Write
+Run your project’s API generator before `docskit dev` or `docskit build`. Write
 its Markdown under `content/api-references/` and add links to `apiNavigation`.
 Generated pages need the same frontmatter as authored pages.
 
-Docs Kit renders the generated content; it does not require your project’s Python,
+Docskit renders the generated content; it does not require your project’s Python,
 Rust, or Zig toolchain. API routes are omitted when there is no API content directory.

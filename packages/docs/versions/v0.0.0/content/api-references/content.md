@@ -1,6 +1,6 @@
 ---
-title: "@pinanek/docs-kit/content"
-description: "@pinanek/docs-kit/content for @pinanek/docs-kit 0.0.0. Generated from the public TypeScript exports."
+title: "@pinanek/docskit/content"
+description: "@pinanek/docskit/content for @pinanek/docskit 0.0.0. Generated from the public TypeScript exports."
 ---
 
 # content

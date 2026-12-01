@@ -5,23 +5,23 @@ description: Reference for scaffolding, development, builds, production preview,
 
 # CLI commands
 
-Run commands from the directory containing `docs-kit.config.ts`.
+Run commands from the directory containing `docskit.config.ts`.
 
 | Command                     | Purpose                                                    |
 | --------------------------- | ---------------------------------------------------------- |
-| `docs-kit init [directory]` | Create a starter in an empty directory; defaults to `docs` |
-| `docs-kit version <id>`     | Snapshot the current content and navigation                |
-| `docs-kit dev`              | Start the development server                               |
-| `docs-kit build`            | Compile pages, index search, and write `dist/`             |
-| `docs-kit preview`          | Serve the last production build                            |
-| `docs-kit check`            | Check configuration and TypeScript component files         |
+| `docskit init [directory]` | Create a starter in an empty directory; defaults to `docs` |
+| `docskit version <id>`     | Snapshot the current content and navigation                |
+| `docskit dev`              | Start the development server                               |
+| `docskit build`            | Compile pages, index search, and write `dist/`             |
+| `docskit preview`          | Serve the last production build                            |
+| `docskit check`            | Check configuration and TypeScript component files         |
 
-`docs-kit start` is an alias for `preview`. Use `docs-kit --help` or `docs-kit -h`
-for usage, and `docs-kit --version` or `docs-kit -v` for the package version.
-Each command accepts `--help` and `-h`, for example `docs-kit dev -h`.
+`docskit start` is an alias for `preview`. Use `docskit --help` or `docskit -h`
+for usage, and `docskit --version` or `docskit -v` for the package version.
+Each command accepts `--help` and `-h`, for example `docskit dev -h`.
 Help does not require a config file or create a generated application.
 
-`version <id>` creates documentation snapshots; `--version` prints the Docs Kit
+`version <id>` creates documentation snapshots; `--version` prints the Docskit
 package version. See [Documentation versions](./versioning.md) for setup and routes.
 
 ## Server options
@@ -45,7 +45,7 @@ Unknown commands, unsupported options, and invalid arguments exit with status 1.
 | `DOCS_SITE_URL`  | Public origin used by the site configuration       |
 | `DOCS_BASE_PATH` | Deployment pathname used by the site configuration |
 
-Use the supported variables in `docs-kit.config.ts`, as shown in
+Use the supported variables in `docskit.config.ts`, as shown in
 [configuration](./configuration.md). The CLI reads `.env` and `.env.local`.
 
 ## Check and build
@@ -54,5 +54,5 @@ Use the supported variables in `docs-kit.config.ts`, as shown in
 Markdown frontmatter, route uniqueness, and code-tab structure while rendering
 the content. Run both before publishing changes.
 
-The generated application is stored under `.docs-kit/`. Do not edit it; configure
-your project through `docs-kit.config.ts` and its explicit extension options.
+The generated application is stored under `.docskit/`. Do not edit it; configure
+your project through `docskit.config.ts` and its explicit extension options.

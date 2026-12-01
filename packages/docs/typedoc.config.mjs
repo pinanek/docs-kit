@@ -1,23 +1,23 @@
 import { fileURLToPath } from "node:url";
 
 export const modules = [
-  { id: "configuration", name: "@pinanek/docs-kit", file: "index.ts" },
-  { id: "content", name: "@pinanek/docs-kit/content", file: "content.ts" },
-  { id: "layout", name: "@pinanek/docs-kit/layout", file: "layout.tsx" },
+  { id: "configuration", name: "@pinanek/docskit", file: "index.ts" },
+  { id: "content", name: "@pinanek/docskit/content", file: "content.ts" },
+  { id: "layout", name: "@pinanek/docskit/layout", file: "layout.tsx" },
   {
     id: "documents",
-    name: "@pinanek/docs-kit/documents",
+    name: "@pinanek/docskit/documents",
     file: "features/documentation/document.tsx",
   },
-  { id: "link", name: "@pinanek/docs-kit/link", file: "components/navigation-link.tsx" },
-  { id: "metadata", name: "@pinanek/docs-kit/metadata", file: "components/metadata.tsx" },
-  { id: "mdx", name: "@pinanek/docs-kit/mdx", file: "mdx/components.tsx" },
+  { id: "link", name: "@pinanek/docskit/link", file: "components/navigation-link.tsx" },
+  { id: "metadata", name: "@pinanek/docskit/metadata", file: "components/metadata.tsx" },
+  { id: "mdx", name: "@pinanek/docskit/mdx", file: "mdx/components.tsx" },
 ];
 
 export default {
-  name: "Docs Kit API",
+  name: "Docskit API",
   entryPoints: modules.map(({ file }) =>
-    fileURLToPath(new URL(`../docs-kit/src/${file}`, import.meta.url)),
+    fileURLToPath(new URL(`../docskit/src/${file}`, import.meta.url)),
   ),
   tsconfig: fileURLToPath(new URL("./tsconfig.api.json", import.meta.url)),
   plugin: ["typedoc-plugin-markdown"],

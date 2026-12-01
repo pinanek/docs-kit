@@ -2,9 +2,9 @@
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "include-component-in-tag": false,
   "packages": {
-    "packages/docs-kit": {
+    "packages/docskit": {
       "release-type": "node",
-      "package-name": "@pinanek/docs-kit",
+      "package-name": "@pinanek/docskit",
       "changelog-path": "CHANGELOG.md",
       "initial-version": "0.1.0",
       "bump-minor-pre-major": true,
