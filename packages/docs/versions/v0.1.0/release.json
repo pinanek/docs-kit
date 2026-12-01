@@ -1,0 +1,5 @@
+{
+  "package": "@pinanek/docs-kit",
+  "version": "0.1.0",
+  "generator": "typedoc-plugin-markdown"
+}

@@ -1,0 +1,150 @@
+{
+  "navigation": [
+    {
+      "label": "Getting started",
+      "items": [
+        {
+          "label": "Overview",
+          "href": "/docs/"
+        },
+        {
+          "label": "Installation",
+          "href": "/docs/getting-started/installation/"
+        },
+        {
+          "label": "Project structure",
+          "href": "/docs/getting-started/project-structure/"
+        },
+        {
+          "label": "Your first page",
+          "href": "/docs/getting-started/first-page/"
+        }
+      ]
+    },
+    {
+      "label": "Writing content",
+      "items": [
+        {
+          "label": "Markdown",
+          "href": "/docs/writing/markdown/"
+        },
+        {
+          "label": "Code blocks",
+          "href": "/docs/writing/code-blocks/"
+        },
+        {
+          "label": "Navigation and links",
+          "href": "/docs/writing/navigation-and-links/"
+        },
+        {
+          "label": "API documentation",
+          "href": "/docs/writing/api-reference/"
+        }
+      ]
+    },
+    {
+      "label": "Customization",
+      "items": [
+        {
+          "label": "Branding",
+          "href": "/docs/customization/branding/"
+        },
+        {
+          "label": "Homepage",
+          "href": "/docs/customization/homepage/"
+        },
+        {
+          "label": "Components and styles",
+          "href": "/docs/customization/components-and-styles/"
+        },
+        {
+          "label": "Social images",
+          "href": "/docs/customization/social-images/"
+        }
+      ]
+    },
+    {
+      "label": "Publishing",
+      "items": [
+        {
+          "label": "Deployment",
+          "href": "/docs/publishing/deployment/"
+        },
+        {
+          "label": "Versioning",
+          "href": "/docs/publishing/versioning/"
+        }
+      ]
+    },
+    {
+      "label": "Reference",
+      "items": [
+        {
+          "label": "Configuration",
+          "href": "/docs/reference/configuration/"
+        },
+        {
+          "label": "CLI commands",
+          "href": "/docs/reference/cli/"
+        },
+        {
+          "label": "Package exports",
+          "href": "/docs/reference/package-exports/"
+        },
+        {
+          "label": "Troubleshooting",
+          "href": "/docs/troubleshooting/"
+        }
+      ]
+    }
+  ],
+  "apiNavigation": [
+    {
+      "label": "API 0.1.0",
+      "items": [
+        {
+          "label": "Overview",
+          "href": "/api-references/"
+        },
+        {
+          "label": "@pinanek/docs-kit",
+          "href": "/api-references/configuration/"
+        },
+        {
+          "label": "@pinanek/docs-kit/content",
+          "href": "/api-references/content/"
+        },
+        {
+          "label": "@pinanek/docs-kit/documents",
+          "href": "/api-references/documents/"
+        },
+        {
+          "label": "@pinanek/docs-kit/layout",
+          "href": "/api-references/layout/"
+        },
+        {
+          "label": "@pinanek/docs-kit/link",
+          "href": "/api-references/link/"
+        },
+        {
+          "label": "@pinanek/docs-kit/mdx",
+          "href": "/api-references/mdx/"
+        },
+        {
+          "label": "@pinanek/docs-kit/metadata",
+          "href": "/api-references/metadata/"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Documentation",
+      "href": "/docs/"
+    },
+    {
+      "label": "API references",
+      "href": "/api-references/"
+    }
+  ]
+}
