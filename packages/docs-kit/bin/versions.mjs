@@ -8,6 +8,7 @@ import {
   validateVersionId,
   readVersionManifest,
   releaseSlug,
+  documentationSeries,
   writeManifest,
   lockManifest,
 } from "./version-manifest.mjs";
@@ -108,12 +109,14 @@ export async function loadProject(projectRoot, mode = "production") {
     pages,
     status: "next",
   };
-  const snapshots = [];
+  const publishedSeries = new Map();
   for (const version of manifest.versions) {
     const snapshot = await readSnapshot(projectRoot, version.id);
     if (version.status !== "published") continue;
     const latest = version.id === manifest.latest;
-    const label = releaseSlug(version.id);
+    const label = documentationSeries(version.id);
+    // The manifest is ordered by publication; the explicit stable pointer wins its line.
+    if (publishedSeries.has(label) && !latest) continue;
     const entry = {
       id: version.id,
       label: latest ? `${label} (latest)` : label,
@@ -124,8 +127,9 @@ export async function loadProject(projectRoot, mode = "production") {
       pages: snapshot.pages,
       status: latest ? "latest" : "archived",
     };
-    snapshots.push({ ...snapshot, entry });
+    publishedSeries.set(label, { ...snapshot, entry });
   }
+  const snapshots = [...publishedSeries.values()];
   const latest = snapshots.find(({ entry }) => entry.id === manifest.latest);
   const entries = [
     ...(latest ? [latest.entry] : []),
@@ -184,7 +188,7 @@ export async function snapshotVersion(projectRoot, id) {
     if (manifest.versions.some((entry) => entry.id === id) || existsSync(target))
       throw new Error(`Version ${id} already exists. Snapshots are never overwritten.`);
     if (manifest.versions.some((entry) => releaseSlug(entry.id) === releaseSlug(id)))
-      throw new Error(`Version ${id} would duplicate an existing documentation URL.`);
+      throw new Error(`Version ${id} identifies an existing release.`);
     await mkdir(target);
     created = true;
     await cp(join(projectRoot, "content"), join(target, "content"), {
@@ -221,9 +225,10 @@ export async function promoteVersion(projectRoot, id) {
     await readSnapshot(projectRoot, id);
     await writeManifest(projectRoot, {
       latest: id,
-      versions: manifest.versions.map((version) =>
-        version.id === id ? { ...version, status: "published" } : version,
-      ),
+      versions: [
+        { ...entry, status: "published" },
+        ...manifest.versions.filter((version) => version.id !== id),
+      ],
     });
   } finally {
     await unlock();

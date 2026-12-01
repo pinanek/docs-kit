@@ -34,7 +34,7 @@ export async function readVersionManifest(projectRoot) {
   if (new Set(ids).size !== ids.length)
     throw new Error("versions/versions.json contains duplicate version IDs.");
   if (new Set(ids.map(releaseSlug)).size !== ids.length)
-    throw new Error("Documentation version IDs resolve to duplicate URL paths.");
+    throw new Error("Documentation version IDs identify the same release.");
   if (
     manifest.latest !== null &&
     !manifest.versions.some(({ id, status }) => id === manifest.latest && status === "published")
@@ -46,6 +46,14 @@ export async function readVersionManifest(projectRoot) {
 
 export function releaseSlug(id) {
   return /^v\d/.test(id) ? id.slice(1) : id;
+}
+
+/** Stable releases share a docs line: 0.x before 1.0, then the major version. */
+export function documentationSeries(id) {
+  const slug = releaseSlug(id);
+  const version = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(slug);
+  if (!version) return slug;
+  return version[1] === "0" ? `0.${version[2]}` : version[1];
 }
 
 export async function writeManifest(projectRoot, manifest) {

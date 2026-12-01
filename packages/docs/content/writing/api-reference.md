@@ -74,7 +74,8 @@ runs its generator with `--release` to capture the numeric package version.
 
 Generate the API for the release before taking a docs snapshot. The snapshot
 copies generated pages and API navigation together, so an older release keeps its
-own signatures and module list. Keep current generated pages in `content/` and
+own signatures and module list. The version selector shows the most recently
+promoted release in each docs line, rather than every patch release. Keep current generated pages in `content/` and
 follow [Versioning](../publishing/versioning.md) to publish snapshots.
 
 The [package exports guide](../reference/package-exports.md) explains Docs Kit's

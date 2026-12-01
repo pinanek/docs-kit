@@ -6,7 +6,8 @@ description: Supported imports for configuration, custom components, content, st
 # Package exports
 
 The [generated API reference](/api-references/) contains signatures and type
-definitions for the public entry points, with a separate copy for each snapshot.
+definitions for the public entry points. Each documentation line shows the API
+from its selected published snapshot.
 
 Use `@pinanek/docs-kit` for configuration and types. Import React components from
 their dedicated entry points so configuration can load without a React server

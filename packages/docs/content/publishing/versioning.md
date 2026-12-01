@@ -24,6 +24,30 @@ screens, open the documentation navigation to switch versions. Pending snapshots
 are hidden. Next displays an unreleased notice, older releases link to latest
 stable, and latest stable has no archive notice.
 
+## Documentation lines
+
+The selector groups stable package releases by compatibility line:
+
+| Package release | Documentation entry | Effect                 |
+| --------------- | ------------------- | ---------------------- |
+| `0.0.0`         | `0.0`               | Creates the first line |
+| `0.0.1`         | `0.0`               | Updates the same entry |
+| `0.1.0`         | `0.1`               | Adds a new entry       |
+| `0.1.2`         | `0.1`               | Updates the same entry |
+| `1.0.0`         | `1`                 | Adds a new entry       |
+| `1.4.2`         | `1`                 | Updates the same entry |
+| `2.0.0`         | `2`                 | Adds a new entry       |
+
+Before 1.0, a minor release starts a new docs line. From 1.0 onward, only a major
+release starts a new line. The most recently promoted release in a line supplies
+its content, navigation, and API pages. The stable entry is labeled, for example,
+`0.1 (latest)` or `1 (latest)`. Next stays separate.
+
+Release snapshots retain full IDs such as `v0.1.2` internally. Published files
+remain immutable; promoting a patch selects its snapshot for the existing line.
+Pending releases never replace that line's published content. Prerelease and
+custom IDs keep their full labels instead of joining a stable line.
+
 ## Snapshot and publish
 
 Run commands from the directory containing `docs-kit.config.ts`:
@@ -68,17 +92,17 @@ Legacy array manifests are read as pending snapshots: promote released versions
 explicitly rather than inferring publication from a directory name.
 
 Snapshots cannot be overwritten. IDs accept 1–64 lowercase letters, digits, dots,
-underscores, or hyphens, starting with a letter or digit. A leading `v` before a
-number is omitted from URLs, so `v1.0.0` uses `/v/1.0.0/`. IDs that would produce
-the same URL are rejected.
+underscores, or hyphens, starting with a letter or digit. Stable archive URLs use the documentation line: `v0.1.2` uses `/v/0.1/`,
+and `v1.4.2` uses `/v/1/`. A leading `v` is omitted from numeric labels. IDs
+that identify the same release, such as `v1.0.0` and `1.0.0`, are rejected.
 
 ## Production routes
 
-| Page           | Latest stable         | Next                       | Older `v0.9.0`                |
-| -------------- | --------------------- | -------------------------- | ----------------------------- |
-| Guide overview | `/docs/`              | `/next/docs/`              | `/v/0.9.0/docs/`              |
-| Installation   | `/docs/installation/` | `/next/docs/installation/` | `/v/0.9.0/docs/installation/` |
-| API overview   | `/api-references/`    | `/next/api-references/`    | `/v/0.9.0/api-references/`    |
+| Page           | Latest stable         | Next                       | Older line `0.9`            |
+| -------------- | --------------------- | -------------------------- | --------------------------- |
+| Guide overview | `/docs/`              | `/next/docs/`              | `/v/0.9/docs/`              |
+| Installation   | `/docs/installation/` | `/next/docs/installation/` | `/v/0.9/docs/installation/` |
+| API overview   | `/api-references/`    | `/next/api-references/`    | `/v/0.9/api-references/`    |
 
 The deployment base path prefixes every route. Switching versions preserves the
 page, query, and fragment when the destination contains that page; otherwise it
@@ -103,17 +127,19 @@ pnpm exec docs-kit preview
 ```
 
 Development opens Next at the default URLs with live updates. Published releases
-are available at `/v/<version>/`; their previews and the `/next/` preview are built
+are available at `/v/<line>/`; their previews and the `/next/` preview are built
 at startup. Use the default development URLs while editing. Restart after changing
 snapshots, publication state, version settings, or shared branding for previews.
 
 Production builds the default site, Next, and published releases into one static
 `dist/`. Preview uses these production routes. Pending snapshots are validated but
-never included in output. Every published release adds a site build, so retain
-versions that need distinct documentation.
+never included in output. Only the selected snapshot for each published line adds a site build. Superseded
+patch snapshots remain on disk for release verification and rollback.
 
-To remove an old release, remove its manifest entry and directory, then rebuild.
-If removing latest stable, point `latest` at another published snapshot or `null`.
+To remove a docs line, remove all its release entries and directories, then rebuild.
+Removing just its selected snapshot makes the next published snapshot in that line
+available. If removing latest stable, point `latest` at another published snapshot
+or `null`.
 Set `versioning: false` to build only `content/` at the default URLs while keeping
 committed snapshots.
 

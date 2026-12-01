@@ -77,8 +77,10 @@ Each documentation version searches its own content.
 
 New snapshots are pending. They stay hidden from the selector and public builds
 until you run `pnpm exec docs-kit promote <id>` after publishing that release.
-Check `versions/versions.json`: `latest` must name a published snapshot, or be
-`null` before the first publication.
+Promoting a patch updates the existing docs line instead of adding another
+selector entry. Lines use the minor version before 1.0 and the major version
+from 1.0 onward. Check `versions/versions.json`: `latest` must name a published
+snapshot, or be `null` before the first publication.
 
 The selector can open when Next is the only entry. Creating a pending snapshot
 does not add another public choice. Restart development after changing publication

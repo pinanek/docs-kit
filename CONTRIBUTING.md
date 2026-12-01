@@ -74,7 +74,10 @@ overrides. When the basic starter changes, run the example checks and builds.
 
 Docs Kit starts at `0.0.0`. Release Please manages version bumps, the package
 changelog, release pull requests, and GitHub releases for `packages/docs-kit/`.
-Use Conventional Commits such as `fix:`, `feat:`, and `feat!:`.
+The first release is `0.1.0`. Before 1.0, `fix:` bumps the patch version and
+`feat:` or a breaking change bumps the minor version. The `initial-version`
+setting applies only before the first release; it does not pin later releases.
+Set an explicit release version when you decide to publish 1.0.
 
 ### Release pull requests
 
@@ -151,7 +154,10 @@ For version `0.0.0`, this creates `packages/docs/versions/v0.0.0/`. Commit the
 snapshot and `versions.json`. It starts pending; creating a snapshot does not
 claim that the package is published. After publication, the workflow runs
 `docs-kit promote v0.0.0`. Latest stable uses `/docs/` and `/api-references/`,
-Next uses `/next/`, and older published releases use `/v/0.0.0/`.
+Next uses `/next/`, and archive URLs use docs lines such as `/v/0.0/` or `/v/1/`.
+The selector adds a line for each 0.x minor release, then each major release from
+1.0 onward. Patch releases update the existing line through a new immutable
+release snapshot.
 See [Documentation versions](https://docs-kit.pinanek.me/docs/publishing/versioning/) for the shared routing behavior.
 
 ## Cloudflare Pages
