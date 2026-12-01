@@ -5,9 +5,8 @@ description: "Write pages with frontmatter, headings, alerts, images, tables, an
 
 # Markdown
 
-Write `.md` or `.mdx` files under `content/`. Use `.md` for prose and ordinary
-Markdown. Use `.mdx` when a page includes JSX, such as the built-in code tabs or
-a custom React component.
+Write `.md` files under `content/`. Pages support ordinary Markdown and JSX,
+such as the built-in code tabs or a custom React component.
 
 ## Page metadata
 
@@ -113,4 +112,4 @@ a^2 + b^2 = c^2
 $$
 
 For highlighted commands and tabbed examples, continue to
-[Code blocks](./code-blocks.mdx).
+[Code blocks](./code-blocks.md).

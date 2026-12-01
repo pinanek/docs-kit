@@ -29,10 +29,10 @@ use a filename such as `docskit.config.ts` so the reader knows where to paste it
 
 ## Show alternatives in tabs
 
-Use an `.mdx` page for `CodeTabs` and `CodeTab`. They are included in the default
+Use an `.md` page for `CodeTabs` and `CodeTab`. They are included in the default
 Markdown component map, so a page does not need to import them.
 
-````mdx title="content/installation.mdx"
+````mdx title="content/installation.md"
 <CodeTabs>
 <CodeTab label="pnpm">
 
@@ -81,4 +81,4 @@ in the page; the `tabs` metadata prop is generated internally.
 
 Run `pnpm build` after adding tabs, then use `pnpm preview` to check the rendered
 page and copy buttons. For custom elements beyond the built-in Markdown map, see
-[Components and styles](../customization/components-and-styles.mdx).
+[Components and styles](../customization/components-and-styles.md).

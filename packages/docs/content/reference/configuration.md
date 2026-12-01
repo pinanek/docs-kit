@@ -123,8 +123,8 @@ configuration. See [Versioning](../publishing/versioning.md).
 Module and stylesheet paths are relative to the docs project. `homepage` selects
 a module with a default React component export. `pages` maps static routes such
 as `/logos/` to modules with the same export. `components` selects a module with a
-default MDX component map export. Read [Pages](../customization/pages.mdx)
-and [Components and styles](../customization/components-and-styles.mdx) for working
+default MDX component map export. Read [Pages](../customization/pages.md)
+and [Components and styles](../customization/components-and-styles.md) for working
 examples.
 
 ## Environment variables

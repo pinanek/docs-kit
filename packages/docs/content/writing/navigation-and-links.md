@@ -15,7 +15,7 @@ find those routes. Add a page under `content/`, then link to its public route in
 | ---------------------------------- | -------------------------------------------- |
 | `content/index.md`                 | `/docs/`                                     |
 | `content/installation.md`          | `/docs/installation/`                        |
-| `content/guides/index.mdx`         | `/docs/guides/`                              |
+| `content/guides/index.md`          | `/docs/guides/`                              |
 | `content/guides/setup.md`          | `/docs/guides/setup/`                        |
 | `content/api-references/index.md`  | `/api-references/`                           |
 | `content/api-references/client.md` | `/api-references/client/`                    |
@@ -85,7 +85,7 @@ Read [installation](../getting-started/installation.md).
 Read [deployment settings](../publishing/deployment.md#deploy-under-a-subpath).
 ```
 
-Docskit resolves `.md` and `.mdx` links into public page URLs and keeps their query
+Docskit resolves Markdown file links into public page URLs and keeps their query
 strings and fragments. A bare fragment such as `#examples` stays on the page.
 External links keep their original URL.
 
@@ -99,5 +99,5 @@ Keep config links rooted at `/docs/` or `/api-references/`. A site deployed unde
 For example, Next's guide overview becomes `/project/next/docs/` in production.
 
 Use the public `Link` component in custom React pages so those pages follow the
-same navigation behavior. The [pages guide](../customization/pages.mdx)
+same navigation behavior. The [pages guide](../customization/pages.md)
 shows a complete example.

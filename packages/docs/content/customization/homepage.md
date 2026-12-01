@@ -5,5 +5,5 @@ description: "Find the guide to custom homepages and standalone React pages."
 
 # Homepage
 
-Read [Pages](./pages.mdx) to replace the homepage or add standalone routes such
+Read [Pages](./pages.md) to replace the homepage or add standalone routes such
 as `/about/` and `/logos/`.

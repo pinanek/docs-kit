@@ -83,5 +83,5 @@ pnpm preview
 The build checks Markdown frontmatter and renders the page. Preview also lets you
 check search against the completed index.
 
-Read [Markdown](../writing/markdown.mdx) for alerts, tables, and images, or
+Read [Markdown](../writing/markdown.md) for alerts, tables, and images, or
 [Navigation and links](../writing/navigation-and-links.md) to organize more pages.

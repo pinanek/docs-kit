@@ -44,7 +44,7 @@ and snapshots when your site needs them.
 paths. Keep it declarative because the same configuration is used on the server
 and in the browser.
 
-`content/` contains `.md` and `.mdx` pages. `content/index.md` supplies `/docs/`.
+`content/` contains `.md` pages. `content/index.md` supplies `/docs/`.
 Folders become route segments; `content/guides/installation.md` supplies
 `/docs/guides/installation/`. API pages under `content/api-references/` use the
 separate `/api-references/` route.

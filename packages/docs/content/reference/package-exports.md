@@ -31,7 +31,7 @@ import type { DocsConfig, MDXComponents, MetadataValues } from "@pinanek/docskit
 | `@pinanek/docskit/content`    | `createDocuments`, `DocumentModule`, `DocumentRecord`, `DocumentCollection`                  | Content collection and Markdown link resolution               |
 | `@pinanek/docskit/documents`  | `Document`, `getStaticPaths`                                                                 | Configured documentation rendering                            |
 | `@pinanek/docskit/styles.css` | Shared stylesheet                                                                            | Advanced integrations that supply their own application shell |
-| `@pinanek/docskit/client`     | Ambient `*.md` and `*.mdx` declarations                                                      | Markdown imports in TypeScript                                |
+| `@pinanek/docskit/client`     | Ambient Markdown module declarations                                                         | Markdown imports in TypeScript                                |
 
 The CLI loads the shared stylesheet and Markdown declarations automatically.
 Custom homepages normally need only `link` and `metadata`. The configured
@@ -71,4 +71,4 @@ and virtual-module declarations. They may change with the implementation; use
 the public entry points in project code.
 
 Keep custom components in your project and reference them through
-`docskit.config.ts`. See [Components and styles](../customization/components-and-styles.mdx) for examples.
+`docskit.config.ts`. See [Components and styles](../customization/components-and-styles.md) for examples.

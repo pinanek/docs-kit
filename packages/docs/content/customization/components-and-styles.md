@@ -52,9 +52,9 @@ export default {
 } satisfies MDXComponents;
 ```
 
-Then use it in an `.mdx` file:
+Then use it in an `.md` file:
 
-```mdx title="content/guides/commands.mdx — page body"
+```mdx title="content/guides/commands.md — page body"
 <CommandNote>Run commands from your project root.</CommandNote>
 ```
 

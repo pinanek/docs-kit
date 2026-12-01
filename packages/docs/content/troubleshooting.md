@@ -39,13 +39,13 @@ matching `navigation` or `apiNavigation` array. Use the public route in `href`,
 such as `/docs/guides/setup/`, and create the matching content file.
 
 If the build reports duplicate routes, look for both `guides.md` and
-`guides/index.md`, or `.md` and `.mdx` files with the same route. Keep one source
+`guides/index.md`. Keep one source
 for each route. See [Navigation and links](./writing/navigation-and-links.md).
 
 ## A Markdown page fails to build
 
-Every page needs `title` and `description` in YAML frontmatter. Use `.mdx` for
-pages containing JSX such as code tabs. Check the source filename in the error.
+Every page needs `title` and `description` in YAML frontmatter. Markdown pages
+can include JSX such as code tabs. Check the source filename in the error.
 For tab errors, verify that labels are nonempty and unique, and that `CodeTabs`
 contains only `CodeTab` elements. Keep blank lines around fenced code.
 

@@ -95,4 +95,4 @@ version control.
 The [branded example](https://github.com/pinanek/docskit/tree/main/examples/branded)
 shows theme variants, a favicon, GitHub navigation, footer icons, and social-image
 configuration together. To adjust colors or typography, see
-[Components and styles](./components-and-styles.mdx).
+[Components and styles](./components-and-styles.md).

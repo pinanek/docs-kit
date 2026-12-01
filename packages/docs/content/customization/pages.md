@@ -123,7 +123,7 @@ Create the selected file and scope its rules to your page's class:
 ```
 
 Custom styles load after the built-in styles. Use the theme tokens described in
-[Components and styles](./components-and-styles.mdx) for colors and typography.
+[Components and styles](./components-and-styles.md) for colors and typography.
 
 This site's [Logos page](/logos/) uses
 [`components/logos.tsx`](https://github.com/pinanek/docskit/blob/main/packages/docs/components/logos.tsx)
