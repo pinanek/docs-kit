@@ -16,6 +16,7 @@ export default defineConfig({
     },
   ],
   ignorePatterns: [
+    "packages/docskit/CHANGELOG.md",
     "packages/docs/versions/**",
     "**/node_modules/**",
     "**/dist/**",

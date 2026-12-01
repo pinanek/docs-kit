@@ -51,7 +51,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm docs:snapshot --refresh-unreleased
-      - run: pnpm exec oxfmt --write README.md packages/docs/content/getting-started/installation.md packages/docskit/CHANGELOG.md
       - run: pnpm test
       - run: pnpm check
       - run: pnpm lint
@@ -63,7 +62,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md packages/docs/content/getting-started/installation.md packages/docs/versions packages/docskit/CHANGELOG.md
+          git add README.md packages/docs/content/getting-started/installation.md packages/docs/versions
           if ! git diff --cached --quiet; then
             git commit -m "docs: snapshot API reference for release"
             git push origin HEAD
