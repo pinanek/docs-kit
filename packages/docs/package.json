@@ -13,7 +13,8 @@
     "snapshot": "pnpm api --release && node ../../scripts/snapshot-docs.mjs"
   },
   "dependencies": {
-    "@pinanek/docskit": "workspace:*"
+    "@pinanek/docskit": "workspace:*",
+    "lucide-react": "^1.78.0"
   },
   "devDependencies": {
     "typedoc": "^0.28.20",
