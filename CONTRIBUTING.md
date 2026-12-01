@@ -97,11 +97,14 @@ frozen. Pending snapshots stay out of public builds and the version selector.
 
 ### Repository setup
 
-- Enable GitHub Actions to create pull requests in repository settings.
-- For normal PR checks to run automatically on bot-created PRs, configure
-  `RELEASE_PLEASE_TOKEN` with a GitHub App or personal access token that can create
-  PRs and update repository contents. The workflow otherwise uses `GITHUB_TOKEN`;
-  its generated PR events do not start other workflows automatically.
+- In Settings → Actions → General → Workflow permissions, enable
+  **Allow GitHub Actions to create and approve pull requests**.
+  Release Please uses the built-in `GITHUB_TOKEN`, so PRs are created by
+  `github-actions[bot]`; no personal access token is used.
+- Bot-generated pushes do not start push workflows, and bot-created PR workflow
+  runs require approval. After preparing a release snapshot, the workflow
+  explicitly dispatches `Check` on the release branch using `GITHUB_TOKEN`.
+  See [GitHub's workflow-trigger rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
 - Allow the release workflow to push the publication manifest to `main`. If branch
   protection restricts pushes, grant the release bot the required access.
 - Create the GitHub environment `npm` and add its `NPM_TOKEN` secret with
