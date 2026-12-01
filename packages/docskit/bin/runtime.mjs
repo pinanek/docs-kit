@@ -201,6 +201,7 @@ export default defineDocsConfig({
   watchConfigFile: ${JSON.stringify(configFile)},
   versionState: ${JSON.stringify(options.versionState ?? createVersionState(options.configOverrides?.basePath))},
   archiveDirectories: ${JSON.stringify(options.archiveDirectories ?? [])},
+  discovery: ${JSON.stringify(options.discovery)},
   contentFile: ${JSON.stringify(join(runtime, "src", "content.ts"))},
 });
 `,

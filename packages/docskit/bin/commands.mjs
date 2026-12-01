@@ -6,6 +6,7 @@ import { prepareRuntime } from "./runtime.mjs";
 import { runTool } from "./process.mjs";
 import { loadProject, snapshotVersion, promoteVersion } from "./versions.mjs";
 import { withBasePath } from "../dist/config.js";
+import { writeDiscoveryFiles } from "../dist/lib/discovery.js";
 
 async function prepareSites(projectRoot, mode) {
   const project = await loadProject(projectRoot, mode);
@@ -18,7 +19,16 @@ async function prepareSites(projectRoot, mode) {
       site.entry.id === null ? "next" : `release-${site.entry.id}`,
     ),
   }));
+  const discovery = {
+    config: project.config,
+    state: project.state,
+    sites: [project.primary, ...additionalSites].map(({ entry, contentRoot }) => ({
+      entry,
+      contentRoot,
+    })),
+  };
   const runtime = await prepareRuntime(projectRoot, {
+    discovery,
     pages: project.config.pages,
     contentRoot: project.primary.contentRoot,
     configOverrides: project.primary.navigation,
@@ -47,7 +57,7 @@ async function prepareSites(projectRoot, mode) {
       sharedPages: true,
     });
   }
-  return { ...project, runtime, additionalSites };
+  return { ...project, runtime, additionalSites, discovery };
 }
 
 async function buildSite(runtime) {
@@ -119,7 +129,10 @@ export async function check({ projectRoot }) {
 }
 
 export async function build({ projectRoot }) {
-  const { runtime, additionalSites, config } = await prepareSites(projectRoot, "production");
+  const { runtime, additionalSites, config, discovery } = await prepareSites(
+    projectRoot,
+    "production",
+  );
   for (const site of additionalSites) await buildSite(site.runtime);
   await buildSite(runtime);
 
@@ -130,6 +143,8 @@ export async function build({ projectRoot }) {
       { recursive: true },
     );
   }
+
+  await writeDiscoveryFiles(discovery, resolve(runtime, "dist/public"));
 
   const output = resolve(projectRoot, "dist");
   await rm(output, { recursive: true, force: true });

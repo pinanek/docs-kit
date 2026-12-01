@@ -5,6 +5,17 @@ export type Group = { label: string; items: Item[] };
 export type Item = NavLink | Group;
 export type ThemeAsset = string | { light: string; dark: string };
 
+export interface SitemapConfig {
+  includeNext?: boolean;
+  includeArchives?: boolean;
+}
+
+export interface EditLinkConfig {
+  /** HTTP(S) URL template with :path replaced by the content-relative filename. */
+  pattern: string;
+  text?: string;
+}
+
 export interface VersioningConfig {
   currentLabel?: string;
   defaultVersion?: "latest" | "next";
@@ -35,6 +46,14 @@ export interface DocsConfig {
   og?: OgImageConfig | false;
   /** Enable documentation snapshots and a version selector. */
   versioning?: VersioningConfig | false;
+  /** Generate sitemap.xml. Next and archives are excluded once stable docs exist. */
+  sitemap?: SitemapConfig | boolean;
+  /** Generate robots.txt with the sitemap URL. Defaults to true. */
+  robots?: boolean;
+  /** Export Markdown and LLM files and show page copy/download actions. Defaults to true. */
+  markdown?: boolean;
+  /** Show source editing links on live authored pages; frozen snapshots are excluded. */
+  editLink?: EditLinkConfig | false;
   lang?: string;
   copyright?: string;
   navigation: Group[];
@@ -68,6 +87,10 @@ export interface ResolvedDocsConfig extends DocsConfig {
   apiNavigation: Group[];
   og: OgImageConfig | false;
   versioning: Required<VersioningConfig> | false;
+  sitemap: Required<SitemapConfig> | false;
+  robots: boolean;
+  markdown: boolean;
+  editLink: Required<EditLinkConfig> | false;
 }
 
 export function defineDocs(config: DocsConfig): ResolvedDocsConfig {
@@ -88,6 +111,14 @@ export function defineDocs(config: DocsConfig): ResolvedDocsConfig {
 
   const origin = new URL(config.url);
   if (!["http:", "https:"].includes(origin.protocol)) throw new Error("url must use http or https");
+  if (config.editLink) {
+    const editUrl = new URL(config.editLink.pattern.replaceAll(":path", "index.md"));
+    if (
+      !config.editLink.pattern.includes(":path") ||
+      !["http:", "https:"].includes(editUrl.protocol)
+    )
+      throw new Error("editLink.pattern must be an HTTP(S) URL containing :path");
+  }
   if (
     config.versioning &&
     !config.versioning.currentLabel?.trim() &&
@@ -112,6 +143,19 @@ export function defineDocs(config: DocsConfig): ResolvedDocsConfig {
     ...(generateOg && config.image === undefined ? { image: "/og.png" } : {}),
     imageAlt: config.imageAlt ?? `${config.name} — ${config.description}`,
     og: generateOg ? (config.og ?? {}) : false,
+    sitemap:
+      config.sitemap === false
+        ? false
+        : {
+            includeNext: typeof config.sitemap === "object" && config.sitemap.includeNext === true,
+            includeArchives:
+              typeof config.sitemap === "object" && config.sitemap.includeArchives === true,
+          },
+    robots: config.robots ?? true,
+    markdown: config.markdown ?? true,
+    editLink: config.editLink
+      ? { pattern: config.editLink.pattern, text: config.editLink.text ?? "Edit this page" }
+      : false,
     versioning: config.versioning
       ? {
           currentLabel: config.versioning.currentLabel ?? "Next (unreleased)",

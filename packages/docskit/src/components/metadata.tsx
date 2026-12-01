@@ -1,5 +1,6 @@
 import { withBasePath } from "../config.js";
 import { pagePath, site, url, versions } from "../site.js";
+import { indexVersion } from "../lib/indexing.js";
 
 export type MetadataValues = {
   title?: string;
@@ -8,6 +9,7 @@ export type MetadataValues = {
   image?: string;
   imageAlt?: string;
   type?: "website" | "article";
+  noIndex?: boolean;
 };
 
 export function Metadata({
@@ -17,9 +19,13 @@ export function Metadata({
   image = site.image,
   imageAlt = site.imageAlt,
   type = "website",
+  noIndex,
 }: MetadataValues): import("react").JSX.Element {
   const pageTitle = title === site.title ? title : `${title} | ${site.name}`;
   const active = versions.entries.find(({ id }) => id === versions.activeId);
+  const documentation = /^\/(docs|api-references)(\/|$)/.test(path);
+  const exclude =
+    noIndex ?? (documentation && active && !indexVersion(active, site, versions.latestId));
   const canonicalPath =
     /^\/(docs|api-references)(\/|$)/.test(path) && active
       ? withBasePath(pagePath(path), active.basePath)
@@ -32,6 +38,7 @@ export function Metadata({
       <title>{pageTitle}</title>
       <meta name="generator" content="@pinanek/docskit" />
       <meta name="description" content={description} />
+      {exclude && <meta name="robots" content="noindex, follow" />}
       <link rel="canonical" href={pageUrl} />
       <meta property="og:type" content={type} />
       <meta property="og:title" content={pageTitle} />

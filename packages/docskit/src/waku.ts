@@ -20,6 +20,8 @@ import { ogLogoPlugin } from "./plugins/og-logo.js";
 import { archivePreviewPlugin, type ArchiveDirectory } from "./plugins/archive-preview.js";
 import { createVersionState, type VersionState } from "./versions.js";
 import { normalizeBasePath, type ThemeAsset, type OgImageConfig } from "./config.js";
+import { discoveryPlugin } from "./plugins/discovery.js";
+import type { DiscoveryOptions } from "./lib/discovery.js";
 
 export interface DocsBuildOptions {
   basePath?: string;
@@ -36,6 +38,7 @@ export interface DocsBuildOptions {
   watchConfigFile?: string;
   versionState?: VersionState;
   archiveDirectories?: ArchiveDirectory[];
+  discovery?: DiscoveryOptions;
 }
 
 export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
@@ -114,6 +117,7 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
   };
   return [
     bindings,
+    discoveryPlugin(options.discovery),
     archivePreviewPlugin(options.archiveDirectories ?? []),
     ogLogoPlugin(projectRoot, options),
     mdx({

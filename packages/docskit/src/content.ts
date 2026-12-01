@@ -1,6 +1,7 @@
 import type { MetadataValues } from "./components/metadata.js";
 import type { MDXModule } from "mdx/types";
 import type { TocItem } from "./features/documentation/types.js";
+import { documentSlug } from "./lib/document-path.js";
 
 export type DocumentModule = MDXModule & { toc: TocItem[]; metadata: MetadataValues };
 
@@ -28,13 +29,6 @@ export function createDocuments(
 
   if (documents.size !== entries.length) {
     throw new Error("Documentation files resolve to duplicate routes");
-  }
-
-  function documentSlug(file: string): string {
-    return file
-      .replace(/^\/content\//, "")
-      .replace(/(^|\/)index\.(?:md|mdx)$/, "")
-      .replace(/\.(?:md|mdx)$/, "");
   }
 
   function isApiReference(slug: string): boolean {

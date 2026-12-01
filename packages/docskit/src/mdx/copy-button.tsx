@@ -1,5 +1,6 @@
 "use client";
 
+import { copyText } from "../lib/clipboard.js";
 import { feedbackSpringConfig } from "../lib/motion.js";
 import { Button } from "@base-ui/react/button";
 import { animated, useReducedMotion, useSpring } from "@react-spring/web";
@@ -33,31 +34,7 @@ export function CopyButton({ text }: { text: string }): import("react").JSX.Elem
     setState("copying");
 
     try {
-      if (navigator.clipboard && globalThis.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const previousFocus = document.activeElement;
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.readOnly = true;
-        textarea.tabIndex = -1;
-        textarea.setAttribute("aria-hidden", "true");
-        Object.assign(textarea.style, {
-          position: "fixed",
-          inset: "0",
-          opacity: "0",
-          pointerEvents: "none",
-        });
-        document.body.append(textarea);
-
-        try {
-          textarea.select();
-          if (!document.execCommand("copy")) throw new Error("Unable to copy code");
-        } finally {
-          textarea.remove();
-          if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true });
-        }
-      }
+      await copyText(text);
       if (!mounted.current) return;
       setState("copied");
     } catch {

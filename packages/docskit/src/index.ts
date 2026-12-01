@@ -15,6 +15,8 @@ export type {
   ThemeAsset,
   OgImageConfig,
   VersioningConfig,
+  SitemapConfig,
+  EditLinkConfig,
   MDXComponents,
 } from "./config.js";
 export type { MetadataValues } from "./components/metadata.js";
