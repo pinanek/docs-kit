@@ -29,7 +29,7 @@ location of this repository:
 
 ```sh
 cd /path/to/project/docs
-pnpm add /path/to/docskit/pinanek-docskit-0.1.0.tgz
+pnpm add /path/to/docskit/pinanek-docskit-0.2.0.tgz
 pnpm dev
 ```
 
