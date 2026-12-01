@@ -1,3 +1,4 @@
+.DS_Store
 node_modules/
 dist/
 .waku/
@@ -7,3 +8,11 @@ dist/
 /examples/branded/content/
 /examples/custom-homepage/content/
 /packages/docskit/LICENSE
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
