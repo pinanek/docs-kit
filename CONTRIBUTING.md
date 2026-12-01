@@ -170,7 +170,7 @@ It checks out the latest `main`, including publication-state commits made with
 A completed check for an older main commit is skipped if `main` has advanced.
 Deployments share a concurrency group and finish one at a time.
 
-Create a Cloudflare Pages project named `docs-kit` with production branch `main`.
+Create a Cloudflare Pages project named `docskit` with production branch `main`.
 Use a Direct Upload project for this workflow. Configure the custom domain
 `docs-kit.pinanek.me` on that project. If a Git-integrated project already exists,
 disable its automatic builds when using Actions to avoid duplicate deployments.
@@ -183,7 +183,7 @@ Set these GitHub repository secrets:
 | `CLOUDFLARE_API_TOKEN`  | Token with Account → Cloudflare Pages → Edit for that account |
 
 If the project has a different name, set the repository variable
-`CLOUDFLARE_PAGES_PROJECT`. It defaults to `docs-kit`. The workflow records its
+`CLOUDFLARE_PAGES_PROJECT`. It defaults to `docskit`. The workflow records its
 result in the `pages` GitHub environment. Repository secrets are used
 by both automatic deployments and the reusable workflow called after a release.
 

@@ -38,7 +38,7 @@ jobs:
     env:
       DOCS_SITE_URL: https://docs-kit.pinanek.me
       DOCS_BASE_PATH: /
-      PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'docs-kit' }}
+      PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'docskit' }}
     steps:
       - uses: actions/checkout@v7
         with:
