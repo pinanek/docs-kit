@@ -99,5 +99,5 @@ Keep config links rooted at `/docs/` or `/api-references/`. A site deployed unde
 For example, Next's guide overview becomes `/project/next/docs/` in production.
 
 Use the public `Link` component in custom React pages so those pages follow the
-same navigation behavior. The [homepage guide](../customization/homepage.mdx)
+same navigation behavior. The [pages guide](../customization/pages.mdx)
 shows a complete example.

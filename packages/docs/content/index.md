@@ -36,7 +36,7 @@ and a search index. Publish that directory to your static host.
 | Show commands in tabs                            | [Code blocks](./writing/code-blocks.mdx)                  |
 | Organize the sidebar or add GitHub to the navbar | [Navigation and links](./writing/navigation-and-links.md) |
 | Add logos, a favicon, or footer links            | [Branding](./customization/branding.md)                   |
-| Build a React landing page                       | [Homepage](./customization/homepage.mdx)                  |
+| Add React pages or a custom homepage             | [Pages](./customization/pages.mdx)                        |
 | Add generated API documentation                  | [API documentation](./writing/api-reference.md)           |
 | Publish stable and unreleased docs               | [Versioning](./publishing/versioning.md)                  |
 | Build and upload your site                       | [Deployment](./publishing/deployment.md)                  |

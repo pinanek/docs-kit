@@ -6,7 +6,7 @@ export default defineDocs({
   repository: "https://github.com/pinanek/docskit",
   copyright: "© 2026 Docskit contributors",
   footerLinks: [
-    { label: "Logos", href: "https://github.com/pinanek/docskit/tree/main/logos", icon: "Images" },
+    { label: "Logos", href: "/logos/", icon: "Images" },
     {
       label: "MIT License",
       href: "https://github.com/pinanek/docskit/blob/main/LICENSE",
@@ -27,6 +27,8 @@ export default defineDocs({
   url: process.env.DOCS_SITE_URL ?? "https://docskit.pinanek.me/",
   basePath: process.env.DOCS_BASE_PATH ?? "/",
   homepage: "./components/homepage.tsx",
+  pages: { "/logos/": "./components/logos.tsx" },
+  styles: ["./components/logos.css"],
   versioning: { currentLabel: "Next (unreleased)", defaultVersion: "latest" },
   apiNavigation,
   og: {
@@ -87,8 +89,8 @@ export default defineDocs({
           href: "/docs/customization/branding/",
         },
         {
-          label: "Homepage",
-          href: "/docs/customization/homepage/",
+          label: "Pages",
+          href: "/docs/customization/pages/",
         },
         {
           label: "Components and styles",

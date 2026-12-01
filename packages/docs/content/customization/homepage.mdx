@@ -1,73 +1,9 @@
 ---
 title: "Homepage"
-description: "Replace the default homepage with a React component while keeping shared navigation and metadata."
+description: "Find the guide to custom homepages and standalone React pages."
 ---
 
 # Homepage
 
-A custom homepage replaces `/` inside the site's shared navigation and footer.
-The `/docs/` overview stays available. Without a custom component, the homepage
-renders the documentation overview.
-
-## Create the component
-
-Create `components/homepage.tsx` in your docs project:
-
-```tsx title="components/homepage.tsx"
-import { Link } from "@pinanek/docskit/link";
-import { Metadata } from "@pinanek/docskit/metadata";
-
-export default function Homepage() {
-  return (
-    <article className="project-home">
-      <Metadata title="My Project" path="/" />
-      <h1>My Project</h1>
-      <p>Read the guide to get started.</p>
-      <Link to="/docs/">Documentation</Link>
-    </article>
-  );
-}
-```
-
-Use the package's `Link` for internal navigation. It works with the configured
-deployment base path. Use `Metadata` for the title, description, canonical URL,
-and social metadata; it falls back to your site settings for omitted values.
-
-The component above produces a heading, a short introduction, and a Documentation
-link. It uses a plain article so you can style the page without rebuilding the
-shared header and footer.
-
-## Select it in the config
-
-Add the homepage path to `docskit.config.ts`:
-
-```ts
-homepage: "./components/homepage.tsx",
-styles: ["./styles/theme.css"],
-```
-
-Paths are relative to the docs project. Create the stylesheet selected above:
-
-```css title="styles/theme.css"
-.project-home {
-  max-inline-size: 70ch;
-  margin-inline: auto;
-  padding: 3rem 1.5rem;
-}
-```
-
-Custom styles load after the built-in styles. For color and font tokens, read
-[Components and styles](./components-and-styles.mdx).
-
-## Check the page
-
-Run `pnpm check` to check the component and config, then `pnpm dev` and open `/`.
-Check that the Documentation link opens `/docs/`. Run `pnpm build` and
-`pnpm preview` to inspect the final HTML and assets before deployment.
-
-A versioned site keeps one shared homepage. Next and archive homepages link back
-to that page, while their documentation routes keep the selected version.
-
-For a larger example, see this site's `packages/docs/components/homepage.tsx` and
-its `components/home/` directory. The repository also includes a smaller
-[custom homepage example](https://github.com/pinanek/docskit/tree/main/examples/custom-homepage).
+Read [Pages](./pages.mdx) to replace the homepage or add standalone routes such
+as `/about/` and `/logos/`.
