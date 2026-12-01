@@ -2,6 +2,10 @@
   "latest": "v0.2.1",
   "versions": [
     {
+      "id": "v0.2.2",
+      "status": "pending"
+    },
+    {
       "id": "v0.2.1",
       "status": "published"
     },

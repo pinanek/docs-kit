@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/pinanek/docskit/compare/v0.2.1...v0.2.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* prebundle Base UI CommonJS shims in development ([6078b51](https://github.com/pinanek/docskit/commit/6078b51802cd99b32643aa760de05f168c0605ff482c78177a3ae392502e2ac4))
+
 ## [0.2.1](https://github.com/pinanek/docskit/compare/v0.2.0...v0.2.1) (2026-12-01)
 
 
