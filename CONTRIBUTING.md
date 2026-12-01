@@ -32,7 +32,7 @@ invokes pnpm's built-in package documentation command.
 | `pnpm pack:lib`       | Build and pack the installable library tarball                   |
 
 Only add tests when explicitly requested, as specified in `AGENTS.md`. Run the
-existing checks relevant to your change. Markdown examples and MDX components
+existing checks relevant to your change. Markdown examples and React components
 need a docs build as well as the TypeScript check.
 
 ## Documentation

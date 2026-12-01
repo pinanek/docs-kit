@@ -35,7 +35,7 @@ component.
 Custom anchor components receive document URLs after Docskit resolves Markdown
 filename links. Preserve the supplied `href` when rendering an anchor.
 
-## Add a component for MDX pages
+## Add a component to Markdown pages
 
 You can also expose a named React component in the map:
 
@@ -87,10 +87,10 @@ light and dark themes when changing colors. Use logical properties such as
 
 Documentation snapshots freeze Markdown and navigation. Components and styles
 come from the current project. Keep your component props compatible with older
-MDX pages while those versions are published.
+Markdown pages while those versions are published.
 
-Run `pnpm check` for TypeScript component checks and `pnpm build` to render MDX
-uses. To inspect a working project, open the repository's
+Run `pnpm check` for TypeScript component checks and `pnpm build` to render the
+pages that use them. To inspect a working project, open the repository's
 [custom homepage example](https://github.com/pinanek/docskit/tree/main/examples/custom-homepage).
 The [package exports reference](../reference/package-exports.md) lists the public
 components available for advanced customization.
