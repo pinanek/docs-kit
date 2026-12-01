@@ -28,6 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
     timeout-minutes: 45
     steps:
       - name: Validate the release tag
@@ -64,8 +65,6 @@ jobs:
       - run: pnpm pack:lib
       - name: Publish the verified package
         run: npm publish "pinanek-docskit-${RELEASE_VERSION}.tgz" --access public --ignore-scripts
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Promote the published documentation
         working-directory: packages/docs
         run: node ../docskit/bin/docskit.mjs promote "$RELEASE_TAG"

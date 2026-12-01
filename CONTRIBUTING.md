@@ -121,11 +121,12 @@ frozen. Pending snapshots stay out of public builds and the version selector.
   See [GitHub's workflow-trigger rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
 - Allow the release workflow to push the publication manifest to `main`. If branch
   protection restricts pushes, grant the release bot the required access.
-- Create the GitHub environment `npm` and add its `NPM_TOKEN` secret with
-  permission to publish `@pinanek/docskit`. The release publishing job uses
-  this environment and passes the token only to the publish step.
-  Token publication must be allowed by the package's npm settings.
-  The job uses Node 26 with package-manager caching disabled.
+- Create the GitHub environment `npm`. In the npm settings for `@pinanek/docskit`,
+  configure a GitHub Actions trusted publisher with owner `pinanek`, repository
+  `docskit`, workflow filename `release.yml`, and environment `npm`. Allow direct
+  `npm publish`. The publishing job uses `id-token: write` for OIDC authentication;
+  an `NPM_TOKEN` secret is no longer required. The job uses Node 26 with
+  package-manager caching disabled. See [npm's trusted publishing guide](https://docs.npmjs.com/trusted-publishers/).
 
 The workflow verifies that the tag, package version, and documentation snapshot
 agree before publishing. Nothing is published by local build or snapshot commands.
