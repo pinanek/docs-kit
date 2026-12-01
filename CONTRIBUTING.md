@@ -81,18 +81,27 @@ Set an explicit release version when you decide to publish 1.0.
 
 ### Release pull requests
 
-The Release workflow runs on `main`. When Release Please opens or updates a
+The Release Please workflow (`release-please.yml`) runs on pushes to `main` and
+can also be started manually on `main`. When Release Please opens or updates a
 release PR, a second job checks out its branch, generates the API reference, and
 snapshots the documentation using the proposed package version. It validates the
 docs build before committing the snapshot back to that PR.
 
 Review the package version, changelog, and documentation snapshot together, then
-merge the PR to release. The workflow publishes the package to npm and attaches
+merge the PR to release. Release Please creates the GitHub release and explicitly
+dispatches the separate Release workflow (`release.yml`) with its tag.
+The Release workflow publishes the package to npm and attaches
 both the package tarball and static documentation archive to the GitHub release.
 After npm publication succeeds, the workflow promotes the snapshot to latest
 stable and commits the publication manifest to `main`. It then rebuilds and
 attaches the documentation artifact. The final job calls the Cloudflare Pages
 workflow to deploy the documentation with the promoted stable version.
+
+The Release workflow also accepts GitHub release `published` events. To publish
+an existing GitHub release manually, select **Actions → Release → Run workflow**,
+choose `main`, and enter its tag, such as `v0.1.0`. The workflow checks out that
+tag and verifies its package version and documentation snapshot. Draft releases
+are rejected. To prepare or update a release PR, run **Release Please** instead.
 
 Pending snapshots can be regenerated only on Release Please branches and only
 when their release tag does not exist. Published or tagged snapshots remain
@@ -107,6 +116,8 @@ frozen. Pending snapshots stay out of public builds and the version selector.
 - Bot-generated pushes do not start push workflows, and bot-created PR workflow
   runs require approval. After preparing a release snapshot, the workflow
   explicitly dispatches `Check` on the release branch using `GITHUB_TOKEN`.
+  It also dispatches `Release` after creating a GitHub release because release
+  events generated with `GITHUB_TOKEN` do not start another workflow.
   See [GitHub's workflow-trigger rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
 - Allow the release workflow to push the publication manifest to `main`. If branch
   protection restricts pushes, grant the release bot the required access.
