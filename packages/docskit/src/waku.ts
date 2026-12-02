@@ -108,6 +108,9 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
           dedupe: ["react", "react-dom", "react-server-dom-webpack"],
           alias: {
             "virtual:docskit/config": configFile,
+            "virtual:docskit/math-styles": fileURLToPath(
+              new URL("./mdx/math-styles.js", import.meta.url),
+            ),
             "virtual:docskit/content": resolve(
               projectRoot,
               options.contentFile ?? "src/content.ts",

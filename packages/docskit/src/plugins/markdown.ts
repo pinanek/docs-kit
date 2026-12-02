@@ -12,6 +12,7 @@ import rehypeAlert from "./rehype-alert.js";
 import rehypeCodeBlock from "./rehype-code-block.js";
 import rehypeCodeTabs from "./rehype-code-tabs.js";
 import rehypeFigure from "./rehype-figure.js";
+import rehypeMathStyles from "./rehype-math-styles.js";
 
 export function markdownPlugin(): ReturnType<typeof mdx> {
   return mdx({
@@ -30,6 +31,7 @@ export function markdownPlugin(): ReturnType<typeof mdx> {
       rehypeAlert,
       rehypeFigure,
       rehypeKatex,
+      rehypeMathStyles,
       rehypeSlug,
       rehypeToc,
       [rehypeComfit, { classPrefix: "syntax-" }],
