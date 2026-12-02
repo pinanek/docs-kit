@@ -1,6 +1,6 @@
 import { Metadata } from "@pinanek/docskit/metadata";
 import { Link } from "@pinanek/docskit/link";
-import { components } from "@pinanek/docskit/mdx";
+import { CodeBlock } from "@pinanek/docskit/mdx";
 import SourceExample from "./home/examples/source.md";
 import ConfigExample from "./home/examples/config.md";
 import BuildExample from "./home/examples/build.md";
@@ -8,6 +8,8 @@ import QuickStart from "./home/examples/quick-start.md";
 import { HomeStory } from "./home/story";
 import { ReadingPreview } from "./home/reading-preview";
 import styles from "./home/home.module.css";
+
+const codeComponents = { pre: CodeBlock };
 
 export default function Homepage() {
   return (
@@ -25,10 +27,10 @@ export default function Homepage() {
 
       <HomeStory
         previews={[
-          <SourceExample key="source" components={components} />,
-          <ConfigExample key="config" components={components} />,
+          <SourceExample key="source" components={codeComponents} />,
+          <ConfigExample key="config" components={codeComponents} />,
           <ReadingPreview key="reading" />,
-          <BuildExample key="build" components={components} />,
+          <BuildExample key="build" components={codeComponents} />,
         ]}
       />
 
@@ -47,7 +49,7 @@ export default function Homepage() {
             </p>
           </header>
           <div>
-            <QuickStart components={components} />
+            <QuickStart components={codeComponents} />
           </div>
         </section>
 

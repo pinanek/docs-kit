@@ -1,4 +1,4 @@
-import { components } from "@pinanek/docskit/mdx";
+import { CodeBlock } from "@pinanek/docskit/mdx";
 import styles from "./story.module.css";
 
 const command = "pnpm add your-package";
@@ -21,13 +21,13 @@ export function ReadingPreview() {
           <h4>Installation</h4>
           <p>Add the package to your project and start building.</p>
           <h5>Install the package</h5>
-          <components.pre data-code={command} data-language="sh" data-title="Terminal">
+          <CodeBlock data-code={command} data-language="sh" data-title="Terminal">
             <code>
               <span className="syntax-line">
                 <span className="syntax-function">pnpm</span> add your-package
               </span>
             </code>
-          </components.pre>
+          </CodeBlock>
           <div className={styles.readingNote}>
             <strong>Tip</strong>
             <p>Keep configuration in version control so your team shares the same setup.</p>

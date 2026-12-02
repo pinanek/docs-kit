@@ -28,7 +28,7 @@ import type { MetadataValues } from "@pinanek/docskit/metadata";
 | `@pinanek/docskit/config`     | Same as the root import                                                                      | Explicit configuration entry point                            |
 | `@pinanek/docskit/link`       | `Link`, `LinkProps`                                                                          | Client navigation in custom components                        |
 | `@pinanek/docskit/metadata`   | `Metadata`, `MetadataValues`                                                                 | Page title, canonical URL, and social metadata                |
-| `@pinanek/docskit/mdx`        | `components`, `MDXComponents`                                                                | Built-in Markdown component map                               |
+| `@pinanek/docskit/mdx`        | `components`, `CodeBlock`, `MDXComponents`                                                   | Built-in Markdown renderers                                   |
 | `@pinanek/docskit/layout`     | `RootElement`, `SiteLayout`, `DocsLayout`                                                    | Shared layouts for advanced integrations                      |
 | `@pinanek/docskit/content`    | `createDocuments`, `DocumentModule`, `DocumentRecord`, `DocumentCollection`, `TocItem`       | Content collection and Markdown link resolution               |
 | `@pinanek/docskit/documents`  | `Document`, `DocumentProps`, `getStaticPaths`                                                | Configured documentation rendering                            |
