@@ -1,22 +1,16 @@
 "use client";
 
 import { Kbd } from "../../components/kbd.js";
-import { Link } from "../../components/navigation-link.js";
-import { search, type SearchResult } from "./pagefind.js";
+import type { SearchState } from "./search-results.js";
 import { useKeyboardShortcuts } from "../../hooks/use-keyboard-shortcuts.js";
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog } from "@base-ui/react/dialog";
-import ArrowDown from "lucide-react/icons/arrow-down";
-import ArrowUp from "lucide-react/icons/arrow-up";
-import CornerDownLeft from "lucide-react/icons/corner-down-left";
 import SearchIcon from "lucide-react/icons/search";
 import X from "lucide-react/icons/x";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import styles from "./search.module.css";
 
 const shortcut = "$mod+KeyK";
-
-type SearchState = { query: string; results: SearchResult[]; status: "ready" | "error" };
 
 function SearchContent({
   inputRef,
@@ -26,42 +20,28 @@ function SearchContent({
   onNavigate: () => void;
 }) {
   const [query, setQuery] = useState("");
-  const [attempt, setAttempt] = useState(0);
+  const [module, setModule] = useState<typeof import("./search-results.js") | "error">();
   const [state, setState] = useState<SearchState>({ query: "", results: [], status: "ready" });
   const term = query.trim();
   const pending = term !== "" && state.query !== term;
   const results = term && !pending && state.status === "ready" ? state.results : [];
+  const Results = module === "error" ? undefined : module?.SearchResults;
 
+  // Keep the input available for the dialog's initial focus while results load.
   useEffect(() => {
-    if (!term) return;
-
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => {
-      search(term).then(
-        (results) => {
-          if (!controller.signal.aborted) setState({ query: term, results, status: "ready" });
-        },
-        () => {
-          if (!controller.signal.aborted) setState({ query: term, results: [], status: "error" });
-        },
-      );
-    }, 160);
-
+    let mounted = true;
+    void import("./search-results.js").then(
+      (loaded) => {
+        if (mounted) setModule(loaded);
+      },
+      () => {
+        if (mounted) setModule("error");
+      },
+    );
     return () => {
-      controller.abort();
-      window.clearTimeout(timer);
+      mounted = false;
     };
-  }, [term, attempt]);
-
-  const message = !term
-    ? "Search guides and API reference."
-    : pending
-      ? "Searching…"
-      : state.status === "error"
-        ? "Search couldn’t load. Try again."
-        : results.length === 0
-          ? `No results for “${term}”. Try another term.`
-          : `${results.length} results`;
+  }, []);
 
   return (
     <Autocomplete.Root
@@ -90,50 +70,21 @@ function SearchContent({
           <X size={20} aria-hidden="true" />
         </Dialog.Close>
       </div>
-      <Autocomplete.Status className={results.length > 0 ? styles.srOnly : styles.status}>
-        {message}
-      </Autocomplete.Status>
-      {term && !pending && state.status === "error" && (
-        <button
-          className={styles.retry}
-          onClick={() => {
-            setState({ query: "", results: [], status: "ready" });
-            setAttempt((attempt) => attempt + 1);
-          }}
-        >
-          Try again
-        </button>
+      {Results ? (
+        <Results
+          term={term}
+          state={state}
+          results={results}
+          onState={setState}
+          onNavigate={onNavigate}
+        />
+      ) : (
+        <output className={styles.status}>
+          {module === "error"
+            ? "Search couldn’t load. Reload the page to try again."
+            : "Loading search…"}
+        </output>
       )}
-      <Autocomplete.List className={styles.results} aria-label="Search results" aria-busy={pending}>
-        {(result: SearchResult) => (
-          <Autocomplete.Item
-            key={result.url}
-            value={result}
-            className={styles.result}
-            render={(props) => (
-              <Link {...props} to={result.url}>
-                {props.children}
-              </Link>
-            )}
-            onClick={onNavigate}
-          >
-            <span className={styles.resultTitle}>{result.meta.title}</span>
-            <span className={styles.excerpt}>{result.excerpt}</span>
-          </Autocomplete.Item>
-        )}
-      </Autocomplete.List>
-      <div className={styles.footer} aria-hidden="true">
-        <span>
-          <ArrowUp size={12} />
-          <ArrowDown size={12} /> Navigate
-        </span>
-        <span>
-          <CornerDownLeft size={12} /> Open
-        </span>
-        <span className={styles.escape}>
-          <Kbd shortcut="Esc" /> Close
-        </span>
-      </div>
     </Autocomplete.Root>
   );
 }
