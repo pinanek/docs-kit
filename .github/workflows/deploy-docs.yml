@@ -34,7 +34,6 @@ jobs:
       url: https://docskit.pinanek.me/
     env:
       RELEASE_TAG: ${{ inputs.tag }}
-      DOCS_DIST: ${{ runner.temp }}/docskit-site
       PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'docskit' }}
     steps:
       - name: Download the published docs build
@@ -50,6 +49,7 @@ jobs:
             exit 1
           fi
           ARCHIVE="docskit-docs-${RELEASE_TAG#v}.tgz"
+          DOCS_DIST="$RUNNER_TEMP/docskit-site"
           gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ARCHIVE"
           mkdir -p "$DOCS_DIST"
           tar -xzf "$ARCHIVE" -C "$DOCS_DIST"
@@ -58,6 +58,7 @@ jobs:
             echo "::error::The release must contain a single-site docs build."
             exit 1
           fi
+          echo "DOCS_DIST=$DOCS_DIST" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v7
         with:
           node-version: 26
