@@ -25,8 +25,7 @@ export default defineDocs({
     light: "/logos/docskit-icon-light.svg",
     dark: "/logos/docskit-icon-dark.svg",
   },
-  description:
-    "Build opinionated static documentation sites with Markdown, search, and versioning.",
+  description: "Build opinionated static documentation sites with Markdown and search.",
   url: process.env.DOCS_SITE_URL ?? "https://docskit.pinanek.me/",
   basePath: process.env.DOCS_BASE_PATH ?? "/",
   homepage: "./components/homepage.tsx",
@@ -36,8 +35,7 @@ export default defineDocs({
   og: {
     title: "Your docs.",
     highlight: "One package.",
-    description:
-      "Build opinionated static documentation sites with Markdown, search, and versioning.",
+    description: "Build opinionated static documentation sites with Markdown and search.",
     footer: "Markdown · Search · Static output",
   },
   navigation: [
@@ -110,10 +108,6 @@ export default defineDocs({
         {
           label: "Deployment",
           href: "/docs/publishing/deployment/",
-        },
-        {
-          label: "Versioning",
-          href: "/docs/publishing/versioning/",
         },
         {
           label: "Discovery and sharing",

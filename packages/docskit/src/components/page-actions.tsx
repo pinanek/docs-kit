@@ -1,7 +1,7 @@
 import FileText from "lucide-react/icons/file-text";
 import Pencil from "lucide-react/icons/pencil";
 import { CopyPageButton } from "./copy-page-button.js";
-import { site, url, versions } from "../site.js";
+import { site, url } from "../site.js";
 import { markdownPath } from "../lib/document-path.js";
 
 export function PageActions({
@@ -11,9 +11,8 @@ export function PageActions({
   path: string;
   file: string;
 }): import("react").JSX.Element | null {
-  const editable =
-    site.editLink && versions.activeId === null && !file.startsWith("/content/api-references/");
-  if (!site.markdown && !editable) return null;
+  const editLink = !file.startsWith("/content/api-references/") && site.editLink;
+  if (!site.markdown && !editLink) return null;
   const sourcePath = file
     .replace(/^\/content\//, "")
     .split("/")
@@ -32,14 +31,14 @@ export function PageActions({
           </a>
         </>
       )}
-      {editable && site.editLink && (
+      {editLink && (
         <a
-          href={site.editLink.pattern.replaceAll(":path", sourcePath)}
+          href={editLink.pattern.replaceAll(":path", sourcePath)}
           target="_blank"
           rel="noopener noreferrer"
         >
           <Pencil size={14} aria-hidden="true" />
-          {site.editLink.text}
+          {editLink.text}
         </a>
       )}
     </nav>

@@ -1,6 +1,6 @@
 ---
 title: "Troubleshooting"
-description: "Resolve setup, content, asset, versioning, and search problems with specific checks."
+description: "Resolve setup, content, asset, and search problems with specific checks."
 ---
 
 # Troubleshooting
@@ -68,30 +68,9 @@ appearance setting. See [Branding](./customization/branding.md).
 
 Search needs a generated Pagefind index. Run `pnpm build`, then `pnpm preview` to
 check the production index. After deployment, include the entire `dist/`
-directory, including each version's `pagefind/` files.
+directory, including `pagefind/`.
 
 The index includes guides and API pages. Custom homepage content is excluded.
-Each documentation version searches its own content.
-
-## A snapshot is missing from the version selector
-
-New snapshots are pending. They stay hidden from the selector and public builds
-until you run `pnpm exec docskit promote <id>` after publishing that release.
-Promoting a patch updates the existing docs line instead of adding another
-selector entry. Lines use the minor version before 1.0 and the major version
-from 1.0 onward. Check `versions/versions.json`: `latest` must name a published
-snapshot, or be `null` before the first publication.
-
-The selector can open when Next is the only entry. Creating a pending snapshot
-does not add another public choice. Restart development after changing publication
-state. See [Versioning](./publishing/versioning.md).
-
-## Next or an archived preview looks stale
-
-Use the default development URLs while editing current content; those routes have
-live updates. The `/next/` and published version previews are built at startup.
-Restart development to refresh them after changing snapshots or shared branding.
-Use `pnpm build` and `pnpm preview` to check production's stable-default routes.
 
 ## Links or assets break after subpath deployment
 

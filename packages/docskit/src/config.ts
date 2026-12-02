@@ -5,20 +5,10 @@ export type Group = { label: string; items: Item[] };
 export type Item = NavLink | Group;
 export type ThemeAsset = string | { light: string; dark: string };
 
-export interface SitemapConfig {
-  includeNext?: boolean;
-  includeArchives?: boolean;
-}
-
 export interface EditLinkConfig {
   /** HTTP(S) URL template with :path replaced by the content-relative filename. */
   pattern: string;
   text?: string;
-}
-
-export interface VersioningConfig {
-  currentLabel?: string;
-  defaultVersion?: "latest" | "next";
 }
 
 export interface OgImageConfig {
@@ -44,15 +34,13 @@ export interface DocsConfig {
   favicon?: ThemeAsset;
   /** Automatic 1200 × 630 social image. Set false to disable generation. */
   og?: OgImageConfig | false;
-  /** Enable documentation snapshots and a version selector. */
-  versioning?: VersioningConfig | false;
-  /** Generate sitemap.xml. Next and archives are excluded once stable docs exist. */
-  sitemap?: SitemapConfig | boolean;
+  /** Generate sitemap.xml. Defaults to true. */
+  sitemap?: boolean;
   /** Generate robots.txt with the sitemap URL. Defaults to true. */
   robots?: boolean;
   /** Export Markdown and LLM files and show page copy/download actions. Defaults to true. */
   markdown?: boolean;
-  /** Show source editing links on live authored pages; frozen snapshots are excluded. */
+  /** Show source editing links on authored pages. */
   editLink?: EditLinkConfig | false;
   lang?: string;
   copyright?: string;
@@ -86,8 +74,7 @@ export interface ResolvedDocsConfig extends DocsConfig {
   footerLinks: FooterLink[];
   apiNavigation: Group[];
   og: OgImageConfig | false;
-  versioning: Required<VersioningConfig> | false;
-  sitemap: Required<SitemapConfig> | false;
+  sitemap: boolean;
   robots: boolean;
   markdown: boolean;
   editLink: Required<EditLinkConfig> | false;
@@ -99,7 +86,7 @@ export function defineDocs(config: DocsConfig): ResolvedDocsConfig {
   for (const [path, module] of Object.entries(config.pages ?? {})) {
     if (
       !/^\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)+$/.test(path) ||
-      /^\/(?:docs|api-references|next|v|404)\//.test(path)
+      /^\/(?:docs|api-references|404)\//.test(path)
     ) {
       throw new Error(`Invalid custom page route: ${path}. Use a static path such as /logos/.`);
     }
@@ -119,21 +106,6 @@ export function defineDocs(config: DocsConfig): ResolvedDocsConfig {
     )
       throw new Error("editLink.pattern must be an HTTP(S) URL containing :path");
   }
-  if (
-    config.versioning &&
-    !config.versioning.currentLabel?.trim() &&
-    config.versioning.currentLabel !== undefined
-  ) {
-    throw new Error("versioning.currentLabel must not be empty");
-  }
-  if (
-    config.versioning &&
-    config.versioning.defaultVersion !== undefined &&
-    !["latest", "next"].includes(config.versioning.defaultVersion)
-  ) {
-    throw new Error("versioning.defaultVersion must be latest or next");
-  }
-
   const generateOg =
     config.og !== false &&
     (config.image === undefined || (config.image === "/og.png" && config.og !== undefined));
@@ -143,24 +115,11 @@ export function defineDocs(config: DocsConfig): ResolvedDocsConfig {
     ...(generateOg && config.image === undefined ? { image: "/og.png" } : {}),
     imageAlt: config.imageAlt ?? `${config.name} — ${config.description}`,
     og: generateOg ? (config.og ?? {}) : false,
-    sitemap:
-      config.sitemap === false
-        ? false
-        : {
-            includeNext: typeof config.sitemap === "object" && config.sitemap.includeNext === true,
-            includeArchives:
-              typeof config.sitemap === "object" && config.sitemap.includeArchives === true,
-          },
+    sitemap: config.sitemap !== false,
     robots: config.robots ?? true,
     markdown: config.markdown ?? true,
     editLink: config.editLink
       ? { pattern: config.editLink.pattern, text: config.editLink.text ?? "Edit this page" }
-      : false,
-    versioning: config.versioning
-      ? {
-          currentLabel: config.versioning.currentLabel ?? "Next (unreleased)",
-          defaultVersion: config.versioning.defaultVersion ?? "latest",
-        }
       : false,
     title: config.title ?? config.name,
     basePath: normalizeBasePath(config.basePath),

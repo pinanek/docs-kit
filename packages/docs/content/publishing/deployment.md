@@ -32,11 +32,6 @@ path to individual links.
 
 ## Versioned output
 
-With versioning enabled, publish the whole output directory, including `next/`
-and `v/`. Each published version has its own assets, route payloads, and search
-index. Pending snapshots are excluded. See [Versioning](./versioning.md) for the
-stable and Next route layout.
-
 ## Working files and output
 
 Docskit builds and indexes search in `.docskit/` before replacing `dist/` with

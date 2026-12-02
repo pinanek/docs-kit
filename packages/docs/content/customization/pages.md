@@ -46,7 +46,7 @@ Module paths are relative to the docs project. The component above renders at
 
 Routes start and end with `/`. Each segment uses lowercase letters, numbers,
 and hyphens. Nested routes such as `/about/team/` work too. The homepage,
-documentation, API reference, and version routes are reserved; use `homepage`
+documentation and API reference routes are reserved; use `homepage`
 for `/` and `content/` for documentation pages.
 
 Restart `pnpm dev` after adding or removing routes so Docskit can regenerate
@@ -136,7 +136,5 @@ Start `pnpm dev` and open each route. Check navigation, both themes, and narrow
 screens. Run `pnpm build` and `pnpm preview` to inspect the static output before
 deployment.
 
-The homepage and standalone pages are shared across documentation versions.
-Next and archive routes redirect to the shared pages under the site's main base
-path. Standalone pages are built as static HTML and are not included in
-documentation search.
+Standalone pages are built as static HTML. Documentation search indexes the
+guides and API reference.

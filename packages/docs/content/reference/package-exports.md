@@ -6,8 +6,8 @@ description: Supported imports for configuration, custom components, content, st
 # Package exports
 
 The [generated API reference](/api-references/) contains signatures and type
-definitions for the public entry points. Each documentation line shows the API
-from its selected published snapshot.
+definitions for the public entry points. For older signatures, see
+[GitHub Releases](https://github.com/pinanek/docskit/releases).
 
 Use `@pinanek/docskit` for configuration. Import React components and their types
 from the entry point for that feature. The root entry point can load directly
@@ -50,7 +50,7 @@ import "@pinanek/docskit/client";
 This entry point contains types only; do not import it from runtime JavaScript.
 
 The root exports `DocsConfig`, `ResolvedDocsConfig`, `NavLink`, `FooterLink`,
-`Group`, `Item`, `ThemeAsset`, `OgImageConfig`, `VersioningConfig`, `SitemapConfig`, `EditLinkConfig`, `MDXComponents`, `MetadataValues`,
+`Group`, `Item`, `ThemeAsset`, `OgImageConfig`, `EditLinkConfig`, `MDXComponents`, `MetadataValues`,
 `DocumentModule`, `DocumentRecord`, `DocumentCollection`, and `TocItem` as types.
 Use `import type` for these exports.
 

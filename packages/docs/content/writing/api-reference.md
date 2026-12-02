@@ -1,6 +1,6 @@
 ---
 title: "API documentation"
-description: "Render generated API Markdown alongside your guides, with separate navigation and versions."
+description: "Render generated API Markdown alongside your guides, with separate navigation."
 ---
 
 # API documentation
@@ -67,16 +67,8 @@ from the package's public TypeScript entry points. Run it from the repository ro
 pnpm docs:api
 ```
 
-The current API is labeled Next (unreleased). The docs workspace's snapshot script
-runs its generator with `--release` to capture the numeric package version.
-
-## Freeze API pages with a release
-
-Generate the API for the release before taking a docs snapshot. The snapshot
-copies generated pages and API navigation together, so an older release keeps its
-own signatures and module list. The version selector shows the most recently
-promoted release in each docs line, rather than every patch release. Keep current generated pages in `content/` and
-follow [Versioning](../publishing/versioning.md) to publish snapshots.
+This site regenerates the reference from the release tag and labels it with the
+package version when it publishes the [release documentation](https://github.com/pinanek/docskit/releases).
 
 The [package exports guide](../reference/package-exports.md) explains Docskit's
 supported imports. The [generated API reference](/api-references/) contains their

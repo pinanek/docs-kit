@@ -3,11 +3,6 @@ import { parseArgs } from "node:util";
 
 const commands = {
   init: { usage: "init [directory]", description: "Create a starter (default: docs)." },
-  version: { usage: "version <id>", description: "Snapshot the current content and navigation." },
-  promote: {
-    usage: "promote <id>",
-    description: "Publish a snapshot as the latest stable documentation.",
-  },
   dev: { usage: "dev", description: "Start the development server.", server: true },
   build: { usage: "build", description: "Build static pages and search into dist/." },
   preview: { usage: "preview", description: "Serve the last production build.", server: true },
@@ -68,7 +63,7 @@ export async function runCli(argv, projectRoot = process.cwd()) {
   const { server } = commands[command];
   const { values, positionals } = parseArgs({
     args,
-    allowPositionals: ["init", "version", "promote"].includes(command),
+    allowPositionals: command === "init",
     options: {
       help: { type: "boolean", short: "h" },
       ...(server
@@ -86,8 +81,6 @@ export async function runCli(argv, projectRoot = process.cwd()) {
   }
 
   if (positionals.length > 1) throw new Error(`Usage: docskit ${commands[command].usage}`);
-  if (["version", "promote"].includes(command) && positionals.length !== 1)
-    throw new Error(`Usage: docskit ${command} <id>`);
 
   const port = values.port ?? process.env.PORT ?? "3000";
 
@@ -100,7 +93,6 @@ export async function runCli(argv, projectRoot = process.cwd()) {
   await actions[command]({
     projectRoot,
     directory: positionals[0],
-    versionId: positionals[0],
     host: values.host,
     port: Number(port),
   });

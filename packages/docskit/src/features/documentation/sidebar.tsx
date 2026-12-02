@@ -1,7 +1,6 @@
 "use client";
 
 import { Link } from "../../components/navigation-link.js";
-import { VersionSelector } from "../../components/version-selector.js";
 import type { TocItem } from "./types.js";
 import { useCloseOnDesktop } from "../../hooks/use-close-on-desktop.js";
 import { isPointerActivation } from "../../lib/pointer-activation.js";
@@ -90,7 +89,6 @@ function SidebarNavigation({
       className={styles.navigation}
       aria-label={apiReferences ? "API references" : "Documentation"}
     >
-      <VersionSelector />
       {navigationSections.map((section) => (
         <section className={styles.section} key={section.label}>
           <h2 className={styles.heading}>{section.label}</h2>

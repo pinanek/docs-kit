@@ -5,8 +5,6 @@ import { normalizePath, searchForWorkspaceRoot, type Plugin, type PluginOption }
 import { footerIconModule } from "./plugins/footer-icons.js";
 import { markdownPlugin } from "./plugins/markdown.js";
 import { ogLogoPlugin } from "./plugins/og-logo.js";
-import { archivePreviewPlugin, type ArchivePreviewOptions } from "./plugins/archive-preview.js";
-import { createVersionState, type VersionState } from "./versions.js";
 import {
   normalizeBasePath,
   type ThemeAsset,
@@ -29,9 +27,6 @@ export interface DocsBuildOptions {
   /** Paths relative to the consuming app root. */
   configFile?: string;
   contentFile?: string;
-  watchConfigFile?: string;
-  versionState?: VersionState;
-  archivePreview?: ArchivePreviewOptions;
   discovery?: DiscoveryOptions;
 }
 
@@ -40,7 +35,6 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
   const configFile = resolve(projectRoot, options.configFile ?? "docskit.config.ts");
   const footerIconsId = "\0docskit:footer-icons";
   const stylesId = "\0docskit:styles";
-  const versionsId = "\0docskit:versions";
   const customStyles = (options.styles ?? []).map((path) => resolve(projectRoot, path));
   const optimizeDeps = { exclude: ["@pinanek/docskit", "takumi-js", "lucide-react"] };
   const clientOptimizeDeps = {
@@ -53,7 +47,6 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
       "@base-ui/react/collapsible",
       "@base-ui/react/dialog",
       "@base-ui/react/popover",
-      "@base-ui/react/select",
       "@base-ui/react/tabs",
       "@react-spring/web",
       "tinykeys",
@@ -90,12 +83,9 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
     resolveId(id) {
       if (id === "virtual:docskit/footer-icons") return footerIconsId;
       if (id === "virtual:docskit/styles") return stylesId;
-      if (id === "virtual:docskit/versions") return versionsId;
     },
     load(id) {
       if (id === footerIconsId) return footerIconModule(options.footerLinks ?? []);
-      if (id === versionsId)
-        return `export default ${JSON.stringify(options.versionState ?? createVersionState(options.basePath))};`;
       if (id === stylesId) {
         return (
           customStyles.map((path) => `import ${JSON.stringify(path)};`).join("\n") || "export {};"
@@ -103,7 +93,7 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
       }
     },
     async handleHotUpdate(context) {
-      if (context.file === (options.watchConfigFile ?? configFile)) {
+      if (context.file === configFile) {
         await context.server.restart();
         return [];
       }
@@ -131,7 +121,6 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
           },
         },
         server: {
-          watch: { ignored: ["**/.docskit/archive-runtimes/**"] },
           fs: {
             allow: [
               searchForWorkspaceRoot(projectRoot),
@@ -156,7 +145,6 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
   return [
     bindings,
     discoveryPlugin(options.discovery),
-    ...(options.archivePreview ? [archivePreviewPlugin(options.archivePreview)] : []),
     ogLogoPlugin(projectRoot, options),
     markdownPlugin(),
   ];

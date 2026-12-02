@@ -51,8 +51,8 @@ navigation: [
 ],
 ```
 
-The `href` uses the public route, not the Markdown filename. Keep deployment and
-version prefixes out of these links. Docskit supplies those prefixes.
+The `href` uses the public route, not the Markdown filename. Keep deployment
+prefixes out of these links. Docskit supplies those prefixes.
 
 ## Link from another page
 

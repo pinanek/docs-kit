@@ -1,6 +1,6 @@
 "use client";
 
-import { site, versions } from "../site.js";
+import { site } from "../site.js";
 import { Search } from "../features/search/search.js";
 import { useCloseOnDesktop } from "../hooks/use-close-on-desktop.js";
 import { Dialog } from "@base-ui/react/dialog";
@@ -46,15 +46,9 @@ export function SiteNav(): import("react").JSX.Element {
   return (
     <header className={styles.header}>
       <nav className={styles.nav} aria-label="Main">
-        {site.basePath !== versions.homeBasePath ? (
-          <a className={styles.brand} href={versions.homeBasePath} aria-label={`${site.name} home`}>
-            <Logo className={styles.logo} />
-          </a>
-        ) : (
-          <Link className={styles.brand} to="/" aria-label={`${site.name} home`}>
-            <Logo className={styles.logo} />
-          </Link>
-        )}
+        <Link className={styles.brand} to="/" aria-label={`${site.name} home`}>
+          <Logo className={styles.logo} />
+        </Link>
         <div className={styles.desktopLinks}>
           {links.map(({ href, label }) => (
             <Link key={href} className={styles.link} to={href}>

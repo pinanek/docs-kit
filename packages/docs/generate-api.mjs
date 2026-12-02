@@ -10,7 +10,8 @@ const generated = join(root, ".generated");
 
 const args = process.argv.slice(2).filter((arg) => arg !== "--");
 if (args.some((arg) => arg !== "--release")) throw new Error("Usage: pnpm api [--release]");
-const apiVersion = args.includes("--release") ? version : "Next (unreleased)";
+const releaseVersion = args.includes("--release") ? version : undefined;
+const apiLabel = releaseVersion ? `API reference ${releaseVersion}` : "API reference";
 
 const app = await Application.bootstrapWithPlugins({ ...options, out: output });
 const project = await app.convert();
@@ -44,12 +45,12 @@ async function finish(directory) {
     const path = relative(output, file).replaceAll("\\", "/");
     if (path !== "index.md" && !labels.has(path))
       throw new Error(`Unexpected generated API page: ${path}`);
-    const title = labels.get(path) ?? `API reference ${apiVersion}`;
+    const title = labels.get(path) ?? apiLabel;
     const body = await readFile(file, "utf8");
-    const description = `${title} for @pinanek/docskit ${apiVersion}. Generated from the public TypeScript exports.`;
+    const description = `${title} for @pinanek/docskit. Generated from the public TypeScript exports.`;
     await writeFile(
       file,
-      `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\n---\n\n${body.replace(/^(# .+)$/m, `$1\n\nAPI version: \`${apiVersion}\`.`)}`,
+      `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\n---\n\n${releaseVersion ? body.replace(/^(# .+)$/m, `$1\n\nAPI version: \`${releaseVersion}\`.`) : body}`,
     );
     const slug = path.replace(/(^|\/)index\.md$/, "").replace(/\.md$/, "");
     links.push({
@@ -71,6 +72,6 @@ links.sort((a, b) =>
 await mkdir(generated, { recursive: true });
 await writeFile(
   join(generated, "api-navigation.ts"),
-  `import type { Group } from "@pinanek/docskit";\n\nconst navigation: Group[] = ${JSON.stringify([{ label: `API ${apiVersion}`, items: links }], null, 2)};\n\nexport default navigation;\n`,
+  `import type { Group } from "@pinanek/docskit";\n\nconst navigation: Group[] = ${JSON.stringify([{ label: apiLabel, items: links }], null, 2)};\n\nexport default navigation;\n`,
 );
-console.log(`Generated ${links.length} API pages for @pinanek/docskit ${apiVersion}.`);
+console.log(`Generated ${links.length} API pages for @pinanek/docskit.`);

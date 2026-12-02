@@ -16,7 +16,7 @@ Customize the text in `docskit.config.ts`:
 og: {
   title: "Your docs.",
   highlight: "One package.",
-  description: "Build opinionated static documentation sites with Markdown, search, and versioning.",
+  description: "Build opinionated static documentation sites with Markdown and search.",
   footer: "Markdown · Search · Static output",
 },
 imageAlt: "Docskit — Your docs. One package.",
@@ -45,6 +45,3 @@ providing an image, set `og: false`. Metadata then uses Twitter’s summary card
 Start development and open `/og.png` to inspect the generated card. After
 `pnpm build`, check `dist/og.png` and preview a documentation page. Its Open Graph
 and Twitter metadata use the configured public origin, deployment path, and image.
-
-Snapshots use the shared site's configured image. The card is generated for the
-shared site rather than separately for every version.

@@ -1,12 +1,12 @@
 ---
 title: "Project structure"
-description: "Understand content, components, public assets, snapshots, and generated output."
+description: "Understand content, components, public assets, and generated output."
 ---
 
 # Project structure
 
 Keep your content, assets, and configuration inside the docs project. A project
-with a custom homepage and documentation versions might look like this:
+with a custom homepage might look like this:
 
 ```text
 docs/
@@ -26,17 +26,11 @@ docs/
   public/
     logos/
       logo.svg
-  versions/
-    versions.json
-    v1.0.0/
-      content/
-      navigation.json
   .docskit/                 # Generated working directory
   dist/                      # Generated static site
 ```
 
-Only the starter files are required at first. Add components, styles, API pages,
-and snapshots when your site needs them.
+Only the starter files are required at first. Add components, styles, and API pages when your site needs them.
 
 ## Files you edit
 
@@ -58,10 +52,6 @@ CSS. Docskit loads only the modules you select in the config. A file named
 `public/logos/logo.svg` as `/logos/logo.svg` in configuration or Markdown.
 [Branding](../customization/branding.md) covers light and dark variants.
 
-`versions/` stores committed snapshots and their publication state. Create it
-with the [versioning commands](../publishing/versioning.md); keep editing
-`content/` for Next.
-
 ## Generated directories
 
 The CLI creates `.docskit/` for its runtime, route files, dependency links, and
@@ -71,7 +61,7 @@ inside `.docskit/` are replaced when the CLI prepares the site again.
 `dist/` contains the static files you upload to hosting. It includes the search
 index and route payloads as well as HTML and styles.
 
-Commit source files and snapshots. Add these entries to the docs project's
+Commit source files. Add these entries to the docs project's
 `.gitignore`:
 
 ```gitignore
@@ -82,5 +72,4 @@ dist/
 
 The starter already includes these rules. If another tool generates your API
 pages, decide whether to commit those pages or regenerate them before every docs
-command. This repository regenerates its current API pages and commits their
-release snapshots.
+command. This repository regenerates its API pages for each build.

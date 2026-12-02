@@ -2,19 +2,10 @@ import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { prepareSites } from "./sites.mjs";
+import { prepareProject } from "./project.mjs";
 import { buildSite } from "./build.mjs";
 import { runTool } from "./process.mjs";
-import { snapshotVersion, promoteVersion } from "./versions.mjs";
 import { writeDiscoveryFiles } from "../dist/lib/discovery.js";
-
-export async function version({ projectRoot, versionId }) {
-  await snapshotVersion(projectRoot, versionId);
-}
-
-export async function promote({ projectRoot, versionId }) {
-  await promoteVersion(projectRoot, versionId);
-}
 
 export async function init({ projectRoot, directory = "docs" }) {
   const target = resolve(projectRoot, directory);
@@ -45,7 +36,7 @@ export async function init({ projectRoot, directory = "docs" }) {
 }
 
 export async function dev({ projectRoot, host, port }) {
-  const { runtime } = await prepareSites(projectRoot, "development");
+  const { runtime } = await prepareProject(projectRoot, "development");
   await runTool(
     "waku",
     "waku",
@@ -56,29 +47,17 @@ export async function dev({ projectRoot, host, port }) {
 }
 
 export async function check({ projectRoot }) {
-  const { runtime } = await prepareSites(projectRoot, "production", { archives: false });
+  const { runtime } = await prepareProject(projectRoot, "production");
   await runTool("waku", "waku", ["router", "typegen"], runtime, "check");
   await runTool("typescript", "tsc", ["--noEmit"], runtime, "check");
   console.log("Docskit configuration and component types are valid.");
 }
 
 export async function build({ projectRoot }) {
-  const { runtime, additionalSites, config, discovery } = await prepareSites(
-    projectRoot,
-    "production",
-  );
-  for (const site of additionalSites) await buildSite(site.runtime);
+  const { runtime, discovery } = await prepareProject(projectRoot, "production");
   await buildSite(runtime);
 
   const publicDirectory = resolve(runtime, "dist/public");
-  for (const site of additionalSites) {
-    await cp(
-      resolve(site.runtime, "dist/public"),
-      resolve(publicDirectory, site.entry.basePath.slice(config.basePath.length)),
-      { recursive: true },
-    );
-  }
-
   await writeDiscoveryFiles(discovery, publicDirectory);
 
   const output = resolve(projectRoot, "dist");

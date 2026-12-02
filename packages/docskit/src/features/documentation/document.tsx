@@ -7,7 +7,6 @@ import { DocsFooter } from "./footer.js";
 import styles from "./layout.module.css";
 import { DocsSidebar } from "./sidebar.js";
 import { DocsToc } from "./toc.js";
-import { VersionBanner } from "../../components/version-banner.js";
 import { PageActions } from "../../components/page-actions.js";
 import { documentPath, markdownPath } from "../../lib/document-path.js";
 import { site, url } from "../../site.js";
@@ -35,7 +34,6 @@ export async function Document({ slug = [] }: DocumentProps): Promise<import("re
       <div className={styles.document} data-has-toc={headings.length > 0 || undefined}>
         <DocsToc key={document.slug} items={headings} />
         <div className={styles.content}>
-          <VersionBanner path={path} />
           <PageActions path={path} file={document.file} />
           <article className={proseStyles.prose} id="docs-content" tabIndex={-1} data-pagefind-body>
             <Content

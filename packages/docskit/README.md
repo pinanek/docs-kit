@@ -1,6 +1,6 @@
 # @pinanek/docskit
 
-Build opinionated static documentation sites with Markdown, search, and versioning.
+Build opinionated static documentation sites with Markdown and search.
 Configure your site in `docskit.config.ts`; the package supplies the reading
 interface and build tooling.
 
@@ -68,8 +68,7 @@ Publish the complete `dist/` directory, including its search files.
 
 See the [configuration reference](https://docskit.pinanek.me/docs/reference/configuration/)
 for settings and defaults, [branding](https://docskit.pinanek.me/docs/customization/branding/)
-for logos and favicons, and [versioning](https://docskit.pinanek.me/docs/publishing/versioning/)
-for stable and unreleased documentation.
+for logos and favicons.
 
 ## License
 

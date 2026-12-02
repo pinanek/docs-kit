@@ -11,14 +11,14 @@ find those routes. Add a page under `content/`, then link to its public route in
 
 ## Content routes
 
-| File                               | Route before deployment and version prefixes |
-| ---------------------------------- | -------------------------------------------- |
-| `content/index.md`                 | `/docs/`                                     |
-| `content/installation.md`          | `/docs/installation/`                        |
-| `content/guides/index.md`          | `/docs/guides/`                              |
-| `content/guides/setup.md`          | `/docs/guides/setup/`                        |
-| `content/api-references/index.md`  | `/api-references/`                           |
-| `content/api-references/client.md` | `/api-references/client/`                    |
+| File                               | Route before deployment prefixes |
+| ---------------------------------- | -------------------------------- |
+| `content/index.md`                 | `/docs/`                         |
+| `content/installation.md`          | `/docs/installation/`            |
+| `content/guides/index.md`          | `/docs/guides/`                  |
+| `content/guides/setup.md`          | `/docs/guides/setup/`            |
+| `content/api-references/index.md`  | `/api-references/`               |
+| `content/api-references/client.md` | `/api-references/client/`        |
 
 Files such as `guides.md` and `guides/index.md` produce the same route. Keep one
 of them; duplicate routes fail the build.
@@ -92,11 +92,11 @@ External links keep their original URL.
 For assets, use public URLs with their extensions, such as `/images/example.svg`.
 The file should be stored at `public/images/example.svg`.
 
-## Deployment and version prefixes
+## Deployment prefixes
 
 Keep config links rooted at `/docs/` or `/api-references/`. A site deployed under
-`/project/` adds that prefix. A selected version also adds its own route prefix.
-For example, Next's guide overview becomes `/project/next/docs/` in production.
+`/project/` adds that prefix.
+For example, the guide overview becomes `/project/docs/`.
 
 Use the public `Link` component in custom React pages so those pages follow the
 same navigation behavior. The [pages guide](../customization/pages.md)

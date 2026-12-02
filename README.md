@@ -6,7 +6,7 @@
     </picture>
   </a>
 
-  <p><strong>Build opinionated static documentation sites with Markdown, search, and versioning.</strong></p>
+  <p><strong>Build opinionated static documentation sites with Markdown and search.</strong></p>
 
   <p>
     <a href="https://github.com/pinanek/docskit/actions/workflows/check.yml"><img src="https://github.com/pinanek/docskit/actions/workflows/check.yml/badge.svg" alt="CI status"></a>

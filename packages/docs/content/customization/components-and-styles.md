@@ -82,15 +82,3 @@ classes introduced by your components:
 Tokens include `--c-text`, `--c-bg`, `--font-sans`, and `--font-mono`. Check both
 light and dark themes when changing colors. Use logical properties such as
 `padding-inline` when the layout should follow the document's writing direction.
-
-## Share components with snapshots
-
-Documentation snapshots freeze Markdown and navigation. Components and styles
-come from the current project. Keep your component props compatible with older
-Markdown pages while those versions are published.
-
-Run `pnpm check` for TypeScript component checks and `pnpm build` to render the
-pages that use them. To inspect a working project, open the repository's
-[custom homepage example](https://github.com/pinanek/docskit/tree/main/examples/custom-homepage).
-The [package exports reference](../reference/package-exports.md) lists the public
-components available for advanced customization.

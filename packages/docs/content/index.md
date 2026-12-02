@@ -1,6 +1,6 @@
 ---
 title: "Docskit"
-description: "Build opinionated static documentation sites with Markdown, search, and versioning."
+description: "Build opinionated static documentation sites with Markdown and search."
 ---
 
 # Docskit
@@ -38,7 +38,6 @@ and a search index. Publish that directory to your static host.
 | Add logos, a favicon, or footer links               | [Branding](./customization/branding.md)                        |
 | Add React pages or a custom homepage                | [Pages](./customization/pages.md)                              |
 | Add generated API documentation                     | [API documentation](./writing/api-reference.md)                |
-| Publish stable and unreleased docs                  | [Versioning](./publishing/versioning.md)                       |
 | Build and upload your site                          | [Deployment](./publishing/deployment.md)                       |
 | Generate a sitemap, Markdown exports, or edit links | [Discovery and sharing](./publishing/discovery-and-sharing.md) |
 

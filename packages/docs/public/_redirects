@@ -1,4 +1,8 @@
-# Former hosted previews and archives for this site.
+# Former hosted previews, archives, and versioning guides for this site.
+/docs/versioning /docs/publishing/deployment/ 301
+/docs/versioning/ /docs/publishing/deployment/ 301
+/docs/publishing/versioning /docs/publishing/deployment/ 301
+/docs/publishing/versioning/ /docs/publishing/deployment/ 301
 /next /docs/ 301
 /next/ /docs/ 301
 /next/docs /docs/ 301

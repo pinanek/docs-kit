@@ -60,7 +60,7 @@ A `NavLink` has `label` and `href` strings. A `Group` has a `label` string and a
 `icon` string to `NavLink`.
 
 Internal page links use routes such as `/docs/installation/`, without deployment
-or version prefixes. An explicit `links` array replaces the default navbar links.
+prefixes. An explicit `links` array replaces the default navbar links.
 See [Navigation and links](../writing/navigation-and-links.md) for complete examples.
 
 Footer icon names are case-sensitive Lucide export names. `"github"` selects the
@@ -95,38 +95,22 @@ it, or set `og: false` to disable generation. `og.logo: false` removes the logo
 from an otherwise generated image. See [Social images](../customization/social-images.md)
 for examples and supported local image formats.
 
-## Versioning
-
-Versioning is disabled when omitted or set to `false`. Set `versioning: {}` to
-enable it with these defaults:
-
-| Field                       | Type                   | Default                                  |
-| --------------------------- | ---------------------- | ---------------------------------------- |
-| `versioning.currentLabel`   | `string`               | `"Next (unreleased)"`; must not be blank |
-| `versioning.defaultVersion` | `"latest"` or `"next"` | `"latest"`                               |
-
-`latest` puts the latest published snapshot at the default production URLs. Before
-the first publication, those URLs show Next. `next` keeps the current content at
-the default URLs. Development opens Next at the default URLs in either case.
-Publication state is stored in `versions/versions.json`, separately from this
-configuration. See [Versioning](../publishing/versioning.md).
-
 ## Discovery and source links
 
-| Field      | Type                       | Default                                                                           |
-| ---------- | -------------------------- | --------------------------------------------------------------------------------- |
-| `sitemap`  | `boolean \| SitemapConfig` | Enabled; `includeNext` and `includeArchives` are `false`                          |
-| `robots`   | `boolean`                  | `true`; references the generated sitemap when enabled                             |
-| `markdown` | `boolean`                  | `true`; generates per-page Markdown and LLM files and shows copy/download actions |
-| `editLink` | `false \| EditLinkConfig`  | `false`; opt in with a `pattern` URL containing `:path`                           |
+| Field      | Type                      | Default                                                                           |
+| ---------- | ------------------------- | --------------------------------------------------------------------------------- |
+| `sitemap`  | `boolean`                 | Enabled                                                                           |
+| `robots`   | `boolean`                 | `true`; references the generated sitemap when enabled                             |
+| `markdown` | `boolean`                 | `true`; generates per-page Markdown and LLM files and shows copy/download actions |
+| `editLink` | `false \| EditLinkConfig` | `false`; opt in with a `pattern` URL containing `:path`                           |
 
 `editLink.text` defaults to `"Edit this page"`. Edit links appear on live authored
-content; frozen snapshots and generated API pages are excluded. A page's
+content. Generated API pages are excluded. A page's
 `noIndex: true` frontmatter removes it from the sitemap and LLM indexes and sets
 `noindex, follow` metadata.
 
 See [Discovery and sharing](../publishing/discovery-and-sharing.md) for output
-paths, version handling, and configuration examples.
+paths and configuration examples.
 
 ## Project modules
 

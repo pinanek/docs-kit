@@ -19,10 +19,6 @@ declare module "virtual:docskit/og-logo" {
   const logo: string | null;
   export default logo;
 }
-declare module "virtual:docskit/versions" {
-  const versions: import("../versions.js").VersionState;
-  export default versions;
-}
 
 declare module "virtual:docskit/footer-icons" {
   const icons: Partial<Record<string, import("lucide-react").LucideIcon>>;

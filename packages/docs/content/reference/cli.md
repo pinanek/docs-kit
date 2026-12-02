@@ -7,23 +7,18 @@ description: Reference for scaffolding, development, builds, production preview,
 
 Run commands from the directory containing `docskit.config.ts`.
 
-| Command                    | Purpose                                                     |
-| -------------------------- | ----------------------------------------------------------- |
-| `docskit init [directory]` | Create a starter in an empty directory; defaults to `docs`  |
-| `docskit version <id>`     | Create a pending snapshot of current content and navigation |
-| `docskit promote <id>`     | Mark a snapshot published and make it latest stable         |
-| `docskit dev`              | Start the development server                                |
-| `docskit build`            | Compile pages, index search, and write `dist/`              |
-| `docskit preview`          | Serve the last production build                             |
-| `docskit check`            | Check configuration and TypeScript component files          |
+| Command                    | Purpose                                                    |
+| -------------------------- | ---------------------------------------------------------- |
+| `docskit init [directory]` | Create a starter in an empty directory; defaults to `docs` |
+| `docskit dev`              | Start the development server                               |
+| `docskit build`            | Compile pages, index search, and write `dist/`             |
+| `docskit preview`          | Serve the last production build                            |
+| `docskit check`            | Check configuration and TypeScript component files         |
 
 `docskit start` is an alias for `preview`. Use `docskit --help` or `docskit -h`
 for usage, and `docskit --version` or `docskit -v` for the package version.
 Each command accepts `--help` and `-h`, for example `docskit dev -h`.
 Help does not require a config file or create a generated application.
-
-`version <id>` creates documentation snapshots; `--version` prints the Docskit
-package version. See [Documentation versions](../publishing/versioning.md) for setup and routes.
 
 ## Server options
 

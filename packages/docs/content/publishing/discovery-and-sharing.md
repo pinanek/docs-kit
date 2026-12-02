@@ -22,20 +22,6 @@ sitemap: true,
 robots: true,
 ```
 
-Once a stable version exists, the sitemap includes its documentation and omits
-Next and archived versions. Those omitted versions receive `noindex, follow`
-metadata. Before the first stable release, Next is included. Alternate URLs for
-the same version resolve to one canonical sitemap entry.
-
-To make Next or archived versions indexable, opt in:
-
-```ts
-sitemap: {
-  includeNext: true,
-  includeArchives: true,
-},
-```
-
 Use `sitemap: false` or `robots: false` to disable either generated file, for
 example when you supply your own in `public/`. `robots.txt` references the
 sitemap's absolute URL when sitemap generation is enabled. It allows crawlers
@@ -48,8 +34,8 @@ to the origin's robots file separately.
 
 ## Export Markdown for readers and tools
 
-Markdown exports are enabled by default. Each documentation version gets its own
-files, with links pointing to that version's canonical pages:
+Markdown exports are enabled by default. Links in the exported files point to
+the canonical documentation URLs:
 
 | File                       | Contents                                                    |
 | -------------------------- | ----------------------------------------------------------- |
@@ -59,9 +45,7 @@ files, with links pointing to that version's canonical pages:
 | `/llms.txt`                | An index of documentation and API pages, with Markdown URLs |
 | `/llms-full.txt`           | The text of those pages in one file                         |
 
-These paths are relative to the version's base path. Next has
-`/next/llms.txt`; an archive might have `/v/0.1/llms.txt`. Each file contains one
-version's content. Pending and superseded snapshots are not exported.
+These paths are relative to the site’s deployment base path.
 
 **Copy page** copies a page's Markdown to the clipboard. **Markdown** downloads
 that file. The exports retain headings, links, images, tables, math, and fenced
@@ -96,8 +80,7 @@ Replace the owner, repository, branch, and content directory with your own. For
 `content/guides/install.md`, `:path` becomes `guides/install.md`. The default
 label is **Edit this page**; omit `text` to use it.
 
-Editing is available only on live content. Stable and archived snapshots have
-no edit link because they are frozen. Generated API pages also omit the link;
+Generated API pages omit the edit link;
 update their TypeScript source instead. Set `editLink: false` to disable editing.
 
 ## Exclude a page from discovery
@@ -120,5 +103,5 @@ does not provide access control or remove the page from site search.
 
 Run `pnpm build` and `pnpm preview` from your docs project. Open `sitemap.xml`,
 `robots.txt`, and `llms.txt` at the deployment base path. Follow a Markdown link,
-try **Copy page**, and check that Next's edit links point to the expected branch
+try **Copy page**, and check that edit links point to the expected branch
 and source filename.

@@ -14,8 +14,6 @@ export type {
   Item,
   ThemeAsset,
   OgImageConfig,
-  VersioningConfig,
-  SitemapConfig,
   EditLinkConfig,
   MDXComponents,
 } from "../config.js";

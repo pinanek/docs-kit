@@ -50,7 +50,7 @@ favicon: "/favicon.svg",
 ```
 
 Without a logo, the navbar displays the site name. The logo or name links to the
-shared homepage, including while the reader is browsing a documentation version.
+homepage.
 
 ## Add a GitHub link
 
