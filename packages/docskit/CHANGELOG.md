@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.3.0](https://github.com/pinanek/docskit/compare/v0.2.2...v0.3.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* Remove the version and promote commands, versioning configuration, and archived site builds. The sitemap setting is now a boolean.
+
+### Features
+
+* remove documentation versioning ([cc25254](https://github.com/pinanek/docskit/commit/cc2525432334f17f41fd26182f66da0b810bedd236de5fea5f71fbfa012158e2))
+
+
+### Bug Fixes
+
+* speed up Docskit development and organize public exports ([47c64ff](https://github.com/pinanek/docskit/commit/47c64ff9e53a28bcd4db3a629a657f8b87764672e8c66c6a891081a57bd52180))
+
 ## [0.2.2](https://github.com/pinanek/docskit/compare/v0.2.1...v0.2.2) (2026-12-01)
 
 
