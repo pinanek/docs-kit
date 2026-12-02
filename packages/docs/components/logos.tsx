@@ -1,6 +1,6 @@
 import { Metadata } from "@pinanek/docskit/metadata";
 import { components } from "@pinanek/docskit/mdx";
-import { Download } from "lucide-react";
+import Download from "lucide-react/icons/download";
 
 const assets = [
   { name: "Logo", file: "docskit-logo", width: 493, height: 160 },

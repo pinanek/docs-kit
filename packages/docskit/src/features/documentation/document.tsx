@@ -12,11 +12,11 @@ import { PageActions } from "../../components/page-actions.js";
 import { documentPath, markdownPath } from "../../lib/document-path.js";
 import { site, url } from "../../site.js";
 
-export async function Document({
-  slug = [],
-}: {
+export interface DocumentProps {
   slug?: string[];
-}): Promise<import("react").JSX.Element> {
+}
+
+export async function Document({ slug = [] }: DocumentProps): Promise<import("react").JSX.Element> {
   const document = getDocument(slug.join("/"));
   const { default: Content, toc, metadata } = await document.load();
   const mdxComponents = { ...components, ...customComponents };

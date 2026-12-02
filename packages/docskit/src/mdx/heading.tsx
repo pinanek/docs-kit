@@ -1,4 +1,4 @@
-import { Link as LinkIcon } from "lucide-react";
+import LinkIcon from "lucide-react/icons/link";
 import { type ComponentProps, useId } from "react";
 import styles from "./prose.module.css";
 

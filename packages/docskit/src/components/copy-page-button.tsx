@@ -1,7 +1,9 @@
 "use client";
 
 import { Button } from "@base-ui/react/button";
-import { Check, Copy, TriangleAlert } from "lucide-react";
+import Check from "lucide-react/icons/check";
+import Copy from "lucide-react/icons/copy";
+import TriangleAlert from "lucide-react/icons/triangle-alert";
 import { useEffect, useRef, useState } from "react";
 import { copyText } from "../lib/clipboard.js";
 

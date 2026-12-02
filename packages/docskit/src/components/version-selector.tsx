@@ -3,7 +3,8 @@
 import { site, versions } from "../site.js";
 import { versionHref } from "../versions.js";
 import { Select } from "@base-ui/react/select";
-import { Check, ChevronsUpDown } from "lucide-react";
+import Check from "lucide-react/icons/check";
+import ChevronsUpDown from "lucide-react/icons/chevrons-up-down";
 import styles from "./version-selector.module.css";
 
 function controlValue(id: string | null): string {

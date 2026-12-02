@@ -6,7 +6,11 @@ import { search, type SearchResult } from "./pagefind.js";
 import { useKeyboardShortcuts } from "../../hooks/use-keyboard-shortcuts.js";
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { Dialog } from "@base-ui/react/dialog";
-import { ArrowDown, ArrowUp, CornerDownLeft, Search as SearchIcon, X } from "lucide-react";
+import ArrowDown from "lucide-react/icons/arrow-down";
+import ArrowUp from "lucide-react/icons/arrow-up";
+import CornerDownLeft from "lucide-react/icons/corner-down-left";
+import SearchIcon from "lucide-react/icons/search";
+import X from "lucide-react/icons/x";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import styles from "./search.module.css";
 

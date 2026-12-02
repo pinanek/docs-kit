@@ -1,18 +1,36 @@
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-export const modules = [
-  { id: "configuration", name: "@pinanek/docskit", file: "index.ts" },
-  { id: "content", name: "@pinanek/docskit/content", file: "content.ts" },
-  { id: "layout", name: "@pinanek/docskit/layout", file: "layout.tsx" },
-  {
-    id: "documents",
-    name: "@pinanek/docskit/documents",
-    file: "features/documentation/document.tsx",
-  },
-  { id: "link", name: "@pinanek/docskit/link", file: "components/navigation-link.tsx" },
-  { id: "metadata", name: "@pinanek/docskit/metadata", file: "components/metadata.tsx" },
-  { id: "mdx", name: "@pinanek/docskit/mdx", file: "mdx/components.tsx" },
-];
+const {
+  name: packageName,
+  version,
+  exports: packageExports,
+} = JSON.parse(readFileSync(new URL("../docskit/package.json", import.meta.url), "utf8"));
+
+export { version };
+
+const documentedSources = new Set();
+
+export const modules = Object.entries(packageExports).flatMap(([path, entry]) => {
+  // Assets, declaration-only imports and runtime internals have no API page.
+  if (typeof entry === "string" || !entry.default || path.startsWith("./internal/")) return [];
+  if (documentedSources.has(entry.types)) return []; // Alias for an existing page.
+
+  if (!entry.types?.startsWith("./dist/public/") || !entry.types.endsWith(".d.ts")) {
+    throw new Error(`Public export ${path} must point to a declaration in dist/public/.`);
+  }
+
+  documentedSources.add(entry.types);
+  const file = entry.types.slice("./dist/".length).replace(/\.d\.ts$/, ".ts");
+  const subpath = path.slice(2);
+  return [
+    {
+      file,
+      id: subpath || "configuration",
+      name: subpath ? `${packageName}/${subpath}` : packageName,
+    },
+  ];
+});
 
 export default {
   name: "Docskit API",

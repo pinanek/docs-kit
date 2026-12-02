@@ -1,4 +1,4 @@
-import type { MDXComponents } from "@pinanek/docskit";
+import type { MDXComponents } from "@pinanek/docskit/mdx";
 
 export default {
   h2: ({ children, ...props }) => (

@@ -1,15 +1,12 @@
 import { Application } from "typedoc";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
-import { join, relative } from "node:path";
+import { basename, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import options, { modules } from "./typedoc.config.mjs";
+import options, { modules, version } from "./typedoc.config.mjs";
 
 const root = fileURLToPath(new URL("./", import.meta.url));
 const output = join(root, "content", "api-references");
 const generated = join(root, ".generated");
-const { version } = JSON.parse(
-  await readFile(new URL("../docskit/package.json", import.meta.url), "utf8"),
-);
 
 const args = process.argv.slice(2).filter((arg) => arg !== "--");
 if (args.some((arg) => arg !== "--release")) throw new Error("Usage: pnpm api [--release]");
@@ -23,7 +20,7 @@ if (!project || app.logger.hasErrors())
 for (const child of project.children ?? []) {
   const source = child.sources?.[0]?.fullFileName?.replaceAll("\\", "/");
   const spec = modules.find(
-    ({ file }) => source?.endsWith(`/src/${file}`) || child.name === file.replace(/\.tsx?$/, ""),
+    ({ file }) => source?.endsWith(`/src/${file}`) || child.name === basename(file, ".ts"),
   );
   if (!spec) throw new Error(`Unexpected TypeDoc entry point: ${child.name}`);
   child.name = spec.id;

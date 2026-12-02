@@ -15,6 +15,9 @@ pnpm docs:dev
 Open `http://localhost:3000`. Use `pnpm docs:dev`, with a colon; `pnpm docs dev`
 invokes pnpm's built-in package documentation command.
 
+The dev server starts with the current docs. It builds each archived version
+the first time you open it during that session.
+
 ## Checks
 
 | Command               | Purpose                                                          |
@@ -148,6 +151,10 @@ uses the docs workspace generator's `--release` flag to capture the numeric
 package version. Dev, check, build, and snapshot commands regenerate these files
 automatically. The current generated files are ignored by Git; release snapshots include full copies
 of the API reference and its navigation.
+
+Public JavaScript and type entry points live in `packages/docskit/src/public/`.
+TypeDoc reads the public entry points from the package export map. The generated
+runtime has separate internal entry points.
 
 The library and CLI use TypeScript 7.0. TypeDoc uses a separate TypeScript 6
 development dependency because it requires that compiler’s JavaScript API.

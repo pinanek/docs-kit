@@ -4,7 +4,9 @@ import { copyText } from "../lib/clipboard.js";
 import { feedbackSpringConfig } from "../lib/motion.js";
 import { Button } from "@base-ui/react/button";
 import { animated, useReducedMotion, useSpring } from "@react-spring/web";
-import { Check, Copy, TriangleAlert } from "lucide-react";
+import Check from "lucide-react/icons/check";
+import Copy from "lucide-react/icons/copy";
+import TriangleAlert from "lucide-react/icons/triangle-alert";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import styles from "./code-block.module.css";
 

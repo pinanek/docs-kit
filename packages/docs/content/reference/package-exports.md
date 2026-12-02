@@ -9,13 +9,15 @@ The [generated API reference](/api-references/) contains signatures and type
 definitions for the public entry points. Each documentation line shows the API
 from its selected published snapshot.
 
-Use `@pinanek/docskit` for configuration and types. Import React components from
-their dedicated entry points so configuration can load without a React server
-environment.
+Use `@pinanek/docskit` for configuration. Import React components and their types
+from the entry point for that feature. The root entry point can load directly
+in Node when the CLI reads your configuration.
 
 ```ts
 import { defineDocs } from "@pinanek/docskit";
-import type { DocsConfig, MDXComponents, MetadataValues } from "@pinanek/docskit";
+import type { DocsConfig } from "@pinanek/docskit";
+import type { MDXComponents } from "@pinanek/docskit/mdx";
+import type { MetadataValues } from "@pinanek/docskit/metadata";
 ```
 
 ## Entry points
@@ -24,12 +26,12 @@ import type { DocsConfig, MDXComponents, MetadataValues } from "@pinanek/docskit
 | ----------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
 | `@pinanek/docskit`            | `defineDocs`, configuration types, content types, metadata types, navigation and URL helpers | Config files and type imports                                 |
 | `@pinanek/docskit/config`     | Same as the root import                                                                      | Explicit configuration entry point                            |
-| `@pinanek/docskit/link`       | `Link`                                                                                       | Client navigation in custom components                        |
+| `@pinanek/docskit/link`       | `Link`, `LinkProps`                                                                          | Client navigation in custom components                        |
 | `@pinanek/docskit/metadata`   | `Metadata`, `MetadataValues`                                                                 | Page title, canonical URL, and social metadata                |
-| `@pinanek/docskit/mdx`        | `components`                                                                                 | Built-in Markdown component map                               |
+| `@pinanek/docskit/mdx`        | `components`, `MDXComponents`                                                                | Built-in Markdown component map                               |
 | `@pinanek/docskit/layout`     | `RootElement`, `SiteLayout`, `DocsLayout`                                                    | Shared layouts for advanced integrations                      |
-| `@pinanek/docskit/content`    | `createDocuments`, `DocumentModule`, `DocumentRecord`, `DocumentCollection`                  | Content collection and Markdown link resolution               |
-| `@pinanek/docskit/documents`  | `Document`, `getStaticPaths`                                                                 | Configured documentation rendering                            |
+| `@pinanek/docskit/content`    | `createDocuments`, `DocumentModule`, `DocumentRecord`, `DocumentCollection`, `TocItem`       | Content collection and Markdown link resolution               |
+| `@pinanek/docskit/documents`  | `Document`, `DocumentProps`, `getStaticPaths`                                                | Configured documentation rendering                            |
 | `@pinanek/docskit/styles.css` | Shared stylesheet                                                                            | Advanced integrations that supply their own application shell |
 | `@pinanek/docskit/client`     | Ambient Markdown module declarations                                                         | Markdown imports in TypeScript                                |
 

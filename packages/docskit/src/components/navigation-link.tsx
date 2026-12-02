@@ -6,7 +6,13 @@ import { pagePath } from "../site.js";
 
 import { finishProgress, startProgress } from "../lib/nprogress.js";
 import { useEffect } from "react";
-import { Link as WakuLink, type LinkProps, useNavigationStatus_UNSTABLE } from "waku/router/client";
+import {
+  Link as WakuLink,
+  type LinkProps as WakuLinkProps,
+  useNavigationStatus_UNSTABLE,
+} from "waku/router/client";
+
+export type LinkProps = WakuLinkProps;
 
 const pendingLinks = new Set<symbol>();
 

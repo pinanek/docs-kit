@@ -4,7 +4,7 @@ export {
   pagePath,
   withBasePath,
   flattenNavigation,
-} from "./config.js";
+} from "../config.js";
 export type {
   DocsConfig,
   ResolvedDocsConfig,
@@ -18,7 +18,6 @@ export type {
   SitemapConfig,
   EditLinkConfig,
   MDXComponents,
-} from "./config.js";
-export type { MetadataValues } from "./components/metadata.js";
-export type { DocumentModule, DocumentRecord, DocumentCollection } from "./content.js";
-export type { TocItem } from "./features/documentation/types.js";
+} from "../config.js";
+export type { MetadataValues } from "./metadata.js";
+export type { DocumentModule, DocumentRecord, DocumentCollection, TocItem } from "./content.js";

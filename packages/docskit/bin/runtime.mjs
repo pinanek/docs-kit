@@ -189,20 +189,38 @@ export const getConfig = async () => ({ render: "static" }) as const;
     );
   }
 
+  const previewArchives = options.previewArchives ?? [];
+  const buildOptions = {
+    projectRoot,
+    configFile: generatedConfig,
+    watchConfigFile: configFile,
+    versionState: options.versionState ?? createVersionState(options.configOverrides?.basePath),
+    discovery: options.discovery,
+    contentFile: join(runtime, "src", "content.ts"),
+  };
+  const imports = [
+    'import { defineDocsConfig } from "@pinanek/docskit/internal/waku";',
+    `import site from ${JSON.stringify(generatedConfig)};`,
+  ];
+  const fields = Object.entries(buildOptions).flatMap(([key, value]) =>
+    value === undefined ? [] : [`  ${key}: ${JSON.stringify(value)},`],
+  );
+
+  if (previewArchives.length) {
+    const builder = fileURLToPath(new URL("./build.mjs", import.meta.url));
+    imports.push(`import { buildArchive } from ${JSON.stringify(builder)};`);
+    fields.push(
+      `  archivePreview: { archives: ${JSON.stringify(previewArchives)}, buildArchive },`,
+    );
+  }
+
   await writeFile(
     join(runtime, "waku.config.ts"),
-    `import { defineDocsConfig } from "@pinanek/docskit/internal/waku";
-import site from ${JSON.stringify(generatedConfig)};
+    `${imports.join("\n")}
 
 export default defineDocsConfig({
   ...site,
-  projectRoot: ${JSON.stringify(projectRoot)},
-  configFile: ${JSON.stringify(generatedConfig)},
-  watchConfigFile: ${JSON.stringify(configFile)},
-  versionState: ${JSON.stringify(options.versionState ?? createVersionState(options.configOverrides?.basePath))},
-  archiveDirectories: ${JSON.stringify(options.archiveDirectories ?? [])},
-  discovery: ${JSON.stringify(options.discovery)},
-  contentFile: ${JSON.stringify(join(runtime, "src", "content.ts"))},
+${fields.join("\n")}
 });
 `,
   );

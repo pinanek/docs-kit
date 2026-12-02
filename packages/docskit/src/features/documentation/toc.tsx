@@ -4,7 +4,7 @@ import type { TocItem } from "./types.js";
 import { useCloseOnDesktop } from "../../hooks/use-close-on-desktop.js";
 import { Collapsible } from "@base-ui/react/collapsible";
 import { Popover } from "@base-ui/react/popover";
-import { ChevronDown } from "lucide-react";
+import ChevronDown from "lucide-react/icons/chevron-down";
 import { useEffect, useRef, useState } from "react";
 import styles from "./toc.module.css";
 

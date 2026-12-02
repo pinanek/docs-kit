@@ -2,76 +2,11 @@ import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { prepareRuntime } from "./runtime.mjs";
+import { prepareSites } from "./sites.mjs";
+import { buildSite } from "./build.mjs";
 import { runTool } from "./process.mjs";
-import { loadProject, snapshotVersion, promoteVersion } from "./versions.mjs";
-import { withBasePath } from "../dist/config.js";
+import { snapshotVersion, promoteVersion } from "./versions.mjs";
 import { writeDiscoveryFiles } from "../dist/lib/discovery.js";
-
-async function prepareSites(projectRoot, mode) {
-  const project = await loadProject(projectRoot, mode);
-  const additionalSites = project.sites.map((site) => ({
-    ...site,
-    runtime: resolve(
-      projectRoot,
-      ".docskit",
-      "archive-runtimes",
-      site.entry.id === null ? "next" : `release-${site.entry.id}`,
-    ),
-  }));
-  const discovery = {
-    config: project.config,
-    state: project.state,
-    sites: [project.primary, ...additionalSites].map(({ entry, contentRoot }) => ({
-      entry,
-      contentRoot,
-    })),
-  };
-  const runtime = await prepareRuntime(projectRoot, {
-    discovery,
-    pages: project.config.pages,
-    contentRoot: project.primary.contentRoot,
-    configOverrides: project.primary.navigation,
-    versionState: project.state,
-    archiveDirectories: additionalSites.map(({ entry, runtime }) => ({
-      basePath: entry.basePath,
-      directory: resolve(runtime, "dist/public"),
-    })),
-  });
-  const image = project.config.image
-    ? new URL(withBasePath(project.config.image, project.config.basePath), project.config.url).href
-    : undefined;
-  for (const site of additionalSites) {
-    await prepareRuntime(projectRoot, {
-      pages: project.config.pages,
-      runtimeRoot: site.runtime,
-      contentRoot: site.contentRoot,
-      configOverrides: {
-        ...site.navigation,
-        basePath: site.entry.basePath,
-        og: false,
-        ...(image ? { image } : {}),
-      },
-      versionState: { ...project.state, activeId: site.entry.id },
-      siteUrl: project.config.url,
-      sharedPages: true,
-    });
-  }
-  return { ...project, runtime, additionalSites, discovery };
-}
-
-async function buildSite(runtime) {
-  // Clear this runtime's build while retaining the project's last public output.
-  await rm(resolve(runtime, "dist"), { recursive: true, force: true });
-  await runTool("waku", "waku", ["build"], runtime, "build");
-  await runTool(
-    "pagefind",
-    "pagefind",
-    ["--site", "dist/public", "--glob", "{docs,api-references}/**/*.html"],
-    runtime,
-    "build",
-  );
-}
 
 export async function version({ projectRoot, versionId }) {
   await snapshotVersion(projectRoot, versionId);
@@ -110,8 +45,7 @@ export async function init({ projectRoot, directory = "docs" }) {
 }
 
 export async function dev({ projectRoot, host, port }) {
-  const { runtime, additionalSites } = await prepareSites(projectRoot, "development");
-  for (const site of additionalSites) await buildSite(site.runtime);
+  const { runtime } = await prepareSites(projectRoot, "development");
   await runTool(
     "waku",
     "waku",
@@ -122,7 +56,7 @@ export async function dev({ projectRoot, host, port }) {
 }
 
 export async function check({ projectRoot }) {
-  const { runtime } = await prepareSites(projectRoot, "production");
+  const { runtime } = await prepareSites(projectRoot, "production", { archives: false });
   await runTool("waku", "waku", ["router", "typegen"], runtime, "check");
   await runTool("typescript", "tsc", ["--noEmit"], runtime, "check");
   console.log("Docskit configuration and component types are valid.");
@@ -136,19 +70,20 @@ export async function build({ projectRoot }) {
   for (const site of additionalSites) await buildSite(site.runtime);
   await buildSite(runtime);
 
+  const publicDirectory = resolve(runtime, "dist/public");
   for (const site of additionalSites) {
     await cp(
       resolve(site.runtime, "dist/public"),
-      resolve(runtime, "dist/public", site.entry.basePath.slice(config.basePath.length)),
+      resolve(publicDirectory, site.entry.basePath.slice(config.basePath.length)),
       { recursive: true },
     );
   }
 
-  await writeDiscoveryFiles(discovery, resolve(runtime, "dist/public"));
+  await writeDiscoveryFiles(discovery, publicDirectory);
 
   const output = resolve(projectRoot, "dist");
   await rm(output, { recursive: true, force: true });
-  await cp(resolve(runtime, "dist/public"), output, { recursive: true });
+  await cp(publicDirectory, output, { recursive: true });
   console.log("Static documentation built in dist/.");
 }
 

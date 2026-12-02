@@ -1,4 +1,5 @@
-import { FileText, Pencil } from "lucide-react";
+import FileText from "lucide-react/icons/file-text";
+import Pencil from "lucide-react/icons/pencil";
 import { CopyPageButton } from "./copy-page-button.js";
 import { site, url, versions } from "../site.js";
 import { markdownPath } from "../lib/document-path.js";

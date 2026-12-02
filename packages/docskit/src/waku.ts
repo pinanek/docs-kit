@@ -1,25 +1,18 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "waku/config";
-import { searchForWorkspaceRoot, type Plugin, type PluginOption } from "vite";
-import rehypeComfit from "@comfit/rehype";
-import mdx from "@mdx-js/rollup";
-import rehypeSlug from "rehype-slug";
-import rehypeKatex from "rehype-katex";
-import { defListHastHandlers, remarkDefinitionList } from "remark-definition-list";
-import remarkMath from "remark-math";
-import remarkFrontmatter from "remark-frontmatter";
-import remarkGfm from "remark-gfm";
-import remarkMdxFrontmatter from "remark-mdx-frontmatter";
-import rehypeToc from "./plugins/rehype-toc.js";
-import rehypeAlert from "./plugins/rehype-alert.js";
-import rehypeCodeBlock from "./plugins/rehype-code-block.js";
-import rehypeCodeTabs from "./plugins/rehype-code-tabs.js";
-import rehypeFigure from "./plugins/rehype-figure.js";
+import { normalizePath, searchForWorkspaceRoot, type Plugin, type PluginOption } from "vite";
+import { footerIconModule } from "./plugins/footer-icons.js";
+import { markdownPlugin } from "./plugins/markdown.js";
 import { ogLogoPlugin } from "./plugins/og-logo.js";
-import { archivePreviewPlugin, type ArchiveDirectory } from "./plugins/archive-preview.js";
+import { archivePreviewPlugin, type ArchivePreviewOptions } from "./plugins/archive-preview.js";
 import { createVersionState, type VersionState } from "./versions.js";
-import { normalizeBasePath, type ThemeAsset, type OgImageConfig } from "./config.js";
+import {
+  normalizeBasePath,
+  type ThemeAsset,
+  type OgImageConfig,
+  type FooterLink,
+} from "./config.js";
 import { discoveryPlugin } from "./plugins/discovery.js";
 import type { DiscoveryOptions } from "./lib/discovery.js";
 
@@ -31,26 +24,40 @@ export interface DocsBuildOptions {
   components?: string;
   styles?: string[];
   logo?: ThemeAsset;
+  footerLinks?: FooterLink[];
   og?: OgImageConfig | false;
   /** Paths relative to the consuming app root. */
   configFile?: string;
   contentFile?: string;
   watchConfigFile?: string;
   versionState?: VersionState;
-  archiveDirectories?: ArchiveDirectory[];
+  archivePreview?: ArchivePreviewOptions;
   discovery?: DiscoveryOptions;
 }
 
 export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
   const projectRoot = options.projectRoot ?? process.cwd();
   const configFile = resolve(projectRoot, options.configFile ?? "docskit.config.ts");
+  const footerIconsId = "\0docskit:footer-icons";
   const stylesId = "\0docskit:styles";
   const versionsId = "\0docskit:versions";
+  const customStyles = (options.styles ?? []).map((path) => resolve(projectRoot, path));
   const optimizeDeps = { exclude: ["@pinanek/docskit", "takumi-js", "lucide-react"] };
   const clientOptimizeDeps = {
     ...optimizeDeps,
-    // Docskit stays unbundled, but Base UI's nested CommonJS shims need ESM interop.
+    // Waku discovers client components during rendering. Optimize their shared
+    // dependencies up front so discovery does not invalidate in-flight requests.
     include: [
+      "@base-ui/react/autocomplete",
+      "@base-ui/react/button",
+      "@base-ui/react/collapsible",
+      "@base-ui/react/dialog",
+      "@base-ui/react/popover",
+      "@base-ui/react/select",
+      "@base-ui/react/tabs",
+      "@react-spring/web",
+      "tinykeys",
+      // Unbundled Base UI imports can still reach these CommonJS shims.
       "@pinanek/docskit > @base-ui/react > use-sync-external-store/shim",
       "@pinanek/docskit > @base-ui/react > use-sync-external-store/shim/with-selector",
     ],
@@ -62,6 +69,15 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
   ].map((name) => dirname(fileURLToPath(import.meta.resolve(name))));
   const bindings: Plugin = {
     name: "docskit-bindings",
+    configureServer(server) {
+      const globalStyle = fileURLToPath(new URL("./styles/index.css", import.meta.url));
+
+      // SSR links request CSS directly, so warm that transform instead of its JS wrapper.
+      for (const file of [globalStyle, ...customStyles]) {
+        const path = normalizePath(file).replace(/^\//, "");
+        void server.environments.client?.warmupRequest(`/@fs/${path}?direct`);
+      }
+    },
     generateBundle() {
       if (this.environment.name === "client") {
         this.emitFile({
@@ -72,17 +88,17 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
       }
     },
     resolveId(id) {
+      if (id === "virtual:docskit/footer-icons") return footerIconsId;
       if (id === "virtual:docskit/styles") return stylesId;
       if (id === "virtual:docskit/versions") return versionsId;
     },
     load(id) {
+      if (id === footerIconsId) return footerIconModule(options.footerLinks ?? []);
       if (id === versionsId)
         return `export default ${JSON.stringify(options.versionState ?? createVersionState(options.basePath))};`;
       if (id === stylesId) {
         return (
-          (options.styles ?? [])
-            .map((path) => `import ${JSON.stringify(resolve(projectRoot, path))};`)
-            .join("\n") || "export {};"
+          customStyles.map((path) => `import ${JSON.stringify(path)};`).join("\n") || "export {};"
         );
       }
     },
@@ -115,6 +131,7 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
           },
         },
         server: {
+          watch: { ignored: ["**/.docskit/archive-runtimes/**"] },
           fs: {
             allow: [
               searchForWorkspaceRoot(projectRoot),
@@ -139,31 +156,9 @@ export function docsPlugins(options: DocsBuildOptions = {}): PluginOption[] {
   return [
     bindings,
     discoveryPlugin(options.discovery),
-    archivePreviewPlugin(options.archiveDirectories ?? []),
+    ...(options.archivePreview ? [archivePreviewPlugin(options.archivePreview)] : []),
     ogLogoPlugin(projectRoot, options),
-    mdx({
-      include: /\.(md|mdx)$/,
-      format: "mdx",
-      mdxExtensions: [".md", ".mdx"],
-      remarkPlugins: [
-        remarkGfm,
-        remarkFrontmatter,
-        [remarkMdxFrontmatter, { name: "metadata" }],
-        remarkMath,
-        remarkDefinitionList,
-      ],
-      remarkRehypeOptions: { handlers: defListHastHandlers },
-      rehypePlugins: [
-        rehypeAlert,
-        rehypeFigure,
-        rehypeKatex,
-        rehypeSlug,
-        rehypeToc,
-        [rehypeComfit, { classPrefix: "syntax-" }],
-        rehypeCodeBlock,
-        rehypeCodeTabs,
-      ],
-    }),
+    markdownPlugin(),
   ];
 }
 

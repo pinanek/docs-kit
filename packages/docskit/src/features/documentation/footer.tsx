@@ -1,5 +1,6 @@
 import { Link } from "../../components/navigation-link.js";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import ArrowLeft from "lucide-react/icons/arrow-left";
+import ArrowRight from "lucide-react/icons/arrow-right";
 import styles from "./footer.module.css";
 import { flattenNavigation } from "../../config.js";
 import { apiSections, sections } from "./navigation.js";

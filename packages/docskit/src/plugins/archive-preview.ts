@@ -2,9 +2,9 @@ import { readFile, stat } from "node:fs/promises";
 import { extname, isAbsolute, relative, resolve, sep } from "node:path";
 import type { Plugin } from "vite";
 
-export interface ArchiveDirectory {
-  basePath: string;
-  directory: string;
+export interface ArchivePreviewOptions {
+  archives: { basePath: string; runtime: string }[];
+  buildArchive: (runtime: string) => Promise<void>;
 }
 
 const mimeTypes: Record<string, string> = {
@@ -25,10 +25,12 @@ const mimeTypes: Record<string, string> = {
 };
 
 /** Serve frozen archive builds before the current development router. */
-export function archivePreviewPlugin(archives: ArchiveDirectory[]): Plugin {
+export function archivePreviewPlugin({ archives, buildArchive }: ArchivePreviewOptions): Plugin {
   return {
     name: "docskit-archive-preview",
     configureServer(server) {
+      const builds = new Map<string, Promise<void>>();
+
       server.middlewares.use(async (request, response, next) => {
         if (!request.url || !["GET", "HEAD"].includes(request.method ?? "")) return next();
 
@@ -40,13 +42,24 @@ export function archivePreviewPlugin(archives: ArchiveDirectory[]): Plugin {
 
         try {
           const suffix = decodeURIComponent(pathname.slice(archive.basePath.length));
-          let file = resolve(archive.directory, suffix || "index.html");
-          const local = relative(archive.directory, file);
+          const directory = resolve(archive.runtime, "dist/public");
+          let file = resolve(directory, suffix || "index.html");
+          const local = relative(directory, file);
           if (local === ".." || local.startsWith(`..${sep}`) || isAbsolute(local)) {
             response.statusCode = 403;
             response.end("Forbidden");
             return;
           }
+          const { runtime } = archive;
+          let build = builds.get(runtime);
+          if (!build) {
+            build = buildArchive(runtime).catch((error: unknown) => {
+              builds.delete(runtime);
+              throw error;
+            });
+            builds.set(runtime, build);
+          }
+          await build;
           if ((await stat(file)).isDirectory()) file = resolve(file, "index.html");
           const data = await readFile(file);
           response.setHeader(

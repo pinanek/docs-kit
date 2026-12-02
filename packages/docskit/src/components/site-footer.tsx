@@ -1,4 +1,4 @@
-import { icons as lucideIcons } from "lucide-react";
+import footerIcons from "virtual:docskit/footer-icons";
 import type { FooterLink } from "../config.js";
 import { site, url } from "../site.js";
 import { MarkdownLink } from "../mdx/link.js";
@@ -6,12 +6,7 @@ import { GitHubIcon } from "./icons/github.js";
 import styles from "./site-footer.module.css";
 
 function FooterItem({ link }: { link: FooterLink }) {
-  const Icon =
-    link.icon === "github"
-      ? GitHubIcon
-      : link.icon && Object.hasOwn(lucideIcons, link.icon)
-        ? lucideIcons[link.icon as keyof typeof lucideIcons]
-        : undefined;
+  const Icon = link.icon === "github" ? GitHubIcon : link.icon && footerIcons[link.icon];
 
   return Icon ? (
     <a className={styles.iconLink} href={url(link.href)} aria-label={link.label} title={link.label}>

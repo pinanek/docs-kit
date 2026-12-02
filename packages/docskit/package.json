@@ -20,40 +20,40 @@
   ],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "types": "./dist/public/index.d.ts",
+      "default": "./dist/public/index.js"
     },
     "./config": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "types": "./dist/public/index.d.ts",
+      "default": "./dist/public/index.js"
     },
     "./layout": {
-      "types": "./dist/layout.d.ts",
-      "default": "./dist/layout.js"
+      "types": "./dist/public/layout.d.ts",
+      "default": "./dist/public/layout.js"
     },
     "./documents": {
-      "types": "./dist/features/documentation/document.d.ts",
-      "default": "./dist/features/documentation/document.js"
+      "types": "./dist/public/documents.d.ts",
+      "default": "./dist/public/documents.js"
     },
     "./content": {
-      "types": "./dist/content.d.ts",
-      "default": "./dist/content.js"
+      "types": "./dist/public/content.d.ts",
+      "default": "./dist/public/content.js"
     },
     "./mdx": {
-      "types": "./dist/mdx/components.d.ts",
-      "default": "./dist/mdx/components.js"
+      "types": "./dist/public/mdx.d.ts",
+      "default": "./dist/public/mdx.js"
     },
     "./link": {
-      "types": "./dist/components/navigation-link.d.ts",
-      "default": "./dist/components/navigation-link.js"
+      "types": "./dist/public/link.d.ts",
+      "default": "./dist/public/link.js"
     },
     "./metadata": {
-      "types": "./dist/components/metadata.d.ts",
-      "default": "./dist/components/metadata.js"
+      "types": "./dist/public/metadata.d.ts",
+      "default": "./dist/public/metadata.js"
     },
     "./styles.css": "./dist/styles/index.css",
     "./client": {
-      "types": "./dist/client.d.ts"
+      "types": "./dist/public/client.d.ts"
     },
     "./internal/waku": {
       "types": "./dist/waku.d.ts",

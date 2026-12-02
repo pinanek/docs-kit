@@ -1,6 +1,6 @@
 import { url } from "../site.js";
 import { Link } from "../components/navigation-link.js";
-import { ArrowUpRight } from "lucide-react";
+import ArrowUpRight from "lucide-react/icons/arrow-up-right";
 import type { ComponentProps } from "react";
 import styles from "./prose.module.css";
 
