@@ -32,7 +32,6 @@ export default defineDocs({
   homepage: "./components/homepage.tsx",
   pages: { "/logos/": "./components/logos.tsx" },
   styles: ["./components/logos.css"],
-  versioning: { currentLabel: "Next (unreleased)", defaultVersion: "latest" },
   apiNavigation,
   og: {
     title: "Your docs.",

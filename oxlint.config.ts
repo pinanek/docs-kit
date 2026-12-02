@@ -10,7 +10,6 @@ export default defineConfig({
     "jsx-a11y/no-noninteractive-tabindex": ["error", { tags: ["pre", "section"] }],
   },
   ignorePatterns: [
-    "packages/docs/versions/**",
     "**/node_modules/**",
     "**/dist/**",
     "**/.waku/**",

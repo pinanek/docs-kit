@@ -10,8 +10,8 @@ minimum Node version is 22.13.
 
 ## Install from a local package
 
-The checked-in package version is `0.0.0`. You can build a tarball and use it in
-another project without publishing it to npm.
+You can build a tarball from the checked-out version and install it in another
+project.
 
 From the Docskit repository root:
 
@@ -25,11 +25,12 @@ Replace `/path/to/project/docs` with the directory you want to create. `init`
 requires an empty directory and writes the starter config, content, and scripts.
 
 Install the tarball in that new project. Replace `/path/to/docskit` with the
-location of this repository:
+location of this repository, and replace `<version>` with the version in the
+filename printed by `pnpm pack:lib`:
 
 ```sh
 cd /path/to/project/docs
-pnpm add /path/to/docskit/pinanek-docskit-0.2.2.tgz
+pnpm add "/path/to/docskit/pinanek-docskit-<version>.tgz"
 pnpm dev
 ```
 
@@ -38,8 +39,7 @@ and an installation page. Its package dependency is `@pinanek/docskit`.
 
 ## Install a published version
 
-When the package is available on npm, use the published CLI to create the same
-starter:
+Use the published CLI to create the same starter:
 
 ```sh
 pnpm dlx @pinanek/docskit init docs

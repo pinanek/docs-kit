@@ -6,11 +6,12 @@
   "scripts": {
     "prepare-assets": "node prepare.mjs",
     "dev": "pnpm api && node prepare.mjs && docskit dev",
-    "build": "pnpm api && node prepare.mjs && docskit build",
+    "build": "pnpm api && pnpm build:site",
+    "build:release": "pnpm api --release && pnpm build:site",
+    "build:site": "node prepare.mjs && docskit build",
     "preview": "docskit preview",
     "check": "pnpm api && docskit check",
-    "api": "node generate-api.mjs",
-    "snapshot": "pnpm api --release && node ../../scripts/snapshot-docs.mjs"
+    "api": "node generate-api.mjs"
   },
   "dependencies": {
     "@pinanek/docskit": "workspace:*",

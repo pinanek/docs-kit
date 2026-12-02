@@ -30,7 +30,7 @@
     "examples:check": "pnpm build && pnpm --filter \"./examples/*\" check",
     "examples:build": "pnpm build && pnpm --filter \"./examples/*\" build",
     "docs:api": "pnpm build && pnpm --dir packages/docs api",
-    "docs:snapshot": "pnpm build && pnpm --dir packages/docs snapshot"
+    "docs:build:release": "pnpm build && pnpm --dir packages/docs build:release"
   },
   "devDependencies": {
     "@pinanek/docskit": "workspace:*",

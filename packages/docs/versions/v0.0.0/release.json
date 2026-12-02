@@ -1,5 +1,0 @@
-{
-  "package": "@pinanek/docskit",
-  "version": "0.0.0",
-  "generator": "typedoc-plugin-markdown"
-}
