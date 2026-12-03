@@ -21,6 +21,10 @@ export default defineDocs({
     light: "/logos/docskit-logo-light.svg",
     dark: "/logos/docskit-logo-dark.svg",
   },
+  favicon: {
+    light: "/logos/docskit-icon-light.svg",
+    dark: "/logos/docskit-icon-dark.svg",
+  },
   description: "Build opinionated static documentation sites with Markdown and search.",
   url: process.env.DOCS_SITE_URL ?? "https://docskit.pinanek.me/",
   basePath: process.env.DOCS_BASE_PATH ?? "/",

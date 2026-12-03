@@ -52,6 +52,12 @@
   block-size: auto;
 }
 
+.logos-preview .logos-icon {
+  inline-size: 8rem;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
 .logos-caption {
   display: flex;
   flex-wrap: wrap;

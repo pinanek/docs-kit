@@ -87,7 +87,7 @@ show a text link. Local footer links receive the deployment base path.
 ## Use this repository as an example
 
 This site's source assets are in the repository's `logos/` directory.
-The [Logos page](/logos/) previews both logo variants and provides SVG downloads.
+The [Logos page](/logos/) previews all four SVGs and provides downloads.
 `packages/docs/prepare.mjs` copies them into `packages/docs/public/logos/` before
 development and builds. Edit the originals in `logos/`; the copies are ignored by
 version control.
