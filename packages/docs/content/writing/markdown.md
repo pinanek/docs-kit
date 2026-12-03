@@ -6,7 +6,7 @@ description: "Write pages with frontmatter, headings, alerts, images, tables, an
 # Markdown
 
 Write `.md` files under `content/`. Pages support ordinary Markdown and JSX,
-such as the built-in code tabs or a custom React component.
+such as the built-in code tabs or a custom Solid component.
 
 ## Page metadata
 

@@ -7,5 +7,5 @@ description: "Find the customization guide in the reorganized documentation."
 
 This guide has moved to [Customization](./customization/branding.md).
 
-For React and CSS customization, read [Pages](./customization/pages.md)
+For Solid and CSS customization, read [Pages](./customization/pages.md)
 and [Components and styles](./customization/components-and-styles.md).

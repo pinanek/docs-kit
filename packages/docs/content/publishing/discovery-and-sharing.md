@@ -50,8 +50,8 @@ These paths are relative to the site’s deployment base path.
 **Copy page** copies a page's Markdown to the clipboard. **Markdown** downloads
 that file. The exports retain headings, links, images, tables, math, and fenced
 code. Code tab labels become headings. Frontmatter, imports, JSX wrappers, and
-JavaScript expressions are removed. Content produced only by a custom React
-component is not evaluated or included. Standalone React pages have no Markdown
+JavaScript expressions are removed. Content produced only by a custom Solid
+component is not evaluated or included. Standalone Solid pages have no Markdown
 export.
 
 Set `markdown: false` to disable Markdown files, both LLM files, and the page

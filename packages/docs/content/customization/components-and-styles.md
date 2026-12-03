@@ -23,7 +23,7 @@ Export a default map from `components/mdx-components.tsx`:
 import type { MDXComponents } from "@pinanek/docskit";
 
 export default {
-  h2: (props) => <h2 {...props} className="guide-heading" />,
+  h2: (props) => <h2 {...props} class="guide-heading" />,
 } satisfies MDXComponents;
 ```
 
@@ -37,14 +37,14 @@ filename links. Preserve the supplied `href` when rendering an anchor.
 
 ## Add a component to Markdown pages
 
-You can also expose a named React component in the map:
+You can also expose a named Solid component in the map:
 
 ```tsx title="components/mdx-components.tsx"
 import type { MDXComponents } from "@pinanek/docskit";
-import type { ReactNode } from "react";
+import type { JSX } from "@solidjs/web";
 
-function CommandNote({ children }: { children?: ReactNode }) {
-  return <aside className="command-note">{children}</aside>;
+function CommandNote({ children }: { children?: JSX.Element }) {
+  return <aside class="command-note">{children}</aside>;
 }
 
 export default {

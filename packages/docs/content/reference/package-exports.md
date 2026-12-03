@@ -9,7 +9,7 @@ The [generated API reference](/api-references/) contains signatures and type
 definitions for the public entry points. For older signatures, see
 [GitHub Releases](https://github.com/pinanek/docskit/releases).
 
-Use `@pinanek/docskit` for configuration. Import React components and their types
+Use `@pinanek/docskit` for configuration. Import Solid components and their types
 from the entry point for that feature. The root entry point can load directly
 in Node when the CLI reads your configuration.
 

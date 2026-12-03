@@ -117,12 +117,12 @@ paths and configuration examples.
 | Field        | Type                     | Default                                                    |
 | ------------ | ------------------------ | ---------------------------------------------------------- |
 | `homepage`   | `string`                 | Built-in homepage renders the documentation overview       |
-| `pages`      | `Record<string, string>` | No extra pages; route paths map to React component modules |
+| `pages`      | `Record<string, string>` | No extra pages; route paths map to Solid component modules |
 | `components` | `string`                 | Built-in Markdown component map                            |
 | `styles`     | `string[]`               | `[]`; custom CSS loads after built-in CSS                  |
 
 Module and stylesheet paths are relative to the docs project. `homepage` selects
-a module with a default React component export. `pages` maps static routes such
+a module with a default Solid component export. `pages` maps static routes such
 as `/logos/` to modules with the same export. `components` selects a module with a
 default MDX component map export. Read [Pages](../customization/pages.md)
 and [Components and styles](../customization/components-and-styles.md) for working

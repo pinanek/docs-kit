@@ -7,7 +7,7 @@ Run these projects from this checkout with pnpm. Build the library once with
 | ----------------- | ------------------------------------------------------------------------- | ----------------------------------------- |
 | `basic`           | The unchanged `docskit init` scaffold                                     | `pnpm --dir examples/basic dev`           |
 | `branded`         | Light/dark logos, favicon, GitHub navbar link, footer icons, and OG image | `pnpm --dir examples/branded dev`         |
-| `custom-homepage` | React homepage, MDX component overrides, and custom CSS                   | `pnpm --dir examples/custom-homepage dev` |
+| `custom-homepage` | Solid homepage, MDX component overrides, and custom CSS                   | `pnpm --dir examples/custom-homepage dev` |
 
 Each starts at `http://localhost:3000`. Run one at a time, or append `--port 3001`
 to use another port. Replace `dev` with `check`, `build`, or `preview` for the other

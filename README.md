@@ -39,7 +39,7 @@ The [configuration reference](https://docskit.pinanek.me/docs/reference/configur
 lists the available settings and their defaults.
 
 The [examples](examples/) include a basic starter, a branded site, and a custom
-React homepage. To work on the library or this documentation site, read
+Solid homepage. To work on the library or this documentation site, read
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License

@@ -98,6 +98,6 @@ Keep config links rooted at `/docs/` or `/api-references/`. A site deployed unde
 `/project/` adds that prefix.
 For example, the guide overview becomes `/project/docs/`.
 
-Use the public `Link` component in custom React pages so those pages follow the
+Use the public `Link` component in custom Solid pages so those pages follow the
 same navigation behavior. The [pages guide](../customization/pages.md)
 shows a complete example.

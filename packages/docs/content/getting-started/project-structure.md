@@ -43,7 +43,7 @@ Folders become route segments; `content/guides/installation.md` supplies
 `/docs/guides/installation/`. API pages under `content/api-references/` use the
 separate `/api-references/` route.
 
-`components/` and `styles/` are suggested locations for your React components and
+`components/` and `styles/` are suggested locations for your Solid components and
 CSS. Docskit loads only the modules you select in the config. A file named
 `components/homepage.tsx` becomes the homepage after you set
 `homepage: "./components/homepage.tsx"`.

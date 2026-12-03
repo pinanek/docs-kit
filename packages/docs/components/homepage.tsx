@@ -43,9 +43,8 @@ export default function Homepage() {
               documentation workspace.
             </p>
             <p class={styles.note}>
-              The package isn’t published yet. The{" "}
-              <Link to="/docs/getting-started/installation/">installation guide</Link> covers
-              creating your own site from a tarball.
+              To create your own docs site, follow the{" "}
+              <Link to="/docs/getting-started/installation/">installation guide</Link>.
             </p>
           </header>
           <div>

@@ -1,11 +1,11 @@
 ---
 title: "Pages"
-description: "Add standalone React pages and a custom homepage with shared navigation, themes, and metadata."
+description: "Add standalone Solid pages and a custom homepage with shared navigation, themes, and metadata."
 ---
 
 # Pages
 
-Use React components for pages such as `/about/`, `/logos/`, or a custom homepage.
+Use Solid components for pages such as `/about/`, `/logos/`, or a custom homepage.
 Docskit wraps them in the shared navbar and footer and applies the site's theme.
 You control the content and layout between them.
 
@@ -15,7 +15,7 @@ search. Use `pages` for standalone routes and `homepage` to replace `/`.
 ## Add a page
 
 Create `components/about.tsx` in your docs project. Each page module must export
-a default React component:
+a default Solid component:
 
 ```tsx title="components/about.tsx"
 import { Link } from "@pinanek/docskit/link";
@@ -23,7 +23,7 @@ import { Metadata } from "@pinanek/docskit/metadata";
 
 export default function AboutPage() {
   return (
-    <article className="project-page">
+    <article class="project-page">
       <Metadata title="About" description="Learn about this project." path="/about/" />
       <h1>About</h1>
       <p>Read the documentation to get started with the project.</p>
@@ -55,7 +55,7 @@ the page files.
 ## Replace the homepage
 
 Without a custom component, `/` renders the documentation overview. To replace
-it, create `components/homepage.tsx` with a default React component, then select
+it, create `components/homepage.tsx` with a default Solid component, then select
 it separately from `pages`:
 
 ```ts title="docskit.config.ts"
@@ -91,7 +91,7 @@ For a logo download page registered at `/logos/`, add a footer link:
 footerLinks: [{ label: "Logos", href: "/logos/", icon: "Images" }],
 ```
 
-Inside a React page, use the package's `Link` for internal navigation. It works
+Inside a Solid page, use the package's `Link` for internal navigation. It works
 with the configured deployment base path. See
 [Navigation and links](../writing/navigation-and-links.md) for more examples.
 

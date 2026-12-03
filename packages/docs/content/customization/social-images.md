@@ -22,8 +22,9 @@ og: {
 imageAlt: "Docskit — Your docs. One package.",
 ```
 
-`highlight` is an optional second headline line in the accent color. Keep headline
-lines short. `og.logo` can select a different local public asset, such as
+`highlight` is optional headline text in the accent color. Long text wraps and is
+shortened with an ellipsis when it exceeds the available space. `og.logo` can
+select a different local public asset, such as
 `"/logos/social-logo.svg"`; set it to `false` to omit the logo. SVG, PNG, JPEG, and
 WebP assets are supported. Remote navbar logos are omitted from generated cards.
 

@@ -5,13 +5,11 @@ description: "Create a docs project with pnpm, install Docskit, and start develo
 
 # Installation
 
-Use Node 26 and pnpm 12.23.0 when following these instructions. The package's
-minimum Node version is 22.13.
+Docskit requires Node.js 22.13 or later.
 
 ## Install from a local package
 
-You can build a tarball from the checked-out version and install it in another
-project.
+To build the tarball, use Node.js 26 and pnpm 12.23.0.
 
 From the Docskit repository root:
 

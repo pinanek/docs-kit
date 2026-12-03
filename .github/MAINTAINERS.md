@@ -88,7 +88,7 @@ and [Comfit's Pages workflow](https://github.com/pinanek/comfit/blob/main/.githu
 
 `.github/dependabot.yml` checks the pnpm workspace and GitHub Actions each Monday
 at 09:00 Asia/Tokyo. pnpm uses Dependabot's `npm` ecosystem. Minor and patch
-updates are grouped for React, other production dependencies, development tools,
+updates are grouped for Solid, other production dependencies, development tools,
 and Actions. Major updates remain separate pull requests.
 
 TypeScript updates are limited to patches to retain the library's 7.0 line and

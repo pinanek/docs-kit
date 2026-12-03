@@ -1,6 +1,6 @@
 ---
 title: "Homepage"
-description: "Find the guide to custom homepages and standalone React pages."
+description: "Find the guide to custom homepages and standalone Solid pages."
 ---
 
 # Homepage

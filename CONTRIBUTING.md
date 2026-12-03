@@ -60,7 +60,7 @@ repository's rule on adding tests.
 | Change                                               | Run from the repository root                    |
 | ---------------------------------------------------- | ----------------------------------------------- |
 | Library or CLI code                                  | `pnpm test` and `pnpm check`                    |
-| Docs content, Markdown examples, or React components | `pnpm docs:check` and `pnpm docs:build`         |
+| Docs content, Markdown examples, or Solid components | `pnpm docs:check` and `pnpm docs:build`         |
 | Examples or the CLI starter                          | `pnpm examples:check` and `pnpm examples:build` |
 | Package files or export map                          | `pnpm pack:lib`                                 |
 | Lint and formatting                                  | `pnpm lint` and `pnpm fmt-check`                |

@@ -80,9 +80,9 @@ actual origin and path. Keep navigation links rooted at `/docs/` or
 Upload the whole build to that path and check a nested page directly. See
 [Deployment](./publishing/deployment.md).
 
-## An error mentions react-server or internal framework files
+## An error mentions generated runtime files
 
 Use the public package entry points and start the site through the Docskit CLI.
-Let it generate `.docskit/`; keep custom React components in your project and
+Let it generate `.docskit/`; keep custom Solid components in your project and
 select them through `docskit.config.ts`. Include the full command, terminal
 error, Node version, and pnpm version when reporting a reproducible problem.

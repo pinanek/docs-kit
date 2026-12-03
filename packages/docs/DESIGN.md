@@ -25,7 +25,7 @@ under `/docs/` with their shared reading layout.
 
 At a minimum width of 1152px and height of 768px, with unrestricted motion, show
 the sticky preview beside four reading chapters. Scroll position changes the
-active step; React state updates only when the step changes. Cap desktop code
+active step; Solid state updates only when the step changes. Cap desktop code
 previews to the available viewport height and keep their scrolling keyboard-accessible.
 
 On smaller screens and with reduced motion, show every example inline after its
