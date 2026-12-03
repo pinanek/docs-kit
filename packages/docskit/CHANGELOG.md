@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.4.0](https://github.com/pinanek/docskit/compare/v0.3.0...v0.4.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* migrate Docskit to Solid 2
+
+### Features
+
+* migrate Docskit to Solid 2 ([0f77f30](https://github.com/pinanek/docskit/commit/0f77f30b3ebbe730778ffebaa33da1bcf2f55c1b0179ddaf6f330a45043a1de8))
+
+
+### Performance Improvements
+
+* **docs:** load only code block renderers on the homepage ([2ff81dc](https://github.com/pinanek/docskit/commit/2ff81dcf8c5418596eaf730d528f98a8b09ed2079c142598dfa89aae078239a8))
+* **markdown:** load KaTeX styles only on math pages ([a2921ff](https://github.com/pinanek/docskit/commit/a2921ffdb04fdd4a1c156b0137f64eddb06af5183b8923e42921f659712238bb))
+* **search:** load result rendering when search opens ([4fed51e](https://github.com/pinanek/docskit/commit/4fed51e7453b39c8ea6a04d001fbdb954ced13b6b28b576e42e6be9350b9f0cb))
+
 ## [0.3.0](https://github.com/pinanek/docskit/compare/v0.2.2...v0.3.0) (2026-12-02)
 
 
