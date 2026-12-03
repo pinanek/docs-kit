@@ -13,13 +13,13 @@ const codeComponents = { pre: CodeBlock };
 
 export default function Homepage() {
   return (
-    <div className={styles.home}>
+    <div class={styles.home}>
       <Metadata path="/" />
-      <header className={styles.intro}>
+      <header class={styles.intro}>
         <h1>Your docs. One package.</h1>
         <p>Write Markdown. Add your name and navigation. Ship a complete documentation site.</p>
         <p>Search, syntax highlighting, and light and dark themes included.</p>
-        <div className={styles.actions}>
+        <div class={styles.actions}>
           <Link to="/docs/getting-started/installation/">Build your docs</Link>
           <Link to="/docs/reference/configuration/">See the configuration</Link>
         </div>
@@ -27,14 +27,14 @@ export default function Homepage() {
 
       <HomeStory
         previews={[
-          <SourceExample key="source" components={codeComponents} />,
-          <ConfigExample key="config" components={codeComponents} />,
-          <ReadingPreview key="reading" />,
-          <BuildExample key="build" components={codeComponents} />,
+          () => <SourceExample components={codeComponents} />,
+          () => <ConfigExample components={codeComponents} />,
+          () => <ReadingPreview />,
+          () => <BuildExample components={codeComponents} />,
         ]}
       />
 
-      <div className={styles.resources}>
+      <div class={styles.resources}>
         <section aria-labelledby="home-quick-start" data-layout="split">
           <header>
             <h2 id="home-quick-start">Try the docs you’re reading.</h2>
@@ -42,7 +42,7 @@ export default function Homepage() {
               This site runs on the local Docskit package. Clone the repository and start the
               documentation workspace.
             </p>
-            <p className={styles.note}>
+            <p class={styles.note}>
               The package isn’t published yet. The{" "}
               <Link to="/docs/getting-started/installation/">installation guide</Link> covers
               creating your own site from a tarball.
@@ -90,11 +90,11 @@ export default function Homepage() {
         </section>
       </div>
 
-      <section className={styles.closing} aria-labelledby="home-start">
+      <section class={styles.closing} aria-labelledby="home-start">
         <h2 id="home-start">Give your docs a home.</h2>
         <p>Bring the words. The reading experience comes with them.</p>
         <Link to="/docs/getting-started/installation/">Create your documentation site</Link>
-        <nav className={styles.references} aria-label="Explore Docskit">
+        <nav class={styles.references} aria-label="Explore Docskit">
           <Link to="/docs/">Read the overview</Link>
           <Link to="/docs/customization/branding/">Make it your own</Link>
           <Link to="/docs/publishing/deployment/">Deploy your docs</Link>

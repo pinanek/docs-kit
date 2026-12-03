@@ -19,7 +19,6 @@ export default defineConfig({
     "packages/docskit/CHANGELOG.md",
     "**/node_modules/**",
     "**/dist/**",
-    "**/.waku/**",
     "**/.docskit/**",
     "**/pages.gen.ts",
     "**/package-lock.json",

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { defineDocs } from "../dist/config.js";
-import { readDocumentSources } from "../dist/lib/discovery.js";
+import { readDocumentSources } from "../dist/lib/document-sources.js";
 import { prepareRuntime } from "./runtime.mjs";
 
 export async function prepareProject(projectRoot, mode) {
@@ -24,11 +24,11 @@ export async function prepareProject(projectRoot, mode) {
   const config = defineDocs(loaded.config);
   const contentRoot = join(projectRoot, "content");
   if (!existsSync(contentRoot)) throw new Error("Missing content/ directory.");
-  const { documents } = await readDocumentSources(contentRoot);
+  const { documents, sources } = await readDocumentSources(contentRoot);
   documents.getDocument("");
 
   const discovery = { config, contentRoot };
-  const runtime = await prepareRuntime(projectRoot, config.pages);
+  const prepared = await prepareRuntime(projectRoot, config, sources, mode);
 
-  return { runtime, discovery };
+  return { ...prepared, discovery };
 }

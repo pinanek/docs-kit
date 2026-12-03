@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { docsPlugins } from "../dist/waku.js";
+import { markdownPlugin } from "../dist/plugins/markdown.js";
 
 const compile = async (markdown, extension = "md") => {
-  const plugin = docsPlugins().find((plugin) => plugin.name === "@mdx-js/rollup");
+  const plugin = markdownPlugin();
   const result = await plugin.transform(markdown, `/content/test.${extension}`);
   return result.code;
 };
@@ -42,7 +42,7 @@ test("code tabs derive labels and fence metadata at build time for .mdx", async 
     '<CodeTabs>\n<CodeTab label="npm">\n\n```sh title="Install"\nnpm install example\n```\n\n</CodeTab>\n</CodeTabs>',
     "mdx",
   );
-  for (const expected of ["tabs:", "npm", "Install", "data-code", "data-language", "syntax-"]) {
+  for (const expected of ["tabs=", "npm", "Install", "data-code", "data-language", "syntax-"]) {
     assert.ok(code.includes(expected), `Compiled output should include ${expected}`);
   }
 });

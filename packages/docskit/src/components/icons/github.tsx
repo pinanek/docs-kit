@@ -1,6 +1,6 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps } from "@solidjs/web";
 
-export function GitHubIcon(props: ComponentProps<"svg">): import("react").JSX.Element {
+export function GitHubIcon(props: ComponentProps<"svg">): import("@solidjs/web").JSX.Element {
   return (
     <svg viewBox="0 0 438.549 438.549" width="1em" height="1em" aria-hidden="true" {...props}>
       <path

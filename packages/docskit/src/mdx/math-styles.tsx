@@ -1,6 +1,7 @@
-import type { JSX } from "react";
+import { useHead, type JSX } from "@solidjs/web";
 import href from "katex/dist/katex.min.css?url";
 
 export function MathStyles(): JSX.Element {
-  return <link rel="stylesheet" href={href} precedence="default" />;
+  useHead({ tag: "link", props: { rel: "stylesheet", href } });
+  return null;
 }

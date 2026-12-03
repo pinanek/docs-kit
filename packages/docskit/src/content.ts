@@ -1,9 +1,9 @@
 import type { MetadataValues } from "./components/metadata.js";
-import type { MDXModule } from "mdx/types";
+import type { MDXContent } from "./mdx/types.js";
 import type { TocItem } from "./features/documentation/types.js";
 import { documentSlug } from "./lib/document-path.js";
 
-export type DocumentModule = MDXModule & { toc: TocItem[]; metadata: MetadataValues };
+export type DocumentModule = { default: MDXContent; toc: TocItem[]; metadata: MetadataValues };
 
 export interface DocumentRecord {
   file: string;

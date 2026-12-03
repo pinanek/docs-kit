@@ -32,10 +32,6 @@
   border-radius: var(--radius-xs);
 }
 
-.docskit-page-actions button:disabled {
-  cursor: wait;
-}
-
 .docskit-page-actions-status {
   position: absolute;
   inline-size: 1px;

@@ -1,20 +1,15 @@
-"use client";
+import { createEffect } from "solid-js";
 
-import { useEffect, useEffectEvent } from "react";
-
-export function useCloseOnDesktop(open: boolean, onClose: () => void): void {
-  const close = useEffectEvent(onClose);
-
-  useEffect(() => {
-    if (!open) return;
-
+export function useCloseOnDesktop(open: () => boolean, onClose: () => void): void {
+  createEffect(open, (isOpen) => {
+    if (!isOpen) return;
     const desktop = window.matchMedia("(min-width: 56rem)");
     const closeOnDesktop = () => {
-      if (desktop.matches) close();
+      if (desktop.matches) onClose();
     };
+
     closeOnDesktop();
     desktop.addEventListener("change", closeOnDesktop);
-
     return () => desktop.removeEventListener("change", closeOnDesktop);
-  }, [open]);
+  });
 }

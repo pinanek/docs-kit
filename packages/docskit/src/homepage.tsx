@@ -1,10 +1,5 @@
 import { Document } from "./features/documentation/document.js";
-import { DocsLayout } from "./layout.js";
 
-export default function Homepage(): import("react").JSX.Element {
-  return (
-    <DocsLayout>
-      <Document />
-    </DocsLayout>
-  );
+export default function Homepage(): import("@solidjs/web").JSX.Element {
+  return <Document />;
 }

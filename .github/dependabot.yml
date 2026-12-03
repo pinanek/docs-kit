@@ -12,13 +12,10 @@ updates:
       prefix: fix(deps)
       prefix-development: chore(deps)
     groups:
-      react:
+      solid:
         patterns:
-          - react
-          - react-dom
-          - react-server-dom-webpack
-          - "@types/react"
-          - "@types/react-dom"
+          - solid-js
+          - "@solidjs/*"
         update-types: [minor, patch]
       production:
         dependency-type: production

@@ -1,16 +1,15 @@
-import type { ComponentProps } from "react";
+import { omit } from "solid-js";
+import type { ComponentProps } from "@solidjs/web";
 
-export function Table({
-  className,
-  ...props
-}: ComponentProps<"table">): import("react").JSX.Element {
+export function Table(props: ComponentProps<"table">): import("@solidjs/web").JSX.Element {
+  const attributes = omit(props, "class");
   return (
     <section
-      className="docskit-table-container"
-      tabIndex={0}
+      class="docskit-table-container"
+      tabindex={0}
       aria-label={props["aria-label"] ?? "Table"}
     >
-      <table {...props} className={["docskit-table", className].filter(Boolean).join(" ")} />
+      <table {...attributes} class={["docskit-table", props.class]} />
     </section>
   );
 }

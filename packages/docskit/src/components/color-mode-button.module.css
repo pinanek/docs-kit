@@ -28,3 +28,11 @@
 .rays {
   transform-origin: center;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rays[data-animate] {
+    transition:
+      opacity 220ms var(--ease-default),
+      scale 220ms var(--ease-default);
+  }
+}

@@ -122,7 +122,6 @@
 }
 
 .copyButton:disabled {
-  cursor: progress;
   opacity: 0.6;
 }
 
@@ -280,5 +279,29 @@
 @media (--motion-ok) {
   .copyButton {
     transition: opacity var(--duration-fast) ease-out;
+  }
+}
+
+.copyDone {
+  opacity: 0;
+  scale: 0.5;
+}
+
+.copyButton[data-copy-state="copied"] .copyIdle,
+.copyButton[data-copy-state="error"] :is(.copyIdle, .copyDone) {
+  opacity: 0;
+  scale: 0.65;
+}
+
+.copyButton[data-copy-state="copied"] .copyDone {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copyButton[data-pointer-copy] :is(.copyIdle, .copyDone) {
+    transition:
+      opacity 160ms ease-out,
+      scale 160ms ease-out;
   }
 }

@@ -1,36 +1,35 @@
-import LinkIcon from "lucide-react/icons/link";
-import { type ComponentProps, useId } from "react";
+import LinkIcon from "@lucide/solid/icons/link";
+import { createUniqueId, omit } from "solid-js";
+import { Dynamic, type ComponentProps } from "@solidjs/web";
 import styles from "./prose.module.css";
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
-export function Heading({
-  as: Tag,
-  children,
-  className,
-  id,
-  ...props
-}: ComponentProps<"h2"> & { as: HeadingTag }): import("react").JSX.Element {
-  const labelId = useId();
+export function Heading(
+  props: ComponentProps<"h2"> & { as: HeadingTag },
+): import("@solidjs/web").JSX.Element {
+  const attributes = omit(props, "as", "children", "class", "id");
+  const labelId = createUniqueId();
 
   return (
-    <Tag
-      {...props}
-      id={id}
-      data-pagefind-meta={Tag === "h1" ? "title" : undefined}
+    <Dynamic
+      component={props.as}
+      {...attributes}
+      id={props.id}
+      data-pagefind-meta={props.as === "h1" ? "title" : undefined}
       aria-labelledby={props["aria-labelledby"] ?? (props["aria-label"] ? undefined : labelId)}
-      className={[styles.heading, className].filter(Boolean).join(" ")}
+      class={[styles.heading, props.class]}
     >
-      {id && (
+      {props.id && (
         <a
-          className={styles.headingAnchor}
-          href={`#${encodeURIComponent(id)}`}
+          class={styles.headingAnchor}
+          href={`#${encodeURIComponent(props.id)}`}
           aria-label="Link to this heading"
         >
           <LinkIcon size={16} aria-hidden="true" />
         </a>
       )}
-      <span id={labelId}>{children}</span>
-    </Tag>
+      <span id={labelId}>{props.children}</span>
+    </Dynamic>
   );
 }

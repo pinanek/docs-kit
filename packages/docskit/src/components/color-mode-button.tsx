@@ -1,10 +1,5 @@
-"use client";
-
+import { createSignal, onSettled } from "solid-js";
 import { COLOR_MODE_KEY } from "../lib/color-mode.js";
-import { springConfig } from "../lib/motion.js";
-import { Button } from "@base-ui/react/button";
-import { animated, useReducedMotion, useSpring } from "@react-spring/web";
-import { useCallback, useEffect, useState } from "react";
 import styles from "./color-mode-button.module.css";
 
 const COLOR_MODE_EVENT = "docskit-color-mode-change";
@@ -23,96 +18,127 @@ function storedMode(): string | null {
   }
 }
 
-export function ColorModeButton(): import("react").JSX.Element {
-  const [mode, setMode] = useState<{ dark: boolean; animate: boolean } | null>(null);
-  const reducedMotion = useReducedMotion();
-  const { progress } = useSpring({
-    progress: mode?.dark ? 1 : 0,
-    immediate: !mode?.animate || reducedMotion !== false,
-    config: springConfig,
+export function ColorModeButton(): import("@solidjs/web").JSX.Element {
+  const [dark, setDark] = createSignal<boolean>();
+  let path: SVGPathElement | undefined;
+  let rays: SVGGElement | undefined;
+  let morph: ReturnType<typeof import("animejs/animation").animate> | undefined;
+  let request = 0;
+
+  const updatePath = async (element: SVGPathElement, next: string, motion: boolean) => {
+    const current = ++request;
+    morph?.cancel();
+
+    if (motion) {
+      try {
+        const [{ animate }, { createSpring }] = await Promise.all([
+          import("animejs/animation"),
+          import("animejs/easings/spring"),
+        ]);
+        if (current !== request) return;
+        morph = animate(element, { d: next, ease: createSpring({ stiffness: 300, damping: 40 }) });
+        return;
+      } catch {
+        if (current !== request) return;
+      }
+    }
+
+    element.setAttribute("d", next);
+  };
+
+  const sync = (animateChange = false) => {
+    const mode = document.documentElement.classList.contains("dark");
+    const next = mode ? MOON_PATH : SUN_PATH;
+    setDark(mode);
+
+    const motion = animateChange && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (path) void updatePath(path, next, motion);
+    if (rays) {
+      rays.toggleAttribute("data-animate", motion);
+      rays.style.opacity = mode ? "0" : "1";
+      rays.style.scale = mode ? "0" : "1";
+    }
+  };
+
+  onSettled(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const applyPreference = () => {
+      const stored = storedMode();
+      const mode = stored === "dark" || (stored !== "light" && media.matches);
+      document.documentElement.classList.toggle("dark", mode);
+      document.documentElement.style.colorScheme = mode ? "dark" : "light";
+      sync();
+    };
+    const onThemeChange = () => sync(true);
+
+    applyPreference();
+    window.addEventListener(COLOR_MODE_EVENT, onThemeChange);
+    window.addEventListener("storage", applyPreference);
+    media.addEventListener("change", applyPreference);
+    return () => {
+      request++;
+      morph?.cancel();
+      window.removeEventListener(COLOR_MODE_EVENT, onThemeChange);
+      window.removeEventListener("storage", applyPreference);
+      media.removeEventListener("change", applyPreference);
+    };
   });
 
-  const applyMode = useCallback((dark: boolean, animate = false) => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", dark);
-    root.style.colorScheme = dark ? "dark" : "light";
-    setMode({ dark, animate });
-  }, []);
-
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const sync = () => {
-      const stored = storedMode();
-      applyMode(stored === "dark" || (stored !== "light" && media.matches));
-    };
-    const onStorage = (event: StorageEvent) => {
-      if (event.key === COLOR_MODE_KEY || event.key === null) sync();
-    };
-
-    const onModeChange = (event: Event) => applyMode((event as CustomEvent<boolean>).detail);
-
-    sync();
-    window.addEventListener(COLOR_MODE_EVENT, onModeChange);
-    media.addEventListener("change", sync);
-    window.addEventListener("storage", onStorage);
-
-    return () => {
-      window.removeEventListener(COLOR_MODE_EVENT, onModeChange);
-      media.removeEventListener("change", sync);
-      window.removeEventListener("storage", onStorage);
-    };
-  }, [applyMode]);
-
   const toggle = () => {
-    const dark = !document.documentElement.classList.contains("dark");
+    const root = document.documentElement;
+    const mode = !root.classList.contains("dark");
     try {
-      localStorage.setItem(COLOR_MODE_KEY, dark ? "dark" : "light");
+      localStorage.setItem(COLOR_MODE_KEY, mode ? "dark" : "light");
     } catch {
       // The button still works when browser storage is unavailable.
     }
-    window.dispatchEvent(new CustomEvent(COLOR_MODE_EVENT, { detail: dark }));
-    applyMode(dark, true);
+    root.classList.toggle("dark", mode);
+    root.style.colorScheme = mode ? "dark" : "light";
+    window.dispatchEvent(new Event(COLOR_MODE_EVENT));
   };
 
-  const label = mode
-    ? mode.dark
-      ? "Switch to light mode"
-      : "Switch to dark mode"
-    : "Toggle color mode";
+  const label = () =>
+    dark() === undefined
+      ? "Toggle color mode"
+      : dark()
+        ? "Switch to light mode"
+        : "Switch to dark mode";
 
   return (
-    <Button
+    <button
       type="button"
-      className={styles.button}
-      aria-label={label}
-      aria-pressed={mode?.dark}
-      title={label}
+      class={styles.button}
+      aria-label={label()}
+      aria-pressed={dark() === undefined ? undefined : dark() ? "true" : "false"}
+      title={label()}
       onClick={toggle}
     >
-      {mode && (
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          ref={(element) => {
+            path = element;
+          }}
+          d={SUN_PATH}
+        />
+        <g
+          ref={(element) => {
+            rays = element;
+          }}
+          class={styles.rays}
         >
-          <animated.path d={progress.to([0, 1], [SUN_PATH, MOON_PATH])} />
-          <animated.g
-            className={styles.rays}
-            style={{
-              opacity: progress.to((value) => 1 - value),
-              scale: progress.to((value) => 1 - value),
-            }}
-          >
-            <path d="M12 4h.01M20 12h.01M12 20h.01M4 12h.01M17.657 6.343h.01M17.657 17.657h.01M6.343 17.657h.01M6.343 6.343h.01" />
-          </animated.g>
-        </svg>
-      )}
-    </Button>
+          <path d="M12 4h.01M20 12h.01M12 20h.01M4 12h.01M17.657 6.343h.01M17.657 17.657h.01M6.343 17.657h.01M6.343 6.343h.01" />
+        </g>
+      </svg>
+    </button>
   );
 }

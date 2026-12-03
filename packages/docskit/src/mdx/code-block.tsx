@@ -1,4 +1,5 @@
-import type { ComponentProps } from "react";
+import { createMemo, omit } from "solid-js";
+import type { ComponentProps } from "@solidjs/web";
 import styles from "./code-block.module.css";
 import { CopyButton } from "./copy-button.js";
 import { languageName } from "./language-name.js";
@@ -9,28 +10,23 @@ interface CodeBlockProps extends ComponentProps<"pre"> {
   "data-title"?: string;
 }
 
-export function CodeBlock({
-  children,
-  className,
-  "data-code": source = "",
-  "data-language": language = "text",
-  "data-title": title,
-  ...props
-}: CodeBlockProps): import("react").JSX.Element {
-  const label = languageName(language);
+export function CodeBlock(props: CodeBlockProps): import("@solidjs/web").JSX.Element {
+  const attributes = omit(props, "children", "class", "data-code", "data-language", "data-title");
+  const title = () => props["data-title"];
+  const label = createMemo(() => languageName(props["data-language"] ?? "text"));
 
   return (
-    <figure className={styles.block} aria-label={title ?? `${label} code`}>
-      <figcaption className={styles.header}>
-        <span className={styles.title} title={title}>
-          {title}
+    <figure class={styles.block} aria-label={title() ?? `${label()} code`}>
+      <figcaption class={styles.header}>
+        <span class={styles.title} title={title()}>
+          {title()}
         </span>
-        <span className={styles.language}>{label}</span>
+        <span class={styles.language}>{label()}</span>
       </figcaption>
-      <div className={styles.body}>
-        <CopyButton text={source} />
-        <pre {...props} className={[styles.pre, className].filter(Boolean).join(" ")} tabIndex={0}>
-          {children}
+      <div class={styles.body}>
+        <CopyButton text={props["data-code"] ?? ""} />
+        <pre {...attributes} class={[styles.pre, props.class]} tabindex={0}>
+          {props.children}
         </pre>
       </div>
     </figure>

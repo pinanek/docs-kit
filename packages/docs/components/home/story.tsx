@@ -1,6 +1,5 @@
-"use client";
-
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createSignal, For, onSettled } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import styles from "./story.module.css";
 
 const chapters = [
@@ -33,11 +32,11 @@ const chapters = [
 const desktopStory =
   "(min-width: 1152px) and (min-height: 768px) and (prefers-reduced-motion: no-preference)";
 
-export function HomeStory({ previews }: { previews: ReactNode[] }) {
-  const [phase, setPhase] = useState(0);
-  const sections = useRef<(HTMLElement | null)[]>([]);
+export function HomeStory(props: { previews: (() => JSX.Element)[] }) {
+  const [phase, setPhase] = createSignal(0);
+  const sections: HTMLElement[] = [];
 
-  useEffect(() => {
+  onSettled(() => {
     const media = window.matchMedia(desktopStory);
     let frame: number | undefined;
 
@@ -46,7 +45,7 @@ export function HomeStory({ previews }: { previews: ReactNode[] }) {
       let next = 0;
 
       if (media.matches) {
-        for (const [index, section] of sections.current.entries()) {
+        for (const [index, section] of sections.entries()) {
           if (!section || section.getBoundingClientRect().top > window.innerHeight * 0.42) break;
           next = index;
         }
@@ -70,44 +69,44 @@ export function HomeStory({ previews }: { previews: ReactNode[] }) {
       window.removeEventListener("resize", schedule);
       media.removeEventListener("change", schedule);
     };
-  }, []);
+  });
 
   return (
-    <section className={styles.story} aria-labelledby="home-story">
-      <header className={styles.heading}>
+    <section class={styles.story} aria-labelledby="home-story">
+      <header class={styles.heading}>
         <h2 id="home-story">From a Markdown file to a place worth reading.</h2>
       </header>
-      <div className={styles.layout}>
-        <div className={styles.chapters}>
+      <div class={styles.layout}>
+        <div class={styles.chapters}>
           {chapters.map((chapter, index) => (
             <article
-              className={styles.chapter}
-              key={chapter.label}
+              class={styles.chapter}
+
               ref={(element) => {
-                sections.current[index] = element;
+                sections[index] = element;
               }}
             >
-              <div className={styles.chapterText} data-active={phase === index || undefined}>
+              <div class={styles.chapterText} data-active={phase() === index || undefined}>
                 <h3>{chapter.title}</h3>
                 <p>{chapter.description}</p>
               </div>
-              <div className={styles.inline}>{previews[index]}</div>
+              <div class={styles.inline}>{props.previews[index]!()}</div>
             </article>
           ))}
         </div>
-        <div className={styles.stage}>
-          <ol className={styles.progress} aria-label="From content to published documentation">
+        <div class={styles.stage}>
+          <ol class={styles.progress} aria-label="From content to published documentation">
             {chapters.map((chapter, index) => (
-              <li key={chapter.label} aria-current={phase === index ? "step" : undefined}>
-                {chapter.label}
-              </li>
+              <li aria-current={phase() === index ? "step" : undefined}>{chapter.label}</li>
             ))}
           </ol>
-          {previews.map((preview, index) => (
-            <div key={chapters[index]!.label} hidden={phase !== index} className={styles.preview}>
-              {preview}
-            </div>
-          ))}
+          <For each={props.previews}>
+            {(preview, index) => (
+              <div hidden={phase() !== index()} class={styles.preview}>
+                {preview()}
+              </div>
+            )}
+          </For>
         </div>
       </div>
     </section>

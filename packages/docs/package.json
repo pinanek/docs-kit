@@ -15,7 +15,9 @@
   },
   "dependencies": {
     "@pinanek/docskit": "workspace:*",
-    "lucide-react": "^1.78.0"
+    "@lucide/solid": "^1.86.0",
+    "solid-js": "^2.0.4",
+    "@solidjs/web": "^2.0.4"
   },
   "devDependencies": {
     "typedoc": "^0.28.20",

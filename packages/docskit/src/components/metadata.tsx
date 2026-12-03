@@ -1,3 +1,4 @@
+import { useHead, type HeadTag } from "@solidjs/web";
 import { pagePath, site, url } from "../site.js";
 
 export type MetadataValues = {
@@ -10,48 +11,49 @@ export type MetadataValues = {
   noIndex?: boolean;
 };
 
-export function Metadata({
-  title = site.title,
-  description = site.description,
-  path = "/",
-  image = site.image,
-  imageAlt = site.imageAlt,
-  type = "website",
-  noIndex,
-}: MetadataValues): import("react").JSX.Element {
-  const pageTitle = title === site.title ? title : `${title} | ${site.name}`;
-  const pageUrl = new URL(url(pagePath(path)), site.url).href;
-  const imageUrl = image ? new URL(url(image), site.url).href : undefined;
+export function Metadata(props: MetadataValues): null {
+  useHead(() => {
+    const title = props.title ?? site.title;
+    const description = props.description ?? site.description;
+    const pageTitle = title === site.title ? title : `${title} | ${site.name}`;
+    const pageUrl = new URL(url(pagePath(props.path ?? "/")), site.url).href;
+    const image = props.image ?? site.image;
+    const imageUrl = image ? new URL(url(image), site.url).href : undefined;
+    const imageAlt = props.imageAlt ?? site.imageAlt;
+    const named = (name: string, content: string): HeadTag => ({
+      tag: "meta",
+      props: { name, content },
+    });
+    const og = (name: string, content: string): HeadTag => ({
+      tag: "meta",
+      props: { property: `og:${name}`, content },
+    });
 
-  return (
-    <>
-      <title>{pageTitle}</title>
-      <meta name="generator" content="@pinanek/docskit" />
-      <meta name="description" content={description} />
-      {noIndex && <meta name="robots" content="noindex, follow" />}
-      <link rel="canonical" href={pageUrl} />
-      <meta property="og:type" content={type} />
-      <meta property="og:title" content={pageTitle} />
-      <meta property="og:site_name" content={site.name} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content={pageUrl} />
-      {imageUrl && (
-        <>
-          <meta property="og:image" content={imageUrl} />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta property="og:image:alt" content={imageAlt} />
-        </>
-      )}
-      <meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
-      <meta name="twitter:title" content={pageTitle} />
-      <meta name="twitter:description" content={description} />
-      {imageUrl && (
-        <>
-          <meta name="twitter:image" content={imageUrl} />
-          <meta name="twitter:image:alt" content={imageAlt} />
-        </>
-      )}
-    </>
-  );
+    return [
+      { tag: "title", props: { children: pageTitle } },
+      { tag: "link", props: { rel: "canonical", href: pageUrl } },
+      named("generator", "@pinanek/docskit"),
+      named("description", description),
+      ...(props.noIndex ? [named("robots", "noindex, follow")] : []),
+      og("type", props.type ?? "website"),
+      og("title", pageTitle),
+      og("site_name", site.name),
+      og("description", description),
+      og("url", pageUrl),
+      named("twitter:card", imageUrl ? "summary_large_image" : "summary"),
+      named("twitter:title", pageTitle),
+      named("twitter:description", description),
+      ...(imageUrl
+        ? [
+            og("image", imageUrl),
+            og("image:width", "1200"),
+            og("image:height", "630"),
+            og("image:alt", imageAlt ?? ""),
+            named("twitter:image", imageUrl),
+            named("twitter:image:alt", imageAlt ?? ""),
+          ]
+        : []),
+    ];
+  });
+  return null;
 }

@@ -1,6 +1,6 @@
 export type NavLink = { label: string; href: string };
 export type FooterLink = NavLink & { icon?: string };
-export type { MDXComponents } from "mdx/types";
+export type { MDXComponents } from "./mdx/types.js";
 export type Group = { label: string; items: Item[] };
 export type Item = NavLink | Group;
 export type ThemeAsset = string | { light: string; dark: string };
@@ -48,9 +48,9 @@ export interface DocsConfig {
   apiNavigation?: Group[];
   links?: NavLink[];
   footerLinks?: FooterLink[];
-  /** Project-relative module exporting a default React homepage. */
+  /** Project-relative module exporting a default Solid homepage. */
   homepage?: string;
-  /** Static routes mapped to project-relative modules exporting a default React page. */
+  /** Static routes mapped to project-relative modules exporting a default Solid page. */
   pages?: Record<string, string>;
   /** Project-relative module exporting a default MDX component map. */
   components?: string;

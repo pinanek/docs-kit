@@ -38,32 +38,49 @@ export async function init({ projectRoot, directory = "docs" }) {
 export async function dev({ projectRoot, host, port }) {
   const { runtime } = await prepareProject(projectRoot, "development");
   await runTool(
-    "waku",
-    "waku",
-    ["dev", "--port", String(port), ...(host ? ["--host", host] : [])],
+    "vite",
+    "vite",
+    ["--port", String(port), ...(host ? ["--host", host] : [])],
     runtime,
     "dev",
   );
 }
 
 export async function check({ projectRoot }) {
-  const { runtime } = await prepareProject(projectRoot, "production");
-  await runTool("waku", "waku", ["router", "typegen"], runtime, "check");
-  await runTool("typescript", "tsc", ["--noEmit"], runtime, "check");
-  console.log("Docskit configuration and component types are valid.");
+  const { runtime, dispose } = await prepareProject(projectRoot, "production");
+  try {
+    await runTool("typescript", "tsc", ["--noEmit"], runtime, "check");
+    console.log("Docskit configuration and component types are valid.");
+  } finally {
+    await dispose();
+  }
 }
 
 export async function build({ projectRoot }) {
-  const { runtime, discovery } = await prepareProject(projectRoot, "production");
-  await buildSite(runtime);
+  const { runtime, discovery, dispose } = await prepareProject(projectRoot, "production");
+  try {
+    await buildSite(runtime);
 
-  const publicDirectory = resolve(runtime, "dist/public");
-  await writeDiscoveryFiles(discovery, publicDirectory);
+    const publicDirectory = resolve(runtime, "dist/client");
+    await writeDiscoveryFiles(discovery, publicDirectory);
+    await writeFile(
+      resolve(publicDirectory, ".docskit.json"),
+      JSON.stringify({ basePath: discovery.config.basePath }),
+    );
 
-  const output = resolve(projectRoot, "dist");
-  await rm(output, { recursive: true, force: true });
-  await cp(publicDirectory, output, { recursive: true });
-  console.log("Static documentation built in dist/.");
+    if (discovery.config.og !== false) {
+      const { renderOgImage } = await import("../dist/og.js");
+      const image = await renderOgImage(discovery.config, projectRoot);
+      if (image) await writeFile(resolve(publicDirectory, "og.png"), image);
+    }
+
+    const output = resolve(projectRoot, "dist");
+    await rm(output, { recursive: true, force: true });
+    await cp(publicDirectory, output, { recursive: true });
+    console.log("Static documentation built in dist/.");
+  } finally {
+    await dispose();
+  }
 }
 
 export async function preview({ projectRoot, host, port }) {

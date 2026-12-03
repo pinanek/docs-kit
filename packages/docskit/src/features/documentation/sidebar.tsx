@@ -1,16 +1,13 @@
-"use client";
-
 import { Link } from "../../components/navigation-link.js";
 import type { TocItem } from "./types.js";
 import { useCloseOnDesktop } from "../../hooks/use-close-on-desktop.js";
 import { isPointerActivation } from "../../lib/pointer-activation.js";
-import { Collapsible } from "@base-ui/react/collapsible";
-import { Dialog } from "@base-ui/react/dialog";
-import ChevronRight from "lucide-react/icons/chevron-right";
-import Menu from "lucide-react/icons/menu";
-import X from "lucide-react/icons/x";
-import { useState } from "react";
-import { useRouter } from "waku";
+import * as Collapsible from "@kobalte/core/collapsible";
+import * as Dialog from "@kobalte/core/dialog";
+import ChevronRight from "@lucide/solid/icons/chevron-right";
+import Menu from "@lucide/solid/icons/menu";
+import X from "@lucide/solid/icons/x";
+import { createMemo, createSignal, For } from "solid-js";
 import { apiSections, type Group, type Item, sections } from "./navigation.js";
 import styles from "./sidebar.module.css";
 import { DocsToc } from "./toc.js";
@@ -28,93 +25,87 @@ function containsPath(item: Item, path: string): boolean {
         (item.href !== "/docs/" && item.href !== "/api-references/" && path.startsWith(item.href));
 }
 
-function SidebarGroup({ item, path, onNavigate }: ItemProps & { item: Group }) {
-  const active = containsPath(item, path);
-  const [state, setState] = useState({ path, open: active });
-
-  if (state.path !== path) {
-    setState({ path, open: active || state.open });
-  }
-
+function SidebarGroup(props: ItemProps & { item: Group }) {
+  const active = createMemo(() => containsPath(props.item, props.path));
+  const [open, setOpen] = createSignal(active);
   return (
-    <Collapsible.Root open={state.open} onOpenChange={(open) => setState({ path, open })}>
-      <Collapsible.Trigger className={styles.trigger} data-active={active || undefined}>
-        <ChevronRight className={styles.chevron} size={14} aria-hidden="true" />
-        {item.label}
+    <Collapsible.Root open={open()} onOpenChange={setOpen}>
+      <Collapsible.Trigger class={styles.trigger} data-active={active() || undefined}>
+        <ChevronRight class={styles.chevron!} size={14} aria-hidden="true" />
+        {props.item.label}
       </Collapsible.Trigger>
-      <Collapsible.Panel hiddenUntilFound>
-        <ul className={styles.nested}>
-          {item.items.map((child) => (
-            <SidebarItem key={child.label} item={child} path={path} onNavigate={onNavigate} />
-          ))}
+      <Collapsible.Content>
+        <ul class={styles.nested}>
+          <For each={props.item.items}>
+            {(child) => (
+              <SidebarItem item={child} path={props.path} onNavigate={props.onNavigate} />
+            )}
+          </For>
         </ul>
-      </Collapsible.Panel>
+      </Collapsible.Content>
     </Collapsible.Root>
   );
 }
 
-function SidebarItem({ item, path, onNavigate }: ItemProps) {
+function SidebarItem(props: ItemProps) {
   return (
     <li>
-      {"items" in item ? (
-        <SidebarGroup item={item} path={path} onNavigate={onNavigate} />
+      {"items" in props.item ? (
+        <SidebarGroup item={props.item} path={props.path} onNavigate={props.onNavigate} />
       ) : (
         <Link
-          to={item.href}
-          className={styles.link}
-          aria-current={path === item.href ? "page" : undefined}
-          data-active={containsPath(item, path) || undefined}
-          onClick={onNavigate}
+          to={props.item.href}
+          class={styles.link}
+          aria-current={props.path === props.item.href ? "page" : undefined}
+          data-active={containsPath(props.item, props.path) || undefined}
+          onClick={() => props.onNavigate?.()}
         >
-          {item.label}
+          {props.item.label}
         </Link>
       )}
     </li>
   );
 }
 
-function SidebarNavigation({
-  apiReferences,
-  path,
-  onNavigate,
-}: {
+function SidebarNavigation(props: {
   apiReferences: boolean;
   path: string;
   onNavigate?: () => void;
 }) {
-  const navigationSections = apiReferences ? apiSections : sections;
+  const navigationSections = () => (props.apiReferences ? apiSections : sections);
 
   return (
     <nav
-      className={styles.navigation}
-      aria-label={apiReferences ? "API references" : "Documentation"}
+      class={styles.navigation}
+      aria-label={props.apiReferences ? "API references" : "Documentation"}
     >
-      {navigationSections.map((section) => (
-        <section className={styles.section} key={section.label}>
-          <h2 className={styles.heading}>{section.label}</h2>
-          <ul className={styles.list}>
-            {section.items.map((item) => (
-              <SidebarItem key={item.label} item={item} path={path} onNavigate={onNavigate} />
-            ))}
-          </ul>
-        </section>
-      ))}
+      <For each={navigationSections()}>
+        {(section) => (
+          <section class={styles.section}>
+            <h2 class={styles.heading}>{section.label}</h2>
+            <ul class={styles.list}>
+              <For each={section.items}>
+                {(item) => (
+                  <SidebarItem item={item} path={props.path} onNavigate={props.onNavigate} />
+                )}
+              </For>
+            </ul>
+          </section>
+        )}
+      </For>
     </nav>
   );
 }
 
-export function DocsSidebar({
-  apiReferences = false,
-  toc,
-}: {
+export function DocsSidebar(props: {
   apiReferences?: boolean;
   toc: TocItem[];
-}): import("react").JSX.Element {
-  const { path } = useRouter();
-  const currentPath = `${path.replace(/\/$/, "")}/`;
-  const title = apiReferences ? "API references" : "Documentation";
-  const [open, setOpen] = useState(false);
-  const [pointerMotion, setPointerMotion] = useState(false);
+  path: string;
+}): import("@solidjs/web").JSX.Element {
+  const currentPath = () => `${props.path.replace(/\/$/, "")}/`;
+  const title = () => (props.apiReferences ? "API references" : "Documentation");
+  const [open, setOpen] = createSignal(false);
+  const [pointerMotion, setPointerMotion] = createSignal(false);
 
   useCloseOnDesktop(open, () => {
     setPointerMotion(false);
@@ -123,48 +114,45 @@ export function DocsSidebar({
 
   return (
     <>
-      <a className={styles.skipLink} href="#docs-content">
+      <a class={styles.skipLink} href="#docs-content">
         Skip to content
       </a>
-      <aside className={styles.desktop}>
-        <SidebarNavigation apiReferences={apiReferences} path={currentPath} />
+      <aside class={styles.desktop}>
+        <SidebarNavigation apiReferences={props.apiReferences ?? false} path={currentPath()} />
       </aside>
-      <div className={styles.mobile}>
-        <Dialog.Root
-          open={open}
-          onOpenChange={(next, { event }) => {
-            setPointerMotion(isPointerActivation(event));
-            setOpen(next);
-          }}
-        >
-          <Dialog.Trigger className={styles.menuButton}>
+      <div class={styles.mobile}>
+        <Dialog.Root open={open()} onOpenChange={setOpen}>
+          <Dialog.Trigger
+            class={styles.menuButton}
+            onClick={(event) => setPointerMotion(isPointerActivation(event))}
+          >
             <Menu size={18} aria-hidden="true" />
-            {title}
+            {title()}
           </Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Backdrop
-              className={styles.backdrop}
-              data-pointer-motion={pointerMotion || undefined}
+            <Dialog.Overlay
+              class={styles.backdrop}
+              data-pointer-motion={pointerMotion() || undefined}
             />
-            <Dialog.Popup className={styles.popup} data-pointer-motion={pointerMotion || undefined}>
-              <div className={styles.popupHeader}>
-                <Dialog.Title className={styles.popupTitle}>{title}</Dialog.Title>
-                <Dialog.Close className={styles.closeButton} aria-label="Close navigation">
+            <Dialog.Content class={styles.popup} data-pointer-motion={pointerMotion() || undefined}>
+              <div class={styles.popupHeader}>
+                <Dialog.Title class={styles.popupTitle}>{title()}</Dialog.Title>
+                <Dialog.CloseButton class={styles.closeButton} aria-label="Close navigation">
                   <X size={20} aria-hidden="true" />
-                </Dialog.Close>
+                </Dialog.CloseButton>
               </div>
               <SidebarNavigation
-                apiReferences={apiReferences}
-                path={currentPath}
+                apiReferences={props.apiReferences ?? false}
+                path={currentPath()}
                 onNavigate={() => {
                   setPointerMotion(false);
                   setOpen(false);
                 }}
               />
-            </Dialog.Popup>
+            </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>
-        <DocsToc key={path} items={toc} compact />
+        <DocsToc items={props.toc} compact />
       </div>
     </>
   );

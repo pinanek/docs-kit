@@ -1,96 +1,68 @@
-"use client";
-
 import { copyText } from "../lib/clipboard.js";
-import { feedbackSpringConfig } from "../lib/motion.js";
-import { Button } from "@base-ui/react/button";
-import { animated, useReducedMotion, useSpring } from "@react-spring/web";
-import Check from "lucide-react/icons/check";
-import Copy from "lucide-react/icons/copy";
-import TriangleAlert from "lucide-react/icons/triangle-alert";
-import { type MouseEvent, useEffect, useRef, useState } from "react";
+import Check from "@lucide/solid/icons/check";
+import Copy from "@lucide/solid/icons/copy";
+import TriangleAlert from "@lucide/solid/icons/triangle-exclamation-point";
+import { createSignal, onSettled } from "solid-js";
 import styles from "./code-block.module.css";
 
-export function CopyButton({ text }: { text: string }): import("react").JSX.Element {
-  const [state, setState] = useState<"idle" | "copying" | "copied" | "error">("idle");
-  const [pointerCopy, setPointerCopy] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const mounted = useRef(true);
-  const reducedMotion = useReducedMotion();
-  const { progress } = useSpring({
-    progress: state === "copied" ? 1 : 0,
-    immediate: !pointerCopy || reducedMotion !== false,
-    config: feedbackSpringConfig,
+export function CopyButton(props: { text: string }): import("@solidjs/web").JSX.Element {
+  const [state, setState] = createSignal<"idle" | "copying" | "copied" | "error">("idle");
+  const [pointerCopy, setPointerCopy] = createSignal(false);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let mounted = true;
+  onSettled(() => () => {
+    mounted = false;
+    clearTimeout(timer);
   });
 
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-      clearTimeout(timer.current);
-    };
-  }, []);
-
-  const copy = async (event: MouseEvent<HTMLButtonElement>) => {
-    clearTimeout(timer.current);
+  const copy = async (event: MouseEvent) => {
+    clearTimeout(timer);
     setPointerCopy(event.detail > 0);
     setState("copying");
 
     try {
-      await copyText(text);
-      if (!mounted.current) return;
+      await copyText(props.text);
+      if (!mounted) return;
       setState("copied");
     } catch {
-      if (!mounted.current) return;
+      if (!mounted) return;
       setState("error");
     }
 
-    timer.current = setTimeout(() => setState("idle"), 2000);
+    timer = setTimeout(() => setState("idle"), 2000);
   };
 
-  const label =
-    state === "copied" ? "Copied" : state === "error" ? "Copy failed. Try again" : "Copy code";
+  const label = () =>
+    state() === "copied" ? "Copied" : state() === "error" ? "Copy failed. Try again" : "Copy code";
 
   return (
     <>
-      <Button
+      <button
         type="button"
-        className={styles.copyButton}
+        class={styles.copyButton}
         onClick={copy}
-        disabled={state === "copying"}
-        aria-label={label}
-        title={label}
-        data-copy-state={state}
+        disabled={state() === "copying"}
+        aria-label={label()}
+        title={label()}
+        data-copy-state={state()}
+        data-pointer-copy={pointerCopy() || undefined}
       >
-        <animated.span
-          className={styles.copyIcon}
-          aria-hidden="true"
-          style={{
-            opacity: state === "error" ? 0 : progress.to((value) => 1 - value),
-            scale: progress.to([0, 1], [1, 0.65]),
-          }}
-        >
+        <span class={`${styles.copyIcon} ${styles.copyIdle}`} aria-hidden="true">
           <Copy size={16} />
-        </animated.span>
-        <animated.span
-          className={styles.copyIcon}
-          aria-hidden="true"
-          style={{
-            opacity: state === "error" ? 0 : progress,
-            scale: progress.to([0, 1], [0.5, 1]),
-          }}
-        >
+        </span>
+        <span class={`${styles.copyIcon} ${styles.copyDone}`} aria-hidden="true">
           <Check size={16} />
-        </animated.span>
-        {state === "error" && (
-          <span className={styles.copyIcon} aria-hidden="true">
+        </span>
+        {state() === "error" && (
+          <span class={styles.copyIcon} aria-hidden="true">
             <TriangleAlert size={16} />
           </span>
         )}
-      </Button>
-      <output className={styles.status}>
-        {state === "copied"
+      </button>
+      <output class={styles.status}>
+        {state() === "copied"
           ? "Code copied to clipboard"
-          : state === "error"
+          : state() === "error"
             ? "Could not copy code. Try again."
             : ""}
       </output>

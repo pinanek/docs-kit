@@ -9,6 +9,10 @@ const config: UserConfig = defineConfig({
   target: "es2023",
   fixedExtension: false,
   unbundle: true,
+  outputOptions: {
+    entryFileNames: (chunk) =>
+      chunk.facadeModuleId?.endsWith(".tsx") ? "[name].jsx" : "[name].js",
+  },
   dts: { generator: "oxc" },
   clean: true,
   deps: {

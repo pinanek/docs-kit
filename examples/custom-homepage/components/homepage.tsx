@@ -3,12 +3,12 @@ import { Metadata } from "@pinanek/docskit/metadata";
 
 export default function Homepage() {
   return (
-    <article className="handbook-home">
+    <article class="handbook-home">
       <Metadata path="/" />
       <header>
         <h1>A place for your project’s knowledge.</h1>
         <p>
-          This example replaces the homepage with a React component while keeping Docskit’s
+          This example replaces the homepage with a Solid component while keeping Docskit’s
           navigation, search, theme controls, and footer.
         </p>
         <Link to="/docs/installation/">Read the installation guide</Link>

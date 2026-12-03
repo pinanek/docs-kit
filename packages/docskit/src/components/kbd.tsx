@@ -8,13 +8,11 @@ const labels: Record<string, string> = {
   Alt: "⌥",
 };
 
-export function Kbd({ shortcut }: { shortcut: string }): import("react").JSX.Element {
+export function Kbd(props: { shortcut: string }): import("@solidjs/web").JSX.Element {
   return (
-    <span className={styles.keys} aria-hidden="true">
-      {shortcut.split("+").map((key) => (
-        <kbd className={styles.key} key={key}>
-          {labels[key] ?? key.replace(/^Key/, "")}
-        </kbd>
+    <span class={styles.keys} aria-hidden="true">
+      {props.shortcut.split("+").map((key) => (
+        <kbd class={styles.key}>{labels[key] ?? key.replace(/^Key/, "")}</kbd>
       ))}
     </span>
   );

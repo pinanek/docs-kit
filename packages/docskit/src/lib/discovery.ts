@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
@@ -11,9 +11,9 @@ import { remarkDefinitionList } from "remark-definition-list";
 import { parse } from "yaml";
 import type { Root } from "mdast";
 import type { MetadataValues } from "../components/metadata.js";
-import { createDocuments, type DocumentCollection } from "../content.js";
 import { withBasePath, type ResolvedDocsConfig } from "../config.js";
-import { documentPath, documentSlug, markdownPath } from "./document-path.js";
+import { markdownPath } from "./document-path.js";
+import { readDocumentSources } from "./document-sources.js";
 
 export interface DiscoveryOptions {
   config: ResolvedDocsConfig;
@@ -37,37 +37,6 @@ const processor = unified()
   .use(remarkMath)
   .use(remarkDefinitionList)
   .use(remarkStringify);
-
-async function sourceFiles(root: string, prefix = ""): Promise<string[]> {
-  const files: string[] = [];
-  for (const entry of await readdir(join(root, prefix), { withFileTypes: true })) {
-    const path = prefix + entry.name;
-    if (
-      entry.isDirectory() ||
-      (entry.isSymbolicLink() && (await stat(join(root, path))).isDirectory())
-    ) {
-      files.push(...(await sourceFiles(root, path + "/")));
-    } else if (/\.(md|mdx)$/.test(path)) files.push(path);
-  }
-  return files.sort();
-}
-
-export async function readDocumentSources(
-  contentRoot: string,
-): Promise<{ names: string[]; documents: DocumentCollection }> {
-  const names = await sourceFiles(contentRoot);
-  const documents = createDocuments(
-    Object.fromEntries(
-      names.map((file) => [
-        `/content/${file}`,
-        async () => {
-          throw new Error("Source-only collection");
-        },
-      ]),
-    ),
-  );
-  return { names, documents };
-}
 
 function xml(value: string): string {
   return value.replace(/[<>&"']/g, (char) => {
@@ -98,7 +67,7 @@ export async function createDiscoveryFiles(
     ...Object.keys(config.pages ?? {}).map((path) => absolute(withBasePath(path, config.basePath))),
   ]);
 
-  const { names, documents } = await readDocumentSources(contentRoot);
+  const { sources, documents } = await readDocumentSources(contentRoot);
   const exports: {
     title: string;
     description: string;
@@ -107,9 +76,8 @@ export async function createDiscoveryFiles(
     api: boolean;
   }[] = [];
 
-  for (const name of names) {
+  for (const { file: name, path: route } of sources) {
     const file = `/content/${name}`;
-    const route = documentPath(documentSlug(file));
     const url = absolute(withBasePath(route, config.basePath));
     const tree = processor.parse(await readFile(join(contentRoot, name), "utf8"));
     const frontmatter = tree.children.find((node) => node.type === "yaml");

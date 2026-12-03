@@ -55,24 +55,12 @@
     "./client": {
       "types": "./dist/public/client.d.ts"
     },
-    "./internal/waku": {
-      "types": "./dist/waku.d.ts",
-      "default": "./dist/waku.js"
-    },
-    "./internal/og": {
-      "types": "./dist/og.d.ts",
-      "default": "./dist/og.js"
-    },
-    "./internal/layout": {
-      "types": "./dist/layout.d.ts",
-      "default": "./dist/layout.js"
-    },
-    "./internal/documents": {
-      "types": "./dist/features/documentation/document.d.ts",
-      "default": "./dist/features/documentation/document.js"
-    },
     "./internal/client": {
       "types": "./dist/internal/client.d.ts"
+    },
+    "./internal/solid": {
+      "types": "./dist/solid.d.ts",
+      "default": "./dist/solid.js"
     }
   },
   "publishConfig": {
@@ -85,51 +73,50 @@
     "prepack": "pnpm run build"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
     "@comfit/rehype": "^0.1.2",
+    "@expo-google-fonts/hanken-grotesk": "0.4.3",
     "@fontsource-variable/hanken-grotesk": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@kobalte/core": "2.0.0",
+    "@lucide/solid": "^1.86.0",
     "@mdx-js/rollup": "^3.1.1",
-    "@react-spring/web": "^10.1.2",
+    "@solidjs/router": "2.0.1",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@solidjs/web": "2.0.4",
+    "@types/node": "^26.0.0",
+    "animejs": "^4.0.0",
     "estree-util-value-to-estree": "^3.5.0",
     "hast-util-to-string": "^3.0.1",
     "katex": "^0.19.1",
     "lightningcss": "^1.33.0",
-    "lucide-react": "^1.78.0",
     "pagefind": "^1.6.0",
+    "prerender-crawler": "0.3.0",
     "rehype-katex": "^7.0.1",
     "rehype-slug": "^6.0.0",
     "remark-definition-list": "^2.0.1",
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
-    "remark-mdx-frontmatter": "^6.0.0",
-    "tinykeys": "^4.0.1",
-    "takumi-js": "^2.22.1",
-    "unist-util-visit": "^5.2.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "react-server-dom-webpack": "^19.2.0",
-    "waku": "1.0.0-rc.5",
-    "typescript": "~7.0.2",
-    "vite": "^8.0.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "@types/mdx": "^2.0.13",
-    "@types/node": "^26.0.0",
-    "unified": "^11.0.5",
-    "remark-parse": "^11.0.0",
     "remark-mdx": "^3.1.1",
+    "remark-mdx-frontmatter": "^6.0.0",
+    "remark-parse": "^11.0.0",
     "remark-stringify": "^11.0.0",
+    "resvg-napi": "^0.15.0",
+    "solid-js": "2.0.4",
+    "tinykeys": "^4.0.1",
+    "typescript": "~7.0.2",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.2.0",
+    "vite": "^8.0.0",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@types/hast": "^3.0.4",
+    "@types/mdast": "^4.0.4",
     "mdast-util-mdx-jsx": "^3.2.0",
     "mdast-util-mdxjs-esm": "^2.0.1",
     "tsdown": "^0.23.7",
-    "vfile": "^6.0.3",
-    "@types/mdast": "^4.0.4"
+    "vfile": "^6.0.3"
   },
   "engines": {
     "node": ">=22.13"

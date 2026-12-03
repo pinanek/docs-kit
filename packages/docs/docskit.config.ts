@@ -1,5 +1,5 @@
 import { defineDocs } from "@pinanek/docskit";
-import apiNavigation from "./.generated/api-navigation";
+import apiNavigation from "./.generated/api-navigation.ts";
 
 export default defineDocs({
   name: "Docskit",

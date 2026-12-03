@@ -1,9 +1,9 @@
 import type { MDXComponents } from "@pinanek/docskit/mdx";
 
 export default {
-  h2: ({ children, ...props }) => (
-    <h2 {...props} className="handbook-heading">
-      {children}
+  h2: (props) => (
+    <h2 {...props} class="handbook-heading">
+      {props.children}
     </h2>
   ),
 } satisfies MDXComponents;

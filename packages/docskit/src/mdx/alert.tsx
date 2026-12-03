@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { JSX } from "@solidjs/web";
 
 const labels = {
   note: "Note",
@@ -8,17 +8,14 @@ const labels = {
   caution: "Caution",
 };
 
-export function Alert({
-  kind,
-  children,
-}: {
+export function Alert(props: {
   kind: keyof typeof labels;
-  children: ReactNode;
-}): import("react").JSX.Element {
+  children: JSX.Element;
+}): import("@solidjs/web").JSX.Element {
   return (
-    <aside className="docskit-alert" data-kind={kind} aria-label={labels[kind]}>
-      <div className="docskit-alert-header">{labels[kind]}</div>
-      <div className="docskit-alert-content">{children}</div>
+    <aside class="docskit-alert" data-kind={props.kind} aria-label={labels[props.kind]}>
+      <div class="docskit-alert-header">{labels[props.kind]}</div>
+      <div class="docskit-alert-content">{props.children}</div>
     </aside>
   );
 }

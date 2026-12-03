@@ -1,15 +1,16 @@
-import type { ReactNode } from "react";
+import { HydrationScript, type JSX } from "@solidjs/web";
+import { NavigationProgress } from "./components/navigation-link.js";
 import { SiteNav } from "./components/site-nav.js";
 import { SiteFooter } from "./components/site-footer.js";
 import { COLOR_MODE_SCRIPT } from "./lib/color-mode.js";
 import { site, url } from "./site.js";
 import styles from "./features/documentation/layout.module.css";
 
-export function RootElement({ children }: { children: ReactNode }): import("react").JSX.Element {
+export function RootElement(props: { children: JSX.Element }): import("@solidjs/web").JSX.Element {
   return (
-    <html lang={site.lang} suppressHydrationWarning>
+    <html lang={site.lang}>
       <head>
-        <meta charSet="utf-8" />
+        <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {typeof site.favicon === "string" ? (
           <link rel="icon" href={url(site.favicon)} />
@@ -19,25 +20,27 @@ export function RootElement({ children }: { children: ReactNode }): import("reac
             <link rel="icon" href={url(site.favicon.dark)} media="(prefers-color-scheme: dark)" />
           </>
         ) : null}
-        <script dangerouslySetInnerHTML={{ __html: COLOR_MODE_SCRIPT }} />
+        <script textContent={COLOR_MODE_SCRIPT} />
+        <HydrationScript />
       </head>
       <body>
-        <div id="root">{children}</div>
+        <div id="root">{props.children}</div>
       </body>
     </html>
   );
 }
 
-export function SiteLayout({ children }: { children: ReactNode }): import("react").JSX.Element {
+export function SiteLayout(props: { children: JSX.Element }): import("@solidjs/web").JSX.Element {
   return (
     <>
+      <NavigationProgress />
       <SiteNav />
-      <main className="site-content">{children}</main>
+      <main class="site-content">{props.children}</main>
       <SiteFooter />
     </>
   );
 }
 
-export function DocsLayout({ children }: { children: ReactNode }): import("react").JSX.Element {
-  return <div className={styles.layout}>{children}</div>;
+export function DocsLayout(props: { children: JSX.Element }): import("@solidjs/web").JSX.Element {
+  return <div class={styles.layout}>{props.children}</div>;
 }

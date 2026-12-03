@@ -1,13 +1,11 @@
-"use client";
-
 import { site } from "../site.js";
 import { Search } from "../features/search/search.js";
 import { useCloseOnDesktop } from "../hooks/use-close-on-desktop.js";
-import { Dialog } from "@base-ui/react/dialog";
-import ArrowUpRight from "lucide-react/icons/arrow-up-right";
-import Menu from "lucide-react/icons/menu";
-import X from "lucide-react/icons/x";
-import { useState } from "react";
+import * as Dialog from "@kobalte/core/dialog";
+import ArrowUpRight from "@lucide/solid/icons/arrow-up-right";
+import Menu from "@lucide/solid/icons/menu";
+import X from "@lucide/solid/icons/x";
+import { createSignal } from "solid-js";
 import { ColorModeButton } from "./color-mode-button.js";
 import { GitHubIcon } from "./icons/github.js";
 import { Logo } from "./logo.js";
@@ -16,18 +14,18 @@ import styles from "./site-nav.module.css";
 
 const links = site.links;
 
-function GitHubLink({ iconOnly = false }: { iconOnly?: boolean }) {
+function GitHubLink(props: { iconOnly?: boolean }) {
   if (!site.repository) return null;
   return (
     <a
-      className={styles.link}
+      class={styles.link}
       href={site.repository}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${site.name} on GitHub (opens in a new tab)`}
       title="GitHub"
     >
-      {iconOnly ? (
+      {props.iconOnly ? (
         <GitHubIcon width={20} height={20} />
       ) : (
         <>
@@ -38,61 +36,56 @@ function GitHubLink({ iconOnly = false }: { iconOnly?: boolean }) {
   );
 }
 
-export function SiteNav(): import("react").JSX.Element {
-  const [open, setOpen] = useState(false);
+export function SiteNav(): import("@solidjs/web").JSX.Element {
+  const [open, setOpen] = createSignal(false);
 
   useCloseOnDesktop(open, () => setOpen(false));
 
   return (
-    <header className={styles.header}>
-      <nav className={styles.nav} aria-label="Main">
-        <Link className={styles.brand} to="/" aria-label={`${site.name} home`}>
-          <Logo className={styles.logo} />
+    <header class={styles.header}>
+      <nav class={styles.nav} aria-label="Main">
+        <Link class={styles.brand} to="/" aria-label={`${site.name} home`}>
+          <Logo class={styles.logo} />
         </Link>
-        <div className={styles.desktopLinks}>
+        <div class={styles.desktopLinks}>
           {links.map(({ href, label }) => (
-            <Link key={href} className={styles.link} to={href}>
+            <Link class={styles.link} to={href}>
               {label}
             </Link>
           ))}
         </div>
-        <div className={styles.links}>
+        <div class={styles.links}>
           <Search />
-          <div className={styles.desktopLinks}>
+          <div class={styles.desktopLinks}>
             <GitHubLink iconOnly />
             <ColorModeButton />
           </div>
-          <Dialog.Root open={open} onOpenChange={setOpen}>
-            <Dialog.Trigger className={styles.menuButton} aria-label="Open main menu">
+          <Dialog.Root open={open()} onOpenChange={setOpen}>
+            <Dialog.Trigger class={styles.menuButton} aria-label="Open main menu">
               <Menu size={20} aria-hidden="true" />
             </Dialog.Trigger>
             <Dialog.Portal>
-              <Dialog.Backdrop className={styles.backdrop} />
-              <Dialog.Popup className={styles.popup}>
-                <div className={styles.popupHeader}>
-                  <Dialog.Title className={styles.popupTitle}>{site.name}</Dialog.Title>
-                  <Dialog.Close className={styles.closeButton} aria-label="Close main menu">
+              <Dialog.Overlay class={styles.backdrop} />
+              <Dialog.Content class={styles.popup}>
+                <div class={styles.popupHeader}>
+                  <Dialog.Title class={styles.popupTitle}>{site.name}</Dialog.Title>
+                  <Dialog.CloseButton class={styles.closeButton} aria-label="Close main menu">
                     <X size={20} aria-hidden="true" />
-                  </Dialog.Close>
+                  </Dialog.CloseButton>
                 </div>
-                <nav className={styles.menuLinks} aria-label="Main menu">
+                <nav class={styles.menuLinks} aria-label="Main menu">
                   {links.map(({ href, label }) => (
-                    <Link
-                      key={href}
-                      className={styles.link}
-                      to={href}
-                      onClick={() => setOpen(false)}
-                    >
+                    <Link class={styles.link} to={href} onClick={() => setOpen(false)}>
                       {label}
                     </Link>
                   ))}
                   <GitHubLink />
                 </nav>
-                <div className={styles.menuFooter}>
+                <div class={styles.menuFooter}>
                   <span>Color theme</span>
                   <ColorModeButton />
                 </div>
-              </Dialog.Popup>
+              </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>
         </div>

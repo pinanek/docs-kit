@@ -1,7 +1,6 @@
-"use client";
-
-import { Tabs } from "@base-ui/react/tabs";
-import { type ReactNode, useState } from "react";
+import * as Tabs from "@kobalte/core/tabs";
+import { createMemo, createSignal, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import styles from "./code-tabs.module.css";
 import { languageName } from "./language-name.js";
 
@@ -14,47 +13,33 @@ export interface CodeTabDefinition {
 interface CodeTabsProps {
   tabs: CodeTabDefinition[];
   label?: string;
-  children: ReactNode;
+  children: JSX.Element;
 }
 
-export function CodeTabs({
-  tabs,
-  label = "Code examples",
-  children,
-}: CodeTabsProps): import("react").JSX.Element {
-  const [value, setValue] = useState(tabs[0]!.label);
-  const selected = tabs.find((tab) => tab.label === value) ?? tabs[0]!;
-  const detail = selected.title || languageName(selected.language);
+export default function CodeTabs(props: CodeTabsProps): JSX.Element {
+  const [value, setValue] = createSignal<string>();
+  const selected = createMemo(
+    () => props.tabs.find((tab) => tab.label === value()) ?? props.tabs[0]!,
+  );
+  const detail = () => selected().title || languageName(selected().language);
 
   return (
-    <Tabs.Root className={styles.root} value={selected.label} onValueChange={setValue}>
-      <div className={styles.header}>
-        <Tabs.List className={styles.list} aria-label={label} activateOnFocus>
-          {tabs.map((tab) => (
-            <Tabs.Tab className={styles.tab} key={tab.label} value={tab.label}>
-              {tab.label}
-            </Tabs.Tab>
-          ))}
+    <Tabs.Root class={styles.root} value={selected().label} onChange={setValue}>
+      <div class={styles.header}>
+        <Tabs.List class={styles.list} aria-label={props.label ?? "Code examples"}>
+          <For each={props.tabs}>
+            {(tab) => (
+              <Tabs.Trigger class={styles.tab} value={tab.label}>
+                {tab.label}
+              </Tabs.Trigger>
+            )}
+          </For>
         </Tabs.List>
-        <span className={styles.detail} title={detail}>
-          {detail}
+        <span class={styles.detail} title={detail()}>
+          {detail()}
         </span>
       </div>
-      {children}
+      {props.children}
     </Tabs.Root>
-  );
-}
-
-export function CodeTab({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}): import("react").JSX.Element {
-  return (
-    <Tabs.Panel className={styles.panel} value={label} keepMounted>
-      {children}
-    </Tabs.Panel>
   );
 }
